@@ -13,7 +13,7 @@ catalogs:
       specifier: ^25.9.5
       version: 25.9.5
     dayjs:
-      specifier: ^1.11.21
+      specifier: ^1.11.23
       version: 1.11.23
     next:
       specifier: 16.3.8
