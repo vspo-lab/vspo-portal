@@ -1,12 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type React from "react";
+import React from "react";
+import { ExternalLinks } from "@/constants/navigation";
 import { AgreementDocument } from "@/features/shared/components/Templates";
-import { QA_LINK } from "@/lib/Const";
 
 export const PrivacyPolicyPagePresenter: React.FC = () => {
   const t = useTranslations("privacy");
+  const { qa } = React.useContext(ExternalLinks);
   return (
     <AgreementDocument>
       <h1>{t("pageTitle")}</h1>
@@ -58,8 +59,8 @@ export const PrivacyPolicyPagePresenter: React.FC = () => {
       <h2>{t("article7.title")}</h2>
       <p>
         {t("article7.content")}
-        {QA_LINK ? (
-          <a href={QA_LINK} target="_blank" rel="noopener noreferrer">
+        {qa ? (
+          <a href={qa} target="_blank" rel="noopener noreferrer">
             {t("article7.linkText")}
           </a>
         ) : (

@@ -18,7 +18,8 @@ import { styled } from "@mui/material/styles";
 import { useTranslations } from "next-intl";
 import React from "react";
 import {
-  getNavigationRouteInfo,
+  ExternalLinks,
+  internalRoutes,
   type NavigationRouteId,
 } from "@/constants/navigation";
 import { ThemeToggleButton } from "../Button";
@@ -99,7 +100,9 @@ const NavSectionHeading: React.FC<{ text: string }> = ({ text }) => (
 const NavLink: React.FC<NavLinkProps> = ({ id, isBeta, supplementaryIcon }) => {
   const t = useTranslations("common");
 
-  const { link, isExternalLink } = getNavigationRouteInfo(id);
+  const externalLinks = React.useContext(ExternalLinks);
+  const isExternalLink = id === "qa" || id === "discord";
+  const link = isExternalLink ? externalLinks[id] : internalRoutes[id];
   const buttonProps = isExternalLink
     ? { component: "a", target: "_blank", rel: "noopener noreferrer" }
     : { component: Link };

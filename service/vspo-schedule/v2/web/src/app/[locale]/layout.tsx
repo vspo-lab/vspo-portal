@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { AppProviders } from "@/components/AppProviders";
 import { GoogleAnalytics } from "@/features/shared/components/Elements/Google/GoogleAnalytics";
+import { ExternalLinks } from "@/constants/navigation";
 import { LayoutShell } from "@/features/shared/components/Layout/LayoutShell";
 import { routing } from "@/i18n/routing";
 import { languageTag } from "@/lib/metadata";
@@ -40,7 +41,14 @@ export default async function LocaleLayout({
         <InitColorSchemeScript attribute="class" />
         <NextIntlClientProvider messages={messages}>
           <AppProviders>
-            <LayoutShell>{children}</LayoutShell>
+            <ExternalLinks
+              value={{
+                qa: process.env.NEXT_PUBLIC_FORM ?? "",
+                discord: process.env.NEXT_PUBLIC_DISCORD_LINK ?? "",
+              }}
+            >
+              <LayoutShell>{children}</LayoutShell>
+            </ExternalLinks>
           </AppProviders>
         </NextIntlClientProvider>
         <GoogleAnalytics />

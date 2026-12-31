@@ -5,18 +5,11 @@ import { Box } from "@mui/system";
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { useEffect, useState } from "react";
-import {
-  getNavigationRouteInfo,
-  type NavigationRouteId,
-} from "@/constants/navigation";
+import { internalRoutes } from "@/constants/navigation";
 import { Link as NextIntlLink, usePathname } from "@/i18n/navigation";
 import { DrawerIcon } from "../Elements";
 
-const bottomNavigationRoutes = [
-  "list",
-  "clip",
-  "multiview",
-] satisfies NavigationRouteId[];
+const bottomNavigationRoutes = ["list", "clip", "multiview"] as const;
 
 const getActiveNavOption = (activePath: string) => {
   const pathParts = activePath.split("/");
@@ -25,7 +18,7 @@ const getActiveNavOption = (activePath: string) => {
   }
   const basePath = pathParts.slice(0, 2).join("/");
   return bottomNavigationRoutes.find((id) => {
-    const link = getNavigationRouteInfo(id).link;
+    const link = internalRoutes[id];
     return link.startsWith(basePath);
   });
 };
@@ -63,7 +56,7 @@ export const CustomBottomNavigation: React.FC = () => {
           {bottomNavigationRoutes.map((id) => (
             <BottomNavigationAction
               component={NextIntlLink}
-              href={getNavigationRouteInfo(id).link}
+              href={internalRoutes[id]}
               key={id}
               label={t(`bottomNav.pages.${id}`)}
               value={id}
