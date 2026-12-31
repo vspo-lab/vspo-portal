@@ -44,5 +44,18 @@ Vite+ runs the workspace tasks. The post-edit script checks formatting, lint,
 unused code and types. Run `pnpm exec vp check --fix` to apply local fixes and
 review the diff. See [browser tests](docs/testing/e2e-testing.md) for Playwright.
 
+## Deploy
+
+Maintainers check and deploy with one command in a separate, clean checkout
+with Cloudflare credentials and `jq`:
+
+```sh
+mise run deploy dev # current develop commit; needs DEV_SESSION_KV_ID
+mise run deploy prd # current main commit, only if dev serves the same content; needs PRD_SESSION_KV_ID
+```
+
+CI can run the same command after checkout and `jdx/mise-action`, with
+`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and the matching KV ID set.
+
 [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) ·
 [Developer Discord](https://discord.gg/Q7Hm8h3HAG)

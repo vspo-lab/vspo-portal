@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#MISE lock = "vspo-portal-deploy"
+#MISE description = "Check and deploy the current develop (dev) or main (prd) commit"
+#USAGE arg "<environment>" { choices "dev" "prd" }
+set -euo pipefail
+unset CLOUDFLARE_ENV NEXT_PUBLIC_FORM NEXT_PUBLIC_GOOGLE_ANALYTICS NEXT_PUBLIC_DISCORD_LINK
+case "${1:-}" in
+  dev) branch=develop web_env="" ; : "${DEV_SESSION_KV_ID:?}" ;;
+  prd) branch=main web_env=prd ; : "${PRD_SESSION_KV_ID:?}" ;;
+  *) exit 2 ;;
+esac
+repo=https://github.com/vspo-lab/vspo-portal.git
+sha=$(git rev-parse HEAD)
+check_checkout() {
+  git fetch "$repo" "$branch"
+  test "$sha" = "$(git rev-parse FETCH_HEAD)"
+  test "$sha" = "$(git rev-parse HEAD)"
+  changes=$(git status --porcelain)
+  test -z "$changes"
+}
+check_checkout
+web=service/vspo-schedule/v2/web
+dashboard=service/bot-dashboard
+pnpm install --frozen-lockfile
+if [ "$1" = prd ]; then
+  for worker in dev-bot-dashboard dev-vspo-schedule-web; do
+    deployed=$(pnpm --dir "$web" exec wrangler deployments status --name "$worker" --json |
+      jq -er 'select(.versions | length == 1 and .[0].percentage == 100) | .annotations["workers/message"]')
+    git fetch "$repo" "$deployed"
+    git diff --exit-code --stat "$deployed" "$sha"
+  done
+fi
+pnpm --filter '@vspo-lab/*' build
+pnpm --dir "$dashboard" build
+./scripts/post-edit-check.sh
+pnpm test
+pnpm --dir "$web" cf:build --env "$web_env"
+STORYBOOK_BOT_DASHBOARD_URL=https://storybook-bot.vspo-schedule.com pnpm -r run storybook:build
+check_checkout
+pnpm --dir "$dashboard" cf:deploy --mode "$1" --message "$sha"
+check_checkout
+pnpm --dir "$web" cf:deploy --env "$web_env" --strict --keep-vars --message "$sha"
+if [ "$1" = dev ]; then
+  for app in "$dashboard" "$web"; do
+    check_checkout
+    pnpm --dir "$app" storybook:deploy --env "" --strict --keep-vars --message "$sha"
+  done
+fi
