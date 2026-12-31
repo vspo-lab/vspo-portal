@@ -3,14 +3,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { AppError, Err, Ok, type Result, wrap } from "@vspo-lab/error";
-import { remark } from "remark";
-import html from "remark-html";
 import manifest from "../../public/content/content-manifest.json";
 
 type MarkdownContent = {
   content: string;
   data: Record<string, unknown>;
-  html?: string;
 };
 
 /**
@@ -293,18 +290,7 @@ export async function getMarkdownContent(
     return null;
   }
 
-  const { data, content } = parseFrontmatter(fileContents);
-
-  // Convert markdown to HTML
-  const processedContent = await remark().use(html).process(content);
-  const contentHtml = processedContent.toString();
-
-  const result = {
-    content,
-    data,
-    html: contentHtml,
-  };
-  return result;
+  return parseFrontmatter(fileContents);
 }
 
 /**
@@ -366,7 +352,6 @@ export async function getAllSiteNewsItems(
         id,
         title: extractString(markdownContent.data.title),
         content: markdownContent.content,
-        html: markdownContent.html || null,
         updated: markdownContent.data.updated
           ? markdownContent.data.updated instanceof Date
             ? markdownContent.data.updated.toISOString()
@@ -406,7 +391,6 @@ export async function getSiteNewsItem(
     id: numericId,
     title: extractString(markdownContent.data.title),
     content: markdownContent.content,
-    html: markdownContent.html || null,
     updated: markdownContent.data.updated
       ? markdownContent.data.updated instanceof Date
         ? markdownContent.data.updated.toISOString()
