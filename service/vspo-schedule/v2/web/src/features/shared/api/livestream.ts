@@ -26,7 +26,6 @@ type FetchLivestreamsParams = {
   startedDate?: string;
   memberType?: string;
   platform?: string;
-  sessionId?: string;
 };
 
 type LivestreamFetchResult = Result<
@@ -168,7 +167,6 @@ export const fetchLivestreams = async (
       // Use regular VSPO API
       const client = new VSPOApi({
         baseUrl: process.env.API_URL_V2 || "",
-        sessionId: params.sessionId,
       });
 
       const statusMap: Record<string, Status | undefined> = {

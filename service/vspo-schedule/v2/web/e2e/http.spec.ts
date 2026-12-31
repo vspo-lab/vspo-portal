@@ -53,6 +53,43 @@ test.describe("HTTP レベルの振る舞い", () => {
     expect(await ko.text()).toContain('lang="ko"');
   });
 
+  test("Accept: text/markdown には Markdown を返す", async ({ request }) => {
+    const headers = { accept: "text/markdown" };
+    for (const path of ["/about", "/en/schedule/all", "/clips"]) {
+      const response = await request.get(path, { headers });
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toContain("text/markdown");
+      expect(response.headers().vary?.toLowerCase()).toContain("accept");
+      expect(await response.text()).toMatch(/^# /);
+    }
+    const missing = await request.get("/definitely-missing", { headers });
+    expect(missing.status()).toBe(404);
+  });
+
+  test("MCP でスケジュールと切り抜きを読める", async ({ request }) => {
+    const call = (method: string, params: object) =>
+      request.post("/mcp", {
+        headers: {
+          accept: "application/json, text/event-stream",
+          "mcp-protocol-version": "2025-06-18",
+        },
+        data: { jsonrpc: "2.0", id: 1, method, params },
+      });
+
+    const list = await call("tools/list", {});
+    expect(list.ok()).toBeTruthy();
+    expect(await list.text()).toContain("get_schedule");
+
+    for (const params of [
+      { name: "get_schedule", arguments: { status: "live" } },
+      { name: "get_clips", arguments: { platform: "youtube" } },
+    ]) {
+      const { result } = await (await call("tools/call", params)).json();
+      expect(result.isError).toBeFalsy();
+      expect(Array.isArray(result.structuredContent.items)).toBe(true);
+    }
+  });
+
   test("未知のパスは 404 を返す", async ({ request }) => {
     const response = await request.get("/definitely-missing");
     expect(response.status()).toBe(404);

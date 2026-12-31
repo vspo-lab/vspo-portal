@@ -1,9 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vite-plus/test";
 
-const publicDir = fileURLToPath(new URL("../../public", import.meta.url));
+const publicDir = "public";
 
 const read = (relative: string): string =>
   readFileSync(`${publicDir}/${relative}`, "utf8");

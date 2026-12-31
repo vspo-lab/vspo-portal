@@ -110,7 +110,9 @@ describe("markdown renderers", () => {
 
 describe("getScheduleItems", () => {
   it("reuses fetchLivestreams and projects livestreams", async () => {
-    mocks.fetchLivestreams.mockResolvedValue({ val: { livestreams: [livestream] } });
+    mocks.fetchLivestreams.mockResolvedValue({
+      val: { livestreams: [livestream] },
+    });
 
     const result = await getScheduleItems({
       status: "all",
@@ -153,7 +155,9 @@ describe("getClipsItems", () => {
     ["viewCount", "views", "viewCount"],
     ["publishedAt", "newest", "publishedAt"],
   ] as const)("maps sort %s", async (_label, sort, orderKey) => {
-    mocks.fetchClips.mockResolvedValue({ val: { clips: [clip], pagination: {} } });
+    mocks.fetchClips.mockResolvedValue({
+      val: { clips: [clip], pagination: {} },
+    });
 
     const result = await getClipsItems({
       platform: "youtube",
@@ -166,13 +170,21 @@ describe("getClipsItems", () => {
 
     expect(result.err).toBeFalsy();
     expect(mocks.fetchClips).toHaveBeenCalledWith(
-      expect.objectContaining({ platform: "youtube", clipType: "clip", orderKey }),
+      expect.objectContaining({
+        platform: "youtube",
+        clipType: "clip",
+        orderKey,
+      }),
     );
   });
 
   it("returns an error when the clip fetch fails", async () => {
     mocks.fetchClips.mockResolvedValue({
-      err: new AppError({ message: "boom", code: "INTERNAL_SERVER_ERROR", context: {} }),
+      err: new AppError({
+        message: "boom",
+        code: "INTERNAL_SERVER_ERROR",
+        context: {},
+      }),
     });
 
     const result = await getClipsItems({

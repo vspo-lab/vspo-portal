@@ -39,8 +39,9 @@ const pages: Page[] = [
   { path: "/site-news", changeFrequency: "monthly", priority: 0.5 },
 ];
 
-const siteNewsIds = (manifest.locales.ja["site-news"] ?? [])
-  .map((file) => file.replace(/\.md$/, ""));
+const siteNewsIds = (manifest.locales.ja["site-news"] ?? []).map((file) =>
+  file.replace(/\.md$/, ""),
+);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];

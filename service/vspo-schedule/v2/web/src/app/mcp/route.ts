@@ -25,7 +25,9 @@ const getClipsInputSchema = z.object({
   limit: z.number().int().min(1).max(50).default(20),
 });
 
-const getScheduleOutputSchema = z.object({ items: z.array(scheduleItemSchema) });
+const getScheduleOutputSchema = z.object({
+  items: z.array(scheduleItemSchema),
+});
 const getClipsOutputSchema = z.object({ items: z.array(clipItemSchema) });
 
 const handler = createMcpHandler(
@@ -39,7 +41,8 @@ const handler = createMcpHandler(
       "get_schedule",
       {
         title: "Get schedule",
-        description: "Fetch the VSPO! streaming schedule (live, upcoming, archive, or all).",
+        description:
+          "Fetch the VSPO! streaming schedule (live, upcoming, archive, or all).",
         inputSchema: getScheduleInputSchema,
         outputSchema: getScheduleOutputSchema,
         annotations: { readOnlyHint: true },
@@ -66,7 +69,8 @@ const handler = createMcpHandler(
       "get_clips",
       {
         title: "Get clips",
-        description: "Fetch popular video clips or shorts by platform and period.",
+        description:
+          "Fetch popular video clips or shorts by platform and period.",
         inputSchema: getClipsInputSchema,
         outputSchema: getClipsOutputSchema,
         annotations: { readOnlyHint: true },

@@ -114,7 +114,6 @@ export const Presenter: React.FC<TwitchClipsPresenterProps> = ({
   currentPeriod = "week",
 }) => {
   const t = useTranslations("clips");
-  const tCommon = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -126,7 +125,7 @@ export const Presenter: React.FC<TwitchClipsPresenterProps> = ({
   const getDateFilterOptions = (): DateFilterOption[] => {
     return [
       {
-        label: isMobile ? tCommon("all") : t("searchDialog.timeframes.all"),
+        label: t("searchDialog.timeframes.all"),
         value: "all",
         showIcon: false,
       },

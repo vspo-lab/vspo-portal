@@ -1,7 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dev-vspo-schedule-web",
-  "main": ".open-next/worker.js",
+  "main": "worker.ts",
+  // Pages come from Workers Cache; the default entrypoint picks the variant first.
+  "cache": { "enabled": true },
+  "exports": {
+    "default": { "type": "worker", "cache": { "enabled": false } },
+    "Pages": { "type": "worker", "cache": { "enabled": true } },
+  },
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {

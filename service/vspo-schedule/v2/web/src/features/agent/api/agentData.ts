@@ -1,12 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { getCurrentUTCDate } from "@vspo-lab/dayjs";
-import {
-  AppError,
-  Err,
-  Ok,
-  type Result,
-} from "@vspo-lab/error";
+import { AppError, Err, Ok, type Result } from "@vspo-lab/error";
 import { fetchClips } from "@/features/shared/api/clip";
 import { fetchLivestreams } from "@/features/shared/api/livestream";
 import type { Clip, Livestream } from "@/features/shared/domain";
@@ -65,13 +60,14 @@ export const escapeMarkdown = (text: string): string =>
   text.replace(MARKDOWN_SPECIAL, "\\$&").replace(/\r?\n/g, " ");
 
 const escapeUrl = (url: string): string =>
-  url.replace(
-    /[()\s]/g,
-    (c) => (c === "(" ? "\\(" : c === ")" ? "\\)" : "%20"),
+  url.replace(/[()\s]/g, (c) =>
+    c === "(" ? "\\(" : c === ")" ? "\\)" : "%20",
   );
 
 /** Project a livestream to its machine-readable schedule item. */
-export const toScheduleItem = (stream: Livestream): ScheduleItem =>
+export const toScheduleItem = (
+  stream: Omit<Livestream, "type">,
+): ScheduleItem =>
   scheduleItemSchema.parse({
     title: stream.title,
     url: stream.link,

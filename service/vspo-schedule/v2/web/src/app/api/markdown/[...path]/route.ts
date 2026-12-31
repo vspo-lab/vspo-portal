@@ -1,4 +1,5 @@
 import { AppError, Err, Ok, type Result, wrap } from "@vspo-lab/error";
+import { hasLocale } from "next-intl";
 import {
   escapeMarkdown,
   getClipsItems,
@@ -9,9 +10,13 @@ import {
   toScheduleMarkdown,
 } from "@/features/agent/api/agentData";
 import { fetchClipService } from "@/features/clips/api/clipService";
-import { getPeriodStartDate, getSearchParam } from "@/features/clips/utils/params";
+import {
+  getPeriodStartDate,
+  getSearchParam,
+} from "@/features/clips/utils/params";
 import { fetchMultiviewService } from "@/features/multiview/api/multiviewService";
 import { fetchFreechats } from "@/features/shared/api/freechat";
+import { routing } from "@/i18n/routing";
 import {
   getAllMarkdownSlugs,
   getAllSiteNewsItems,
@@ -52,7 +57,11 @@ async function renderPage(
       const status = rest.join("/");
       if (!isScheduleStatus(status)) {
         return Err(
-          new AppError({ message: "Not found", code: "NOT_FOUND", context: {} }),
+          new AppError({
+            message: "Not found",
+            code: "NOT_FOUND",
+            context: {},
+          }),
         );
       }
       const rawLimit = Number.parseInt(searchParams.get("limit") ?? "", 10);
@@ -70,7 +79,9 @@ async function renderPage(
         limit,
       });
       if (result.err) return Err(result.err);
-      return Ok(`# Schedule (${status})\n\n${toScheduleMarkdown(result.val.items)}`);
+      return Ok(
+        `# Schedule (${status})\n\n${toScheduleMarkdown(result.val.items)}`,
+      );
     }
 
     case "clips":
@@ -79,7 +90,9 @@ async function renderPage(
     case "freechat": {
       const result = await fetchFreechats({ lang: locale });
       if (result.err) return Err(result.err);
-      return Ok(`# Free chat\n\n${toScheduleMarkdown(result.val.freechats.map(toScheduleItem))}`);
+      return Ok(
+        `# Free chat\n\n${toScheduleMarkdown(result.val.freechats.map(toScheduleItem))}`,
+      );
     }
 
     case "multiview": {
@@ -94,7 +107,9 @@ async function renderPage(
           }),
       );
       if (result.err) return Err(result.err);
-      return Ok(`# Multiview\n\n${toScheduleMarkdown(result.val.livestreams.map(toScheduleItem))}`);
+      return Ok(
+        `# Multiview\n\n${toScheduleMarkdown(result.val.livestreams.map(toScheduleItem))}`,
+      );
     }
 
     case "about":
@@ -142,7 +157,10 @@ async function renderClips(
     ] as const;
     return Ok(
       sections
-        .map(([title, clips]) => `# ${title}\n\n${toClipsMarkdown(clips.map(toClipItem))}`)
+        .map(
+          ([title, clips]) =>
+            `# ${title}\n\n${toClipsMarkdown(clips.map(toClipItem))}`,
+        )
         .join("\n\n"),
     );
   }
@@ -274,13 +292,17 @@ export async function GET(
   { params }: { params: Promise<{ path: string[] }> },
 ): Promise<Response> {
   const segments = (await params).path;
-  const [locale = "ja", ...rest] = segments;
+  const [locale, ...rest] = segments;
+  if (!hasLocale(routing.locales, locale)) return respond("404 Not found", 404);
   const path = rest.join("/") || "schedule/all";
   const searchParams = new URL(request.url).searchParams;
 
   const result = await renderPage(locale, path, searchParams);
   if (result.err) {
-    const status = result.err.code === "NOT_FOUND" ? 404 : 503;
+    const status =
+      result.err instanceof AppError && result.err.code === "NOT_FOUND"
+        ? 404
+        : 503;
     return respond(`${status} ${result.err.message}`, status);
   }
   return respond(result.val, 200);

@@ -27,8 +27,8 @@ import {
   useTheme,
 } from "@mui/material";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import React from "react";
+import imageLoader from "@/lib/imageLoader";
 
 const SelectorContainer = styled(Paper)(({ theme }) => ({
   backgroundColor: "white",
@@ -247,16 +247,13 @@ export const StreamSelectorPresenter: React.FC<
                   <ListItemAvatar>
                     <Avatar
                       sx={{ width: 40, height: 40 }}
-                    >
-                      <Image
-                        src={stream.channelThumbnailUrl}
-                        alt={stream.channelTitle}
-                        width={40}
-                        height={40}
-                        loading="lazy"
-                        style={{ objectFit: "cover" }}
-                      />
-                    </Avatar>
+                      src={imageLoader({
+                        src: stream.channelThumbnailUrl,
+                        width: 72,
+                      })}
+                      alt={stream.channelTitle}
+                      slotProps={{ img: { loading: "lazy" } }}
+                    />
                   </ListItemAvatar>
                   <ListItemText
                     primary={

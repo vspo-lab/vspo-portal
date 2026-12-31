@@ -18,7 +18,6 @@ type FetchScheduleParams = {
   timeZone: string;
   memberType?: string;
   platform?: string;
-  sessionId?: string;
 };
 
 /**
@@ -39,7 +38,6 @@ const fetchSchedule = async (
     timeZone,
     memberType,
     platform,
-    sessionId,
   } = params;
 
   const results = await Promise.allSettled([
@@ -47,7 +45,6 @@ const fetchSchedule = async (
       startedDateFrom: startedDate,
       startedDateTo: startedDate,
       lang: locale,
-      sessionId,
     }),
     fetchLivestreams({
       limit,
@@ -58,7 +55,6 @@ const fetchSchedule = async (
       startedDate,
       memberType,
       platform,
-      sessionId,
     }),
   ]);
 
@@ -84,7 +80,6 @@ const fetchSchedule = async (
       startedDate: previousDay,
       memberType,
       platform,
-      sessionId,
     });
 
     if (!fallbackResult.err && fallbackResult.val?.livestreams) {
