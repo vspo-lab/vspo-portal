@@ -85,6 +85,15 @@ const altPath = canonicalPath
         applyTheme();
         document.addEventListener("astro:after-swap", applyTheme);
 
+        function applySidebarState() {
+          document.documentElement.toggleAttribute(
+            "data-sidebar-collapsed",
+            localStorage.getItem("sidebar-collapsed") === "true"
+          );
+        }
+        applySidebarState();
+        document.addEventListener("astro:after-swap", applySidebarState);
+
         if (!window.__navBarInit) {
           window.__navBarInit = true;
           var bar = document.getElementById("nav-loading-bar");
