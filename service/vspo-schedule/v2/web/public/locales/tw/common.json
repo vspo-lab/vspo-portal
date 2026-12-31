@@ -6,6 +6,16 @@
   "close": "關閉",
   "save": "儲存",
   "back": "返回",
+  "backToTop": "返回首頁",
+  "notFound": {
+    "title": "找不到頁面",
+    "description": "找不到您要瀏覽的頁面。請確認網址，或返回首頁。"
+  },
+  "error": {
+    "title": "發生錯誤",
+    "description": "發生問題，請重試。",
+    "retry": "重試"
+  },
   "liveStatus": {
     "live": "直播",
     "upcoming": "即將直播"

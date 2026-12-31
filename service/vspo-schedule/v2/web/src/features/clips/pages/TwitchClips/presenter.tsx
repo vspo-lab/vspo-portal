@@ -10,8 +10,6 @@ import {
   Paper,
   styled,
   Typography,
-  useMediaQuery,
-  useTheme,
 } from "@mui/material";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -95,7 +93,7 @@ const StyledClockIcon = styled(AccessTimeIcon)(({ theme }) => ({
 }));
 
 type DateFilterOption = {
-  label: string;
+  label: React.ReactNode;
   value: string;
   showIcon?: boolean;
 };
@@ -118,8 +116,17 @@ export const Presenter: React.FC<TwitchClipsPresenterProps> = ({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [activePeriod, setActivePeriod] = useState<string>(currentPeriod);
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+  const responsiveLabel = (mobile: string, desktop: string) => (
+    <>
+      <Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
+        {mobile}
+      </Box>
+      <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+        {desktop}
+      </Box>
+    </>
+  );
 
   // Generate date filter options
   const getDateFilterOptions = (): DateFilterOption[] => {
@@ -130,22 +137,22 @@ export const Presenter: React.FC<TwitchClipsPresenterProps> = ({
         showIcon: false,
       },
       {
-        label: isMobile ? "24h" : t("searchDialog.timeframes.1day"),
+        label: responsiveLabel("24h", t("searchDialog.timeframes.1day")),
         value: "day",
         showIcon: true,
       },
       {
-        label: isMobile ? "1週" : t("searchDialog.timeframes.1week"),
+        label: responsiveLabel("1週", t("searchDialog.timeframes.1week")),
         value: "week",
         showIcon: true,
       },
       {
-        label: isMobile ? "1月" : t("searchDialog.timeframes.1month"),
+        label: responsiveLabel("1月", t("searchDialog.timeframes.1month")),
         value: "month",
         showIcon: true,
       },
       {
-        label: isMobile ? "1年" : t("searchDialog.timeframes.year"),
+        label: responsiveLabel("1年", t("searchDialog.timeframes.year")),
         value: "year",
         showIcon: true,
       },
@@ -171,20 +178,15 @@ export const Presenter: React.FC<TwitchClipsPresenterProps> = ({
           <FilterListIcon sx={{ mr: 1, color: "#3474db" }} />
           <Typography
             variant="h6"
-            sx={{ fontWeight: 600, fontSize: isMobile ? "1.1rem" : "1.25rem" }}
+            sx={{ fontWeight: 600, fontSize: { xs: "1.1rem", sm: "1.25rem" } }}
           >
             {t("searchDialog.timeframe")}
           </Typography>
         </FilterTitle>
 
-        <Grid container spacing={isMobile ? 1 : 2}>
+        <Grid container spacing={{ xs: 1, sm: 2 }}>
           {dateFilterOptions.map((option) => (
-            <Grid
-              size={{
-                xs: isMobile ? (option.value === "all" ? 4 : 4) : "auto",
-              }}
-              key={option.value}
-            >
+            <Grid size={{ xs: 4, sm: "auto" }} key={option.value}>
               <PeriodButton
                 active={activePeriod === option.value}
                 onClick={() => handleDateFilterChange(option.value)}

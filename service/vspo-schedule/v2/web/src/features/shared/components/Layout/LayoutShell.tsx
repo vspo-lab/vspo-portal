@@ -3,7 +3,6 @@
 import { GlobalStyles } from "@mui/material";
 import type React from "react";
 import { useEffect, useState } from "react";
-import { PageMetaProvider, usePageMeta } from "@/context/PageMetaContext";
 import { AlertSnackbar } from "../Elements/Snackbar/AlertSnackbar";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
@@ -25,8 +24,16 @@ const immersiveStyles = (
   />
 );
 
-const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { pageMeta } = usePageMeta();
+type LayoutShellProps = {
+  children: React.ReactNode;
+  headerTitles: Record<string, string>;
+};
+
+/** Persistent Header/Footer/BottomNav around the page content. */
+export const LayoutShell: React.FC<LayoutShellProps> = ({
+  children,
+  headerTitles,
+}) => {
   const [alertOpen, setAlertOpen] = useState(false);
 
   useEffect(() => {
@@ -44,15 +51,12 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <>
       {immersiveStyles}
       <div data-layout-header>
-        <Header title={pageMeta.title} />
+        <Header titles={headerTitles} />
       </div>
       <AlertSnackbar open={alertOpen} onClose={handleAlertClose} />
       {children}
       <div data-layout-footer>
-        <Footer
-          lastUpdateTimestamp={pageMeta.lastUpdateTimestamp}
-          description={pageMeta.footerMessage}
-        />
+        <Footer />
       </div>
       <div data-layout-bottom-nav>
         <CustomBottomNavigation />
@@ -60,15 +64,3 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     </>
   );
 };
-
-/**
- * Wraps children with persistent Header/Footer/BottomNav.
- * Split into Shell + Provider because Shell must read from PageMetaContext.
- */
-export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => (
-  <PageMetaProvider>
-    <Shell>{children}</Shell>
-  </PageMetaProvider>
-);

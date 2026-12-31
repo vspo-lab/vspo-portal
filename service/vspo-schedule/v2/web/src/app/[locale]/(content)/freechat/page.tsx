@@ -52,13 +52,11 @@ export default async function FreechatPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "freechat" });
 
   const lastUpdateTimestamp = getCurrentUTCDate().getTime();
 
   return (
     <ContentLayout
-      title={t("title")}
       path="/freechat"
       lastUpdateTimestamp={lastUpdateTimestamp}
       maxPageWidth="lg"

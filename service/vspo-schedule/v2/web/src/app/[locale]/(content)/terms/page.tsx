@@ -31,10 +31,9 @@ export default async function TermsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "terms" });
 
   return (
-    <ContentLayout title={t("title")} path="/terms" maxPageWidth="lg" padTop>
+    <ContentLayout path="/terms" maxPageWidth="lg" padTop>
       <LegalDocument locale={locale} slug="terms" />
     </ContentLayout>
   );

@@ -9,6 +9,7 @@ import { BrandIcon } from "../Elements/Icon/BrandIcon";
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { useState } from "react";
+import { usePathname } from "@/i18n/navigation";
 import { CustomDrawer } from "../Elements/Drawer/Drawer";
 import { Link } from "../Elements/Link/Link";
 
@@ -62,12 +63,19 @@ const SocialIconNextLink: React.FC<{
 
 const AppBarOffset = styled("div")(({ theme }) => theme.mixins.toolbar);
 
-type Props = {
-  title: string;
+type HeaderProps = {
+  /** Page subtitle by locale-less pathname, translated on the server. */
+  titles: Record<string, string>;
 };
-export const Header: React.FC<Props> = ({ title }) => {
+
+export const Header: React.FC<HeaderProps> = ({ titles }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const t = useTranslations("common");
+  const pathname = usePathname();
+  // Site news articles share the list page's title.
+  const title =
+    titles[pathname.startsWith("/site-news/") ? "/site-news" : pathname] ?? "";
+
   const toggleDrawerOpen = () => {
     setDrawerOpen(!drawerOpen);
   };

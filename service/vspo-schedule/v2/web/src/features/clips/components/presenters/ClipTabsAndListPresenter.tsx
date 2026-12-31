@@ -22,7 +22,6 @@ type ClipTabsAndListPresenterProps = {
   clips: Clip[];
   pagination: PaginationType;
   onPageChange: (page: number) => void;
-  isMobile?: boolean;
 };
 
 const StyledTabs = styled(Tabs)(({ theme }) => ({
@@ -44,7 +43,6 @@ export const ClipTabsAndListPresenter: React.FC<
   clips,
   pagination,
   onPageChange,
-  isMobile = false,
 }) => {
   const t = useTranslations("clips");
   const tCommon = useTranslations("common");
@@ -69,15 +67,15 @@ export const ClipTabsAndListPresenter: React.FC<
             key={option.value}
             label={`${t(`clipLabels.${option.value}`)}`}
             sx={{
-              fontSize: isMobile ? "0.875rem" : "inherit",
-              padding: isMobile ? "6px 12px" : undefined,
+              fontSize: { xs: "0.875rem", sm: "inherit" },
+              padding: { xs: "6px 12px", sm: "12px 16px" },
             }}
           />
         ))}
       </StyledTabs>
 
       {/* Clip List Section */}
-      <Grid container spacing={isMobile ? 2 : 3} sx={{ width: "100%" }}>
+      <Grid container spacing={{ xs: 2, sm: 3 }} sx={{ width: "100%" }}>
         {clips.map((clip) => (
           <Grid size={{ xs: 12, sm: 6, md: 4 }} key={clip.id}>
             <ClipCardPresenter clip={clip} />
@@ -91,7 +89,7 @@ export const ClipTabsAndListPresenter: React.FC<
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          padding: isMobile ? "0.75rem" : "1rem",
+          padding: { xs: "0.75rem", sm: "1rem" },
         }}
       >
         {pagination.totalPages > 1 && (
@@ -100,10 +98,16 @@ export const ClipTabsAndListPresenter: React.FC<
             page={displayPage}
             onChange={handlePageChange}
             color="primary"
-            size={isMobile ? "small" : "medium"}
+            size="medium"
             showFirstButton
             showLastButton
             sx={{
+              "& .MuiPaginationItem-root": {
+                minWidth: { xs: 26, sm: 32 },
+                height: { xs: 26, sm: 32 },
+                margin: { xs: "0 1px", sm: "0 3px" },
+                padding: { xs: "0 4px", sm: "0 6px" },
+              },
               "& .MuiPaginationItem-root.Mui-selected": {
                 backgroundColor: "primary.main",
                 color: "white",

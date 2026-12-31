@@ -2,6 +2,7 @@ import { getCurrentUTCDate } from "@vspo-lab/dayjs";
 import { AppError, wrap } from "@vspo-lab/error";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -43,7 +44,7 @@ export async function generateMetadata({
       title = t("titles.archive");
       break;
     default:
-      title = t("titles.dateStatus", { date: status });
+      title = t("titles.streamSchedule");
       break;
   }
 
@@ -168,6 +169,10 @@ export default async function SchedulePage({
   }>;
 }) {
   const { locale, status } = await params;
+  if (!["all", "live", "upcoming", "archive"].includes(status)) {
+    notFound();
+  }
+
   const [query, t] = await Promise.all([
     searchParams,
     getTranslations({ locale, namespace: "streams" }),
@@ -181,30 +186,10 @@ export default async function SchedulePage({
     schedule: messages.schedule,
   };
 
-  let title = "";
-  switch (status) {
-    case "all":
-      title = t("titles.streamSchedule");
-      break;
-    case "live":
-      title = t("titles.live");
-      break;
-    case "upcoming":
-      title = t("titles.upcoming");
-      break;
-    case "archive":
-      title = t("titles.archive");
-      break;
-    default:
-      title = t("titles.streamSchedule");
-      break;
-  }
-
   return (
     <ContentLayout
-      title={title}
       path={`/schedule/${status}`}
-      lastUpdateTimestamp={Date.now()}
+      lastUpdateTimestamp={getCurrentUTCDate().getTime()}
       footerMessage={footerMessage}
     >
       <NextIntlClientProvider messages={clientMessages}>

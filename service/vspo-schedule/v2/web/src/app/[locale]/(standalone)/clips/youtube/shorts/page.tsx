@@ -67,17 +67,11 @@ export default async function YouTubeShortsPage({
 
   const lastUpdateTimestamp = getCurrentUTCDate().getTime();
 
-  const title = t("youtubeShorts.title");
-
   const messages = await getMessages({ locale });
   const clientMessages = { common: messages.common, clips: messages.clips };
 
   return (
-    <ContentLayout
-      title={title}
-      path="/clips"
-      lastUpdateTimestamp={lastUpdateTimestamp}
-    >
+    <ContentLayout path="/clips" lastUpdateTimestamp={lastUpdateTimestamp}>
       <NextIntlClientProvider messages={clientMessages}>
         <YouTubeClips
           clips={clipService.clips}
