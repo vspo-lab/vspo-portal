@@ -38,9 +38,6 @@ yarn-error.log*
 # local env files
 .env*.local
 
-# vercel
-**/.vercel
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
@@ -51,28 +48,11 @@ next-env.d.ts
 **/public/sitemap-0.xml
 
 **/public/sw.js
-**/public/workbox-*.js
-**/public/worker-*.js
 **/public/sw.js.map
-**/public/workbox-*.js.map
-**/public/worker-*.js.map
-
-**/.gradle
-**//gradle
-**/android*
-**/app-release*
-**/*gradle*
-**/manifest-checksum.txt
-**/store_icon.png
-**/twa-manifest.json
-.vercel
-
 
 .wrangler
 
 .dev.vars
-
-.nx
 
 .semgrepignore
 dist
@@ -83,14 +63,12 @@ dist
 
 **/.open-next
 
-.mastra
 .pnpm-store
 
 # claude hooks state
 .claude/.post_edit_check_pending
 .claude/logs/
 
-docs/superpowers/
 .claude/settings.local.json
 .claude/logs/
 
