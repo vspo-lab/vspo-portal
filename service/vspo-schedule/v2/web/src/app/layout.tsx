@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   robots: "all",
   manifest: "/manifest.json",
-  icons: { apple: "/icon.png" },
+  icons: { apple: "/icon-192x192.png" },
 };
 
 export default function RootLayout({
