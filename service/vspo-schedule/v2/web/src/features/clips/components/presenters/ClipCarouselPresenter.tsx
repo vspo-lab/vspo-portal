@@ -147,6 +147,7 @@ export const ClipCarouselPresenter: React.FC<ClipCarouselPresenterProps> = ({
                 sizes="(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 1200px"
                 style={{ objectFit: "contain" }}
                 priority={isActive}
+                fetchPriority={isActive ? "high" : "low"}
               />
             </CarouselImageWrapper>
             <CarouselContent>
