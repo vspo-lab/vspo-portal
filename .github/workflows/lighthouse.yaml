@@ -18,8 +18,6 @@ jobs:
     name: Lighthouse Audit
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # The most expensive job in the repository, and it already runs with
-    # continue-on-error. A dependency bump gains no signal from it.
     if: "!contains(github.event.pull_request.labels.*.name, 'dependencies')"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,9 +34,7 @@ jobs:
           NEXT_PUBLIC_SITE_URL: "http://localhost:3333"
 
       - name: Run Lighthouse CI
-        continue-on-error: true
         uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
         with:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
-          workingDir: service/vspo-schedule/v2/web

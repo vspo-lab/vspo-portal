@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "pnpm start -p 3333",
+      "startServerCommand": "pnpm --filter vspo-schedule-v2-web start -p 3333",
       "startServerReadyPattern": "Ready in",
       "startServerReadyTimeout": 30000,
       "url": [
