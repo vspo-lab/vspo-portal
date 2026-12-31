@@ -19,7 +19,7 @@ const sharedColorSystemOptions: ColorSystemOptions = {
       gray: "#353535",
       darkGray: "#212121",
       videoHighlight: {
-        live: "red",
+        live: "#e00000",
         upcoming: "rgb(45, 75, 112)",
         trending: "red",
       },

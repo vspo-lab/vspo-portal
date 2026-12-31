@@ -181,7 +181,7 @@ export const LivestreamCard: React.FC<LivestreamCardProps> = (props) => {
     livestreamStatus === "live" || livestreamStatus === "upcoming"
       ? {
           label: livestreamStatus === "live" ? "live" : "upcoming",
-          color: livestreamStatus === "live" ? "#ff0000" : "#2D4870",
+          color: livestreamStatus === "live" ? "#e00000" : "#2D4870",
           bold: true,
         }
       : undefined;
