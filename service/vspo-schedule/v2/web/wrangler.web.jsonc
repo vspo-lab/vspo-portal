@@ -44,7 +44,7 @@
   "r2_buckets": [
     {
       "binding": "NEXT_INC_CACHE_R2_BUCKET",
-      "bucket_name": "dev-vspo-schedule-web-cache",
+      "bucket_name": "dev-vspo-schedule-web-cache-apac",
     },
   ],
   "durable_objects": {
@@ -91,7 +91,7 @@
       "r2_buckets": [
         {
           "binding": "NEXT_INC_CACHE_R2_BUCKET",
-          "bucket_name": "prd-vspo-schedule-web-cache",
+          "bucket_name": "prd-vspo-schedule-web-cache-apac",
         },
       ],
       "durable_objects": {
