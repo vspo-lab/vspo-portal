@@ -17,6 +17,7 @@
     "test:e2e": "pnpm build && playwright test",
     "test:e2e:ui": "playwright test --ui",
     "storybook": "storybook dev -p 6006",
+    "storybook:deploy": "wrangler deploy --config wrangler.storybook.jsonc",
     "storybook:build": "storybook build",
     "typecheck": "tsc --noEmit"
   },
