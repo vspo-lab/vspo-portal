@@ -3,13 +3,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { AppError, Err, Ok, type Result, wrap } from "@vspo-lab/error";
-import { remark } from "remark";
-import html from "remark-html";
+import manifest from "../../public/content/content-manifest.json";
 
 type MarkdownContent = {
   content: string;
   data: Record<string, unknown>;
-  html?: string;
 };
 
 /**
@@ -115,103 +113,6 @@ async function fetchMarkdownFromAssets(
 }
 
 /**
- * Content manifest type definition
- */
-type ContentManifest = {
-  locales: Record<string, Record<string, string[]>>;
-};
-
-/**
- * Fetch directory listing from Cloudflare Assets
- *
- * Uses the content-manifest.json file to get the list of available markdown files.
- */
-async function fetchDirectoryFromAssets(
-  locale: string,
-  category: string,
-): Promise<Result<string[]>> {
-  // Map "default" locale to "ja"
-  const actualLocale = locale === "default" ? "ja" : locale;
-
-  const contextResult = await wrap(
-    getCloudflareContext({ async: true }),
-    (error) =>
-      new AppError({
-        message: "Failed to get Cloudflare context",
-        code: "INTERNAL_SERVER_ERROR",
-        cause: error,
-        context: {},
-      }),
-  );
-
-  if (contextResult.err) {
-    return Err(contextResult.err);
-  }
-
-  const { env } = contextResult.val;
-  if (!env.ASSETS) {
-    return Err(
-      new AppError({
-        message: "ASSETS binding not available",
-        code: "INTERNAL_SERVER_ERROR",
-        context: {},
-      }),
-    );
-  }
-
-  // Fetch the content manifest file
-  const manifestPath = "/content/content-manifest.json";
-
-  const manifestResponse = await wrap(
-    env.ASSETS.fetch(`https://placeholder${manifestPath}`),
-    (error) =>
-      new AppError({
-        message: "Failed to fetch content manifest",
-        code: "INTERNAL_SERVER_ERROR",
-        cause: error,
-        context: { locale: actualLocale, category },
-      }),
-  );
-
-  if (manifestResponse.err) {
-    return Err(manifestResponse.err);
-  }
-
-  if (!manifestResponse.val.ok) {
-    return Err(
-      new AppError({
-        message: `Content manifest not found: ${manifestPath}`,
-        code: "NOT_FOUND",
-        context: { locale: actualLocale, category },
-      }),
-    );
-  }
-
-  const manifestResult = await wrap(
-    manifestResponse.val.json() as Promise<ContentManifest>,
-    (error) =>
-      new AppError({
-        message: "Failed to parse content manifest JSON",
-        code: "INTERNAL_SERVER_ERROR",
-        cause: error,
-        context: { locale: actualLocale, category },
-      }),
-  );
-
-  if (manifestResult.err) {
-    return Err(manifestResult.err);
-  }
-
-  const manifest = manifestResult.val;
-  const files = manifest.locales[actualLocale]?.[category] || [];
-  return Ok(
-    files
-      .filter((file: string) => file.endsWith(".md"))
-      .map((file: string) => file.replace(/\.md$/, "")),
-  );
-}
-
-/**
  * Read markdown content from filesystem (for development)
  */
 function readMarkdownFromFilesystem(
@@ -240,64 +141,6 @@ function readMarkdownFromFilesystem(
         code: "NOT_FOUND",
         cause: error,
         context: { locale: actualLocale, category, slug },
-      }),
-    );
-  }
-}
-
-/**
- * Read directory listing from filesystem (for development)
- *
- * Reads content-manifest.json from the content root directory.
- */
-function readDirectoryFromFilesystem(
-  locale: string,
-  category: string,
-): Result<string[]> {
-  // Map "default" locale to "ja"
-  const actualLocale = locale === "default" ? "ja" : locale;
-
-  const contentDirectory = path.join(process.cwd(), "public/content");
-
-  // Read content-manifest.json
-  const manifestPath = path.join(contentDirectory, "content-manifest.json");
-
-  if (!fs.existsSync(manifestPath)) {
-    return Err(
-      new AppError({
-        message: `Content manifest not found: ${manifestPath}`,
-        code: "NOT_FOUND",
-        context: { locale: actualLocale, category },
-      }),
-    );
-  }
-
-  try {
-    const rawContent = fs.readFileSync(manifestPath, "utf8");
-    const manifest = JSON.parse(rawContent) as ContentManifest;
-    const files = manifest.locales[actualLocale]?.[category] || [];
-    return Ok(
-      files
-        .filter((file: string) => file.endsWith(".md"))
-        .map((file: string) => file.replace(/\.md$/, "")),
-    );
-  } catch (error) {
-    if (error instanceof SyntaxError) {
-      return Err(
-        new AppError({
-          message: "Error parsing content-manifest.json",
-          code: "INTERNAL_SERVER_ERROR",
-          cause: error,
-          context: { locale: actualLocale, category },
-        }),
-      );
-    }
-    return Err(
-      new AppError({
-        message: "Error reading content-manifest.json",
-        code: "INTERNAL_SERVER_ERROR",
-        cause: error,
-        context: { locale: actualLocale, category },
       }),
     );
   }
@@ -447,18 +290,7 @@ export async function getMarkdownContent(
     return null;
   }
 
-  const { data, content } = parseFrontmatter(fileContents);
-
-  // Convert markdown to HTML
-  const processedContent = await remark().use(html).process(content);
-  const contentHtml = processedContent.toString();
-
-  const result = {
-    content,
-    data,
-    html: contentHtml,
-  };
-  return result;
+  return parseFrontmatter(fileContents);
 }
 
 /**
@@ -468,19 +300,11 @@ export async function getAllMarkdownSlugs(
   category: string,
   locale = "ja",
 ): Promise<string[]> {
-  // Check if running in Cloudflare environment
-  if (await isCloudflareEdgeEnvironment()) {
-    // Use Cloudflare Assets API
-    const result = await fetchDirectoryFromAssets(locale, category);
-    if (!result.err) {
-      return result.val;
-    }
-    console.error("Error fetching directory from assets:", result.err);
-    return [];
-  }
-  // Use filesystem for development
-  const result = readDirectoryFromFilesystem(locale, category);
-  return result.err ? [] : result.val;
+  const locales: Record<string, Record<string, string[]>> = manifest.locales;
+  const files = locales[locale === "default" ? "ja" : locale]?.[category] ?? [];
+  return files
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => file.slice(0, -3));
 }
 
 /**
@@ -528,7 +352,6 @@ export async function getAllSiteNewsItems(
         id,
         title: extractString(markdownContent.data.title),
         content: markdownContent.content,
-        html: markdownContent.html || null,
         updated: markdownContent.data.updated
           ? markdownContent.data.updated instanceof Date
             ? markdownContent.data.updated.toISOString()
@@ -568,7 +391,6 @@ export async function getSiteNewsItem(
     id: numericId,
     title: extractString(markdownContent.data.title),
     content: markdownContent.content,
-    html: markdownContent.html || null,
     updated: markdownContent.data.updated
       ? markdownContent.data.updated instanceof Date
         ? markdownContent.data.updated.toISOString()

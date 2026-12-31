@@ -5,7 +5,6 @@ import {
   devMock,
   devMockChannelStore,
   isDevMockActive,
-  isRpcUnavailable,
 } from "~/features/shared/dev-mock";
 import type { CreatorType } from "~/features/shared/domain/creator";
 import type { ApplicationService } from "~/types/api";
@@ -16,8 +15,8 @@ type AdjustBotChannelRpcParams = Parameters<
 >[0];
 
 /**
- * Maps the vspo-server memberType to the bot-dashboard's MemberType domain value.
- * @precondition serverMemberType is one of the vspo-server API values or undefined
+ * Maps the the Worker memberType to the bot-dashboard's MemberType domain value.
+ * @precondition serverMemberType is one of the RPC values or undefined
  * @postcondition Returns a valid MemberTypeValue
  */
 const toFrontendMemberType = (
@@ -51,9 +50,9 @@ const toFrontendMemberType = (
 };
 
 /**
- * Maps the bot-dashboard's MemberType to the vspo-server API value.
+ * Maps the bot-dashboard's MemberType to the RPC value.
  * @precondition frontendMemberType is a valid MemberTypeValue
- * @postcondition Returns a vspo-server API memberType string
+ * @postcondition Returns a RPC memberType string
  */
 const toServerMemberType = (
   frontendMemberType: MemberTypeValue,
@@ -73,7 +72,7 @@ const toServerMemberType = (
 };
 
 /**
- * Channel configuration API access layer for vspo-server.
+ * Channel configuration API access layer for the Worker.
  * Communicates via Cloudflare Workers RPC through the APP_WORKER service binding.
  * @precondition APP_WORKER Service Binding must be configured (except in dev-mock mode)
  */
@@ -87,6 +86,16 @@ const adjustAndEnqueue = async (
   appWorker: ApplicationService,
   params: AdjustBotChannelRpcParams & { type: "add" | "remove" },
 ): Promise<Result<void, AppError>> => {
+  if (!appWorker?.newDiscordUsecase) {
+    return Err(
+      new AppError({
+        code: "INTERNAL_SERVER_ERROR",
+        message: "APP_WORKER is not available",
+        context: {},
+      }),
+    );
+  }
+
   const discord = appWorker.newDiscordUsecase();
   const result = await discord.adjustBotChannel(params);
   if (result.err) return result;
@@ -126,15 +135,15 @@ const adjustAndEnqueue = async (
 const VspoChannelApiRepository = {
   /**
    * Retrieve the Bot configuration for a server.
-   * Calls vspo-server's DiscordService.get() via RPC and transforms the response
+   * Calls the Worker's DiscordService.get() via RPC and transforms the response
    * into the bot-dashboard's GuildBotConfig domain model.
    *
-   * @param appWorker - APP_WORKER service binding to vspo-server
+   * @param appWorker - APP_WORKER service binding to the Worker
    * @param guildId - Discord guild ID
    * @returns GuildBotConfig with all registered channels marked as enabled
    * @precondition appWorker is a valid service binding with DiscordService RPC
    * @postcondition On Ok from the RPC path, all channels in the result have
-   *   enabled === true. When the RPC is unavailable, the dev-mock config is
+   *   enabled === true. In mock mode the config is
    *   returned as stored, including channels with enabled === false.
    * @idempotent true
    */
@@ -144,9 +153,6 @@ const VspoChannelApiRepository = {
   ): Promise<Result<GuildBotConfigType, AppError>> => {
     if (isDevMockActive()) {
       return Ok(devMockChannelStore.list(guildId));
-    }
-    if (isRpcUnavailable(appWorker)) {
-      return Ok(devMock.guildConfig(guildId));
     }
 
     const discord = appWorker.newDiscordUsecase();
@@ -202,16 +208,6 @@ const VspoChannelApiRepository = {
       });
       return Ok(undefined);
     }
-    if (isRpcUnavailable(appWorker)) {
-      return Err(
-        new AppError({
-          code: "INTERNAL_SERVER_ERROR",
-          message: "APP_WORKER is not available",
-          context: {},
-        }),
-      );
-    }
-
     return adjustAndEnqueue(appWorker, {
       type: "add",
       serverId: guildId,
@@ -225,7 +221,7 @@ const VspoChannelApiRepository = {
   },
 
   /**
-   * Retrieve all creators (JP and EN) from vspo-server.
+   * Retrieve all creators (JP and EN) from the Worker.
    *
    * @param appWorker - APP_WORKER service binding
    * @returns Object with jp and en creator arrays
@@ -234,7 +230,7 @@ const VspoChannelApiRepository = {
   listCreators: async (
     appWorker: ApplicationService,
   ): Promise<Result<{ jp: CreatorType[]; en: CreatorType[] }, AppError>> => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok(devMock.creators());
     }
 
@@ -297,16 +293,6 @@ const VspoChannelApiRepository = {
       devMockChannelStore.add(guildId, channelId);
       return Ok(undefined);
     }
-    if (isRpcUnavailable(appWorker)) {
-      return Err(
-        new AppError({
-          code: "INTERNAL_SERVER_ERROR",
-          message: "APP_WORKER is not available",
-          context: {},
-        }),
-      );
-    }
-
     return adjustAndEnqueue(appWorker, {
       type: "add",
       serverId: guildId,
@@ -315,7 +301,7 @@ const VspoChannelApiRepository = {
   },
 
   /**
-   * Retrieve all text channels in a Discord guild via vspo-server RPC.
+   * Retrieve all text channels in a Discord guild via Worker RPC.
    *
    * @param appWorker - APP_WORKER service binding
    * @param guildId - Discord guild ID
@@ -327,7 +313,7 @@ const VspoChannelApiRepository = {
     appWorker: ApplicationService,
     guildId: string,
   ): Promise<Result<{ id: string; name: string }[], AppError>> => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok(devMock.guildChannels(guildId));
     }
 
@@ -361,16 +347,6 @@ const VspoChannelApiRepository = {
       devMockChannelStore.remove(guildId, channelId);
       return Ok(undefined);
     }
-    if (isRpcUnavailable(appWorker)) {
-      return Err(
-        new AppError({
-          code: "INTERNAL_SERVER_ERROR",
-          message: "APP_WORKER is not available",
-          context: {},
-        }),
-      );
-    }
-
     return adjustAndEnqueue(appWorker, {
       type: "remove",
       serverId: guildId,

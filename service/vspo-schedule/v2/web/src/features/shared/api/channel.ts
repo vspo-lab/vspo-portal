@@ -1,7 +1,8 @@
+import type { Creator } from "../types/api";
 import "server-only";
 import { type ListCreators200CreatorsItem, VSPOApi } from "@vspo-lab/api";
 import { AppError, type BaseError, type Result, wrap } from "@vspo-lab/error";
-import { getCloudflareEnvironmentContext } from "@/lib/cloudflare/context";
+import { getAppWorker } from "@/lib/cloudflare/context";
 import type { Channel } from "../domain/channel";
 
 type FetchVspoMembersResult = Result<
@@ -12,21 +13,6 @@ type FetchVspoMembersResult = Result<
 >;
 
 /**
- * Worker response type for creator data
- */
-type WorkerCreatorResponse = {
-  id: string;
-  name?: string;
-  thumbnailURL?: string;
-  memberType: "vspo_jp" | "vspo_en" | "vspo_ch" | "general" | "vspo_all";
-  channel?: {
-    youtube?: {
-      name: string;
-    } | null;
-  } | null;
-};
-
-/**
  * Fetch VSPO member information
  */
 export const fetchVspoMembers = async ({
@@ -35,21 +21,19 @@ export const fetchVspoMembers = async ({
   sessionId?: string;
 }): Promise<FetchVspoMembersResult> => {
   const getVspoMembersData = async (): Promise<{ members: Channel[] }> => {
-    const { cfEnv } = await getCloudflareEnvironmentContext();
+    const worker = await getAppWorker();
 
     const members: Channel[] = [];
 
-    if (cfEnv) {
-      const { APP_WORKER } = cfEnv;
-
+    if (worker) {
       // Fetch Japanese and English members in parallel using APP_WORKER
       const [vspoJpResult, vspoEnResult] = await Promise.all([
-        APP_WORKER.newCreatorUsecase().list({
+        worker.newCreatorUsecase().list({
           limit: 100,
           page: 0,
           memberType: "vspo_jp",
         }),
-        APP_WORKER.newCreatorUsecase().list({
+        worker.newCreatorUsecase().list({
           limit: 100,
           page: 0,
           memberType: "vspo_en",
@@ -148,9 +132,7 @@ const mapToChannel = (creator: ListCreators200CreatorsItem): Channel => {
 /**
  * Convert APP_WORKER response to Channel type
  */
-const mapWorkerResponseToChannel = (
-  creator: WorkerCreatorResponse,
-): Channel => {
+const mapWorkerResponseToChannel = (creator: Creator): Channel => {
   return {
     id: creator.id,
     name: creator.channel?.youtube?.name || creator.name || "",

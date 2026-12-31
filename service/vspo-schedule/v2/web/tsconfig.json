@@ -23,7 +23,7 @@
       ]
     },
     "types": [
-      "@cloudflare/workers-types/2023-07-01"
+      "@cloudflare/workers-types"
     ],
     "plugins": [
       {
@@ -45,7 +45,6 @@
     "**/*.test.tsx",
     "**/*.stories.ts",
     "**/*.stories.tsx",
-    "vitest.config.ts",
     "vitest.setup.ts"
   ]
 }

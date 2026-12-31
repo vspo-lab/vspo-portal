@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/html";
+import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const variantClasses: Record<string, string> = {
   default: "bg-primary text-primary-foreground hover:bg-primary/90",

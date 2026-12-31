@@ -26,7 +26,7 @@ export async function generateMetadata({
   return {
     title: `${tCommon("spodule")} | ${t("title")}`,
     description: t("description"),
-    alternates: generateAlternates("/site-news"),
+    alternates: generateAlternates(locale, "/site-news"),
   };
 }
 

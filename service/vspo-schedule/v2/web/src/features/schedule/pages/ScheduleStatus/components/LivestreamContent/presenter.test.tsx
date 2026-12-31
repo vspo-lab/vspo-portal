@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { ThemeModeProvider } from "@/context/Theme";
 import { makeLivestream } from "@/features/schedule/__testutils__/fixtures";
 import type { Livestream } from "@/features/shared/domain/livestream";

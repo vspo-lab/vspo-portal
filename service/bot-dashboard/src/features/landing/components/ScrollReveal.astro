@@ -17,8 +17,6 @@ const propsSchema = z.object({
   animation: z.enum(["fade-in-up"]),
   /** Delay in ms before animation starts */
   delay: z.number().optional(),
-  /** HTML tag to render */
-  tag: z.string().optional(),
   /** Additional CSS classes */
   class: z.string().optional(),
 });
@@ -27,17 +25,14 @@ type Props = z.infer<typeof propsSchema>;
 const {
   animation,
   delay = 0,
-  tag = "div",
   class: className = "",
 } = Astro.props;
-
-const Tag = tag;
 ---
 
-<Tag
+<div
   data-scroll-reveal={animation}
   style={delay > 0 ? `--reveal-delay: ${delay}ms` : undefined}
   class={className}
 >
   <slot />
-</Tag>
+</div>

@@ -2,7 +2,7 @@ import "server-only";
 import { type ListEvents200EventsItem, VSPOApi } from "@vspo-lab/api";
 import type { BaseError, Result } from "@vspo-lab/error";
 import { AppError, wrap } from "@vspo-lab/error";
-import { getCloudflareEnvironmentContext } from "@/lib/cloudflare/context";
+import { getAppWorker } from "@/lib/cloudflare/context";
 import type { Event } from "../domain/event";
 import { eventSchema } from "../domain/event";
 
@@ -53,14 +53,12 @@ export const fetchEvents = async ({
   sessionId?: string;
 }): Promise<EventFetchResult> => {
   const getEventsData = async (): Promise<{ events: Event[] }> => {
-    const { cfEnv } = await getCloudflareEnvironmentContext();
+    const worker = await getAppWorker();
 
     let events: Event[] = [];
 
-    if (cfEnv) {
-      const { APP_WORKER } = cfEnv;
-
-      const result = await APP_WORKER.newEventUsecase().list({
+    if (worker) {
+      const result = await worker.newEventUsecase().list({
         limit: 50,
         page: 0,
         visibility: "public",

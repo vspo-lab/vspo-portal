@@ -44,6 +44,6 @@ If the rule source cannot be cited, separate it as an "improvement suggestion" a
 # Reference Documents
 
 - `docs/backend/function-documentation.md` - Function documentation conventions
-- `docs/backend/server-architecture.md` - Overall architecture
+- `docs/web-frontend/architecture.md` - Overall architecture
 - `docs/backend/pr-guidelines.md` - PR guidelines
-- `docs/security/lint.md` - Lint / Quality Check
+- `README.md` - Local checks

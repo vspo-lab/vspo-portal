@@ -1,24 +1,25 @@
 {
   "name": "@vspo-lab/error",
   "version": "0.1.0",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "module": "./dist/index.mjs",
+  "description": "",
+  "keywords": [],
+  "license": "MIT",
+  "author": "sugar-cat7",
   "files": [
     "./dist/**"
   ],
-  "description": "",
-  "keywords": [],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "tsup && tsc --emitDeclarationOnly"
-  },
-  "author": "sugar-cat7",
-  "license": "MIT",
-  "devDependencies": {
-    "tsup": "catalog:",
-    "typescript": "catalog:"
+    "build": "vp pack index.ts --format esm,cjs --no-fixed-extension --sourcemap --dts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "zod": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

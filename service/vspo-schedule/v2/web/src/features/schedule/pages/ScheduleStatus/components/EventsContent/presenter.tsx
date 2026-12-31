@@ -53,7 +53,7 @@ export const EventsContentPresenter: React.FC<PresenterProps> = ({
   return (
     <ContentSection>
       <SectionHeader>
-        <Typography variant="h5" fontWeight={600}>
+        <Typography variant="h5" sx={{ fontWeight: 600 }}>
           {t("events")}
         </Typography>
       </SectionHeader>

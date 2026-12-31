@@ -19,7 +19,7 @@ for (const key of [
 ] as const) {
   if (!(key in globalThis)) {
     Object.defineProperty(globalThis, key, {
-      value: (window as Record<string, unknown>)[key],
+      value: Reflect.get(window, key),
       writable: true,
       configurable: true,
     });

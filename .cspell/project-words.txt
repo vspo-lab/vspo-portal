@@ -6,8 +6,7 @@ aquasecurity
 Arya
 astro
 bento
-biome
-biomejs
+bilibili
 blurple
 breakpoint
 breakpoints
@@ -87,7 +86,6 @@ ofuse
 oklch
 opennextjs
 orval
-oxfmt
 oxlint
 perceivability
 PKCE
@@ -140,9 +138,7 @@ treosh
 trivy
 trivyignores
 tsconfig
-tsup
 ttfb
-turborepo
 twada
 twitcasting
 twitch
@@ -169,3 +165,4 @@ youtu
 ytimg
 zricethezav
 zustand
+esbuild

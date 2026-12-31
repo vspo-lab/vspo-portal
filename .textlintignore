@@ -1,5 +1,4 @@
 node_modules/
-.turbo/
 .next/
 dist/
 coverage/

@@ -3,6 +3,6 @@
 
 set -e
 
-pnpm biome:check
+pnpm check
 pnpm knip
-pnpm tsc
+pnpm typecheck

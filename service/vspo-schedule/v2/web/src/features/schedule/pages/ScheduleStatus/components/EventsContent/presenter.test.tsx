@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { ThemeModeProvider } from "@/context/Theme";
 import type { Event } from "@/features/shared/domain";
 import { EventsContentPresenter } from "./presenter";

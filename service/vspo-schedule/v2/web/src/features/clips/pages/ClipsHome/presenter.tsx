@@ -232,8 +232,7 @@ export const Presenter: React.FC<ClipsHomePresenterProps> = ({
           />
           <Typography
             variant="h6"
-            fontWeight={600}
-            fontSize={isMobile ? "1.1rem" : "1.25rem"}
+            sx={{ fontWeight: 600, fontSize: isMobile ? "1.1rem" : "1.25rem" }}
           >
             {t("searchDialog.timeframe")}
           </Typography>

@@ -455,7 +455,6 @@ export function Select({ id, label, options, error, ...props }: SelectProps) {
 | Tool | Purpose | Detection Range |
 |------|---------|----------------|
 | axe-core | Automated checks in CI/CD | Approx. 40% |
-| Biome lint rules | Static analysis (replaces eslint-plugin-jsx-a11y) | Basic issues |
 | Lighthouse | Comprehensive evaluation including performance | Score-based |
 
 #### axe-core Integration Example
@@ -515,5 +514,4 @@ describe("Accessibility", () => {
 - [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
 - [MUI Accessibility](https://mui.com/material-ui/getting-started/accessibility/)
 - [axe-core](https://github.com/dequelabs/axe-core)
-- [Biome Accessibility Rules](https://biomejs.dev/linter/rules/#accessibility)
 - [Design Checklist](../design/accessibility.md)

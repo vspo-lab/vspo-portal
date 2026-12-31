@@ -15,7 +15,7 @@ export type ThemeHook = {
  */
 export function useTheme(): ThemeHook {
   const initialized = useRef(false);
-  const theme = useStore($theme);
+  const theme = useStore($theme, { ssr: "initial" });
 
   useEffect(() => {
     if (!initialized.current) {

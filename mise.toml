@@ -1,0 +1,5 @@
+[tools]
+node = "26.15.1"
+"aqua:pnpm/pnpm" = "12.31.0"
+"aqua:aquasecurity/trivy" = "0.77.0"
+"aqua:gitleaks/gitleaks" = "8.30.1"

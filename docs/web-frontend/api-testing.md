@@ -11,15 +11,9 @@ pnpm --filter vspo-schedule-v2-web test:run  # Run all tests including API tests
 
 ## Architecture
 
-This repo is a frontend-only Next.js (App Router) application. There is no backend server in this codebase. API interactions are handled through the `@vspo-lab/api` package, which provides:
-
-```text
-App Router Server Component (page.tsx)
-    └── features/**/api/*Service.ts
-            └── VSPOApi client (@vspo-lab/api)
-                    ├── Production: HTTP requests to external API
-                    └── Local/Test: MockHandler (static mock data)
-```
+The [Web data layer](data-fetching.md) uses Cloudflare service bindings
+when available and the workspace API client elsewhere. Use the bundled
+fixtures for local tests and exercise failures at the network boundary.
 
 ### What to Mock in API Tests
 
@@ -202,7 +196,7 @@ service/vspo-schedule/v2/web/
 │   ├── features/*/api/*Service.ts   # Feature-specific data fetching
 │   └── lib/cloudflare/context.ts    # Cloudflare env access
 ├── __tests__/                       # Test files (when added)
-├── vitest.config.ts
+├── vite.config.ts
 └── vitest.setup.ts
 
 packages/api/
@@ -219,6 +213,6 @@ packages/api/
 │   │       ├── twitchClips.ts
 │   │       ├── youtubeClips.ts
 │   │       └── youtubeShorts.ts
-│   └── gen/openapi.ts               # Generated API types (from orval)
+│   └── gen/openapi.ts               # Checked-in API types
 └── package.json
 ```

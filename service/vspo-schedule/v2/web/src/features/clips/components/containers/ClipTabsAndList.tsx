@@ -49,9 +49,8 @@ export const ClipTabsAndList: React.FC<ClipTabsAndListProps> = ({
     return 0; // New tab (default)
   };
 
-  const [selectedTabIndex, setSelectedTabIndex] = useState(
-    getInitialTabIndex(),
-  );
+  const [selectedTabIndex, setSelectedTabIndex] =
+    useState(getInitialTabIndex());
 
   const handleTabChange = (newValue: number) => {
     setSelectedTabIndex(newValue);

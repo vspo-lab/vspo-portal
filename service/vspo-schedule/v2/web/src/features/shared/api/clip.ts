@@ -1,14 +1,14 @@
+import type { Video } from "../types/api";
 import "server-only";
-import { type ListClips200ClipsItem, VSPOApi } from "@vspo-lab/api";
+import { VSPOApi } from "@vspo-lab/api";
 import { AppError, type BaseError, type Result, wrap } from "@vspo-lab/error";
-import { getCloudflareEnvironmentContext } from "@/lib/cloudflare/context";
+import { getAppWorker } from "@/lib/cloudflare/context";
 import {
   type Clip,
   clipSchema,
   type Pagination,
   paginationSchema,
 } from "../domain/clip";
-import type { Platform } from "../domain/video";
 
 type FetchClipsParams = {
   page: number;
@@ -31,33 +31,14 @@ type ClipFetchResult = Result<
   BaseError
 >;
 
-const mapToClip = (apiClip: ListClips200ClipsItem): Clip => {
+const mapToClip = (apiClip: Video): Clip => {
   return clipSchema.parse({
     id: apiClip.rawId,
     type: "clip",
     title: apiClip.title,
     description: apiClip.description,
     thumbnailUrl: apiClip.thumbnailURL,
-    platform: apiClip.platform as Platform,
-    link: apiClip.link || "",
-    viewCount: apiClip.viewCount,
-    channelId: apiClip.rawChannelID,
-    channelTitle: apiClip.creatorName || "",
-    channelThumbnailUrl: apiClip.creatorThumbnailURL || "",
-    videoPlayerLink: apiClip.videoPlayerLink || "",
-    publishedAt: apiClip.publishedAt,
-    tags: apiClip.tags || [],
-  } satisfies Clip);
-};
-
-const mapWorkerResponseToClip = (apiClip: ListClips200ClipsItem): Clip => {
-  return clipSchema.parse({
-    id: apiClip.rawId,
-    type: "clip",
-    title: apiClip.title,
-    description: apiClip.description,
-    thumbnailUrl: apiClip.thumbnailURL,
-    platform: apiClip.platform as Platform,
+    platform: apiClip.platform,
     link: apiClip.link || "",
     viewCount: apiClip.viewCount,
     channelId: apiClip.rawChannelID,
@@ -79,14 +60,12 @@ export const fetchClips = async (
     clips: Clip[];
     pagination: Pagination;
   }> => {
-    const { cfEnv } = await getCloudflareEnvironmentContext();
+    const worker = await getAppWorker();
 
     let clips: Clip[] = [];
     let pagination: Pagination;
-    if (cfEnv) {
-      const { APP_WORKER } = cfEnv;
-
-      const result = await APP_WORKER.newClipUsecase().list({
+    if (worker) {
+      const result = await worker.newClipUsecase().list({
         limit: params.limit,
         page: params.page,
         platform: params.platform,
@@ -107,7 +86,7 @@ export const fetchClips = async (
       }
 
       if (result.val?.clips) {
-        clips = result.val.clips.map(mapWorkerResponseToClip);
+        clips = result.val.clips.map(mapToClip);
       }
 
       pagination = paginationSchema.parse({
