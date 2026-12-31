@@ -32,7 +32,6 @@
     "meta/**",
     ".astro",
     "**/*.drawio",
-    "**/worker-configuration.d.ts",
     "**/cloudflare-env.d.ts",
     "**/public/locales/**",
     "**/public/content/**",

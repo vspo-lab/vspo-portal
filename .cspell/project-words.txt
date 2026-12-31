@@ -7,8 +7,6 @@ Arya
 astro
 bento
 bilibili
-biome
-biomejs
 blurple
 breakpoint
 breakpoints
@@ -88,7 +86,6 @@ ofuse
 oklch
 opennextjs
 orval
-oxfmt
 oxlint
 perceivability
 PKCE
@@ -141,9 +138,7 @@ treosh
 trivy
 trivyignores
 tsconfig
-tsup
 ttfb
-turborepo
 twada
 twitcasting
 twitch

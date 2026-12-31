@@ -66,10 +66,11 @@
         "react",
         "react-dom",
         "wrangler",
+        "cf",
         "@opennextjs/cloudflare",
         "@cloudflare/workers-types",
         "typescript",
-        "@biomejs/biome",
+        "vite-plus",
         "astro"
       ],
       "groupName": null
@@ -81,10 +82,11 @@
         "react",
         "react-dom",
         "wrangler",
+        "cf",
         "@opennextjs/cloudflare",
         "@cloudflare/workers-types",
         "typescript",
-        "@biomejs/biome",
+        "vite-plus",
         "astro"
       ],
       "matchUpdateTypes": ["major"],
