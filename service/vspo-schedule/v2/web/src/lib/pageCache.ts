@@ -1,4 +1,5 @@
 import { routing } from "@/i18n/routing";
+import { acceptsMarkdown } from "./acceptsMarkdown";
 import { DEFAULT_TIME_ZONE, TIME_ZONE_COOKIE } from "./Const";
 
 const PAGE_COOKIES = [
@@ -49,8 +50,8 @@ export const pageVariant = (headers: Headers): PageVariant => {
       .map((tag) => tag.trim().split(/[-;]/, 1)[0].toLowerCase())
       .find((tag) => routing.locales.some((locale) => locale === tag)) ??
     routing.defaultLocale;
-  const accept = headers.get("accept")?.includes("text/markdown")
-    ? (headers.get("accept") ?? "")
+  const accept = acceptsMarkdown(headers.get("accept"))
+    ? "text/markdown"
     : "text/html";
   const router = ROUTER_HEADERS.flatMap((name) => {
     const value = headers.get(name);

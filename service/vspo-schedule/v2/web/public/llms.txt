@@ -1,0 +1,26 @@
+# すぽじゅーる (VSPO Schedule)
+
+Unofficial fan site for VSPO! (ぶいすぽっ!) that lists streaming schedules, clips, free chats, and events. Member-only streams are not listed.
+
+> About this site: https://www.vspo-schedule.com/about
+
+## Pages
+
+- [Schedule](https://www.vspo-schedule.com/schedule/all) — live, upcoming, and archive streaming schedule.
+- [Clips](https://www.vspo-schedule.com/clips) — popular YouTube clips, YouTube Shorts, and Twitch clips.
+- [Free chat](https://www.vspo-schedule.com/freechat) — member free-chat rooms.
+- [Multiview](https://www.vspo-schedule.com/multiview) — watch multiple streams at once.
+- [About](https://www.vspo-schedule.com/about), [Terms](https://www.vspo-schedule.com/terms), [Privacy policy](https://www.vspo-schedule.com/privacy-policy), [Site news](https://www.vspo-schedule.com/site-news).
+
+Every page above is also available as Markdown: request it with the `Accept: text/markdown` header.
+
+## MCP
+
+- Streamable HTTP endpoint: `https://www.vspo-schedule.com/mcp`
+- Server card: `https://www.vspo-schedule.com/mcp/server-card`
+
+## Data
+
+- Data is updated when the page loads; live streams appear roughly 1-5 minutes after they start on YouTube.
+- Sources: the YouTube, Twitch, and TwitCasting APIs.
+- This is an unofficial fan site run by an individual, not affiliated with VSPO! or the platform providers. Do not scrape video or thumbnail data; use the providers' own APIs.

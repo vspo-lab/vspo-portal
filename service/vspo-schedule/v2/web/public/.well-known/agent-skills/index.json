@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "type": "skill-md",
+      "name": "vspo-schedule",
+      "digest": "sha256:cee95c2cc17555e9b1c94f12b176129f3edde59933518b8e149d3d980ac1c4ca",
+      "url": "https://www.vspo-schedule.com/.well-known/agent-skills/vspo-schedule/SKILL.md",
+      "description": "Read VSPO! schedule and clip data from vspo-schedule.com over MCP or Markdown."
+    }
+  ]
+}

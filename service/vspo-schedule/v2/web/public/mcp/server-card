@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.vspo-schedule/schedule",
+  "version": "0.1.0",
+  "title": "VSPO Schedule",
+  "description": "Read-only schedule and clips data for the VSPO! fan site.",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.vspo-schedule.com/mcp"
+    }
+  ]
+}

@@ -43,7 +43,6 @@ yarn-error.log*
 next-env.d.ts
 
 # sitemaps
-**/public/robots.txt
 **/public/sitemap.xml
 **/public/sitemap-0.xml
 

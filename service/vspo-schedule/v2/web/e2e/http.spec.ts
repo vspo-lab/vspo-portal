@@ -24,7 +24,7 @@ test.describe("HTTP レベルの振る舞い", () => {
   test("robots.txt と sitemap.xml が配信される", async ({ request }) => {
     const robots = await request.get("/robots.txt");
     expect(robots.ok()).toBeTruthy();
-    expect(await robots.text()).toContain("User-Agent");
+    expect(await robots.text()).toContain("Content-Signal");
 
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.ok()).toBeTruthy();
@@ -51,6 +51,43 @@ test.describe("HTTP レベルの振る舞い", () => {
     const ko = await request.get("/ko/schedule/all");
     expect(ko.ok()).toBeTruthy();
     expect(await ko.text()).toContain('lang="ko"');
+  });
+
+  test("Accept: text/markdown には Markdown を返す", async ({ request }) => {
+    const headers = { accept: "text/markdown" };
+    for (const path of ["/about", "/en/schedule/all", "/clips"]) {
+      const response = await request.get(path, { headers });
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toContain("text/markdown");
+      expect(response.headers().vary?.toLowerCase()).toContain("accept");
+      expect(await response.text()).toMatch(/^# /);
+    }
+    const missing = await request.get("/definitely-missing", { headers });
+    expect(missing.status()).toBe(404);
+  });
+
+  test("MCP でスケジュールと切り抜きを読める", async ({ request }) => {
+    const call = (method: string, params: object) =>
+      request.post("/mcp", {
+        headers: {
+          accept: "application/json, text/event-stream",
+          "mcp-protocol-version": "2025-06-18",
+        },
+        data: { jsonrpc: "2.0", id: 1, method, params },
+      });
+
+    const list = await call("tools/list", {});
+    expect(list.ok()).toBeTruthy();
+    expect(await list.text()).toContain("get_schedule");
+
+    for (const params of [
+      { name: "get_schedule", arguments: { status: "live" } },
+      { name: "get_clips", arguments: { platform: "youtube" } },
+    ]) {
+      const result = await (await call("tools/call", params)).text();
+      expect(result).toContain('"structuredContent":{"items":[');
+      expect(result).not.toContain('"isError":true');
+    }
   });
 
   test("未知のパスは 404 を返す", async ({ request }) => {
