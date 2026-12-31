@@ -3,16 +3,16 @@
   "plansDirectory": "./docs/plan",
   "permissions": {
     "allow": [
-      "Bash(*)",
       "Read(*)",
-      "Write(*)",
-      "Edit(*)",
-      "MultiEdit(*)",
       "Skill:*",
       "TodoRead(*)",
       "TodoWrite(*)",
       "WebSearch(*)",
       "Agent(*)",
+      "Bash(pnpm:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(git:*)",
       "Bash(./scripts/*)"
     ],
     "deny": [
@@ -34,7 +34,8 @@
       "Bash(wget * | sh)",
       "Bash(pnpm publish*)",
       "Bash(npm publish*)"
-    ]
+    ],
+    "defaultMode": "acceptEdits"
   },
   "hooks": {
     "PreToolUse": [

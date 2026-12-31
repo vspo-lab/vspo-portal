@@ -2,7 +2,7 @@
   "mcpServers": {
     "drawio": {
       "command": "npx",
-      "args": ["@drawio/mcp"],
+      "args": ["-y", "@drawio/mcp@1.15.5"],
       "env": {}
     }
   }
