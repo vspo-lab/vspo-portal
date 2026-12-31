@@ -36,8 +36,7 @@
     "**/public/locales/**",
     "**/public/content/**",
     "docs/approuter/**",
-    "docs/plan/**",
-    "docs/superpowers/**"
+    "docs/plan/**"
   ],
   "files": ["**/*.{ts,tsx,js,jsx,md,json}"],
   "allowCompoundWords": true

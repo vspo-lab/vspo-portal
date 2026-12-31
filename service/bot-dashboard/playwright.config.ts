@@ -9,7 +9,6 @@ const webServerEnv = {
   ...process.env,
   DEV_MOCK_AUTH: "true",
   DISCORD_CLIENT_ID: "e2e-client-id",
-  DISCORD_CLIENT_SECRET: "e2e-client-secret",
   DISCORD_REDIRECT_URI: `${baseURL}/auth/callback`,
   DISCORD_BOT_CLIENT_ID: "e2e-bot-id",
   CONTACT_FORM_URL: "https://example.com/contact",

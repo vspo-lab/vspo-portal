@@ -43,24 +43,9 @@ const createMockVSPOApi = (): Pick<VSPOApi, "streams" | "clips" | "events" | "cr
 });
 ```
 
-### MockHandler (Built-in Mock Data)
+### Built-in Sample Data
 
-The `@vspo-lab/api` package includes a `MockHandler` that returns pre-defined mock data for local development and testing:
-
-```typescript
-import { MockHandler } from "@vspo-lab/api/mock";
-
-// Returns mock stream data
-const streams = MockHandler.getStreams({ limit: "10", page: "0" });
-
-// Returns mock clips filtered by platform and clip type
-const clips = MockHandler.getClips({ platform: "youtube", clipType: "clip" });
-
-// Returns mock creators
-const creators = MockHandler.getCreators({});
-```
-
-`MockHandler` is automatically used by `VSPOApi` when `ENV=local` or the base URL contains `localhost` (see `isLocalEnv()`).
+When `ENV=local` or the API base URL contains `localhost`, `VSPOApi` returns its bundled sample data. The handler behind it is internal to `@vspo-lab/api` and cannot be imported.
 
 ### External Service Mock
 
