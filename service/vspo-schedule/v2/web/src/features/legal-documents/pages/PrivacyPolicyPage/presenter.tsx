@@ -58,9 +58,13 @@ export const PrivacyPolicyPagePresenter: React.FC = () => {
       <h2>{t("article7.title")}</h2>
       <p>
         {t("article7.content")}
-        <a href={QA_LINK} target="_blank" rel="noopener noreferrer">
-          {t("article7.linkText")}
-        </a>
+        {QA_LINK ? (
+          <a href={QA_LINK} target="_blank" rel="noopener noreferrer">
+            {t("article7.linkText")}
+          </a>
+        ) : (
+          t("article7.linkText")
+        )}
         {t("article7.suffix")}
       </p>
     </AgreementDocument>

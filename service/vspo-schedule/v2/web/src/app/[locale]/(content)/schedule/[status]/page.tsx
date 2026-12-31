@@ -51,7 +51,7 @@ export async function generateMetadata({
   return {
     title: `${tCommon("spodule")} | ${title}`,
     description: t("description"),
-    alternates: generateAlternates(`/schedule/${status}`),
+    alternates: generateAlternates(locale, `/schedule/${status}`),
   };
 }
 

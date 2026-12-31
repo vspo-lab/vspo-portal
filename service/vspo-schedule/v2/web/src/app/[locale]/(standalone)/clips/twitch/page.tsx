@@ -24,7 +24,7 @@ export async function generateMetadata({
   return {
     title: t("twitchClips.title"),
     description: t("twitchClips.description"),
-    alternates: generateAlternates("/clips/twitch"),
+    alternates: generateAlternates(locale, "/clips/twitch"),
   };
 }
 
