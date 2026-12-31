@@ -41,6 +41,16 @@
       "service": "dev-vspo-schedule-web",
     },
   ],
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1101",
+      "simple": {
+        "limit": 120,
+        "period": 60,
+      },
+    },
+  ],
   "r2_buckets": [
     {
       "binding": "NEXT_INC_CACHE_R2_BUCKET",
@@ -86,6 +96,16 @@
         {
           "binding": "WORKER_SELF_REFERENCE",
           "service": "prd-vspo-schedule-web",
+        },
+      ],
+      "ratelimits": [
+        {
+          "name": "RATE_LIMITER",
+          "namespace_id": "1001",
+          "simple": {
+            "limit": 120,
+            "period": 60,
+          },
         },
       ],
       "r2_buckets": [
