@@ -20,7 +20,7 @@
     {
       "identifier": "urn:air:www.vspo-schedule.com:schedule:skill",
       "displayName": "VSPO Schedule skill",
-      "type": "text/markdown",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://www.vspo-schedule.com/.well-known/agent-skills/vspo-schedule/SKILL.md",
       "description": "How to read VSPO! schedules and clips over MCP or Markdown.",
       "representativeQueries": [
