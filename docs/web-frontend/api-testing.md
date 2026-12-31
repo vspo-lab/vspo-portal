@@ -20,37 +20,12 @@ fixtures for local tests and exercise failures at the network boundary.
 | Layer | What to Mock | How |
 |-------|-------------|-----|
 | `VSPOApi` client methods | HTTP calls to external API | `vi.fn()` on `streams.list`, `events.list`, etc. |
-| `MockHandler` | Pre-built static data for all endpoints | Import directly from `@vspo-lab/api/mock` |
-| Cloudflare bindings | `APP_WORKER` service binding | Mock `getCloudflareEnvironmentContext()` |
+| Cloudflare bindings | `APP_WORKER` service binding | Mock `getAppWorker()` |
 | `wrap()` behavior | Error wrapping | Return `Ok(...)` or `Err(...)` directly |
 
-## MockHandler (Built-in Mock System)
+## Built-in Sample Data
 
-The `@vspo-lab/api` package ships with a `MockHandler` that provides static mock data for every endpoint. This is the primary mechanism for local development and can be reused in tests.
-
-```typescript
-import { MockHandler } from "@vspo-lab/api/mock";
-import type { ListStreamsParams, ListClipsParams } from "@vspo-lab/api";
-
-// Get mock streams
-const streams = MockHandler.getStreams({} as ListStreamsParams);
-
-// Get mock clips filtered by platform
-const clips = MockHandler.getClips({ platform: "youtube", clipType: "clip" } as ListClipsParams);
-
-// Search streams by ID
-const searched = MockHandler.searchStreams({ streamIds: ["id-1", "id-2"] });
-
-// Get a specific event
-const event = MockHandler.getEvent("event-id-123");
-
-// Get mock creators, freechats, events
-const creators = MockHandler.getCreators({});
-const freechats = MockHandler.getFreechats({});
-const events = MockHandler.getEvents({});
-```
-
-`MockHandler` is automatically activated when `ENV=local` or the API base URL contains `localhost`.
+When `ENV=local` or the API base URL contains `localhost`, `VSPOApi` returns its bundled sample data. The handler behind it is internal to `@vspo-lab/api` and cannot be imported.
 
 ## VSPOApi Client Mock
 
@@ -144,20 +119,14 @@ describe("fetchLivestreams", () => {
 
 ## Cloudflare Service Binding Mock
 
-When testing the Cloudflare Workers path (used in production), mock the environment context:
+When testing the Cloudflare Workers path (used in production), mock the service binding:
 
 ```typescript
-import { getCloudflareEnvironmentContext } from "@/lib/cloudflare/context";
-
 vi.mock("@/lib/cloudflare/context", () => ({
-  getCloudflareEnvironmentContext: vi.fn().mockResolvedValue({
-    cfEnv: {
-      APP_WORKER: {
-        newStreamUsecase: () => ({
-          list: vi.fn().mockResolvedValue(Ok({ streams: [] })),
-        }),
-      },
-    },
+  getAppWorker: vi.fn().mockResolvedValue({
+    newStreamUsecase: () => ({
+      list: vi.fn().mockResolvedValue(Ok({ streams: [] })),
+    }),
   }),
 }));
 ```
