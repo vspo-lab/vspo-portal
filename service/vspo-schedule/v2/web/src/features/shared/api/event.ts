@@ -47,10 +47,8 @@ const transformEventsToDomain = (
 export const fetchEvents = async ({
   startedDateFrom,
   startedDateTo,
-  sessionId,
 }: FetchEventsParams & {
   startedDate?: string;
-  sessionId?: string;
 }): Promise<EventFetchResult> => {
   const getEventsData = async (): Promise<{ events: Event[] }> => {
     const worker = await getAppWorker();
@@ -75,7 +73,6 @@ export const fetchEvents = async ({
       // Use regular VSPO API
       const client = new VSPOApi({
         baseUrl: process.env.API_URL_V2 || "",
-        sessionId,
       });
 
       const result = await client.events.list({

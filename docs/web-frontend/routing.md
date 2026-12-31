@@ -140,4 +140,4 @@ const internalRoutes = {
 
 ## Middleware
 
-See [Middleware](./middleware.md) for the full request flow, locale resolution algorithm, timezone/session handling, and cookie settings.
+See [Middleware](./middleware.md) for the full request flow and locale resolution algorithm.

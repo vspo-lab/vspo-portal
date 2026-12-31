@@ -16,6 +16,7 @@ import type React from "react";
 import { useMemo } from "react";
 import { VideoCard } from "@/features/shared/components/Elements/Card/VideoCard";
 import type { Livestream } from "@/features/shared/domain/livestream";
+import imageLoader from "@/lib/imageLoader";
 import { formatDate } from "@/lib/utils";
 
 // VideoCard Component
@@ -167,7 +168,10 @@ export const LivestreamCard: React.FC<LivestreamCardProps> = (props) => {
   const title = livestream.title || "";
   const channelTitle = livestream.channelTitle || "";
   const scheduledStartTime = livestream.scheduledStartTime || "";
-  const iconUrl = livestream.channelThumbnailUrl || "";
+  const iconUrl = imageLoader({
+    src: livestream.channelThumbnailUrl || "",
+    width: 72,
+  });
 
   const livestreamStatus = useMemo(
     () => getLiveStatus(livestream),
@@ -213,7 +217,11 @@ export const LivestreamCard: React.FC<LivestreamCardProps> = (props) => {
               <Box>
                 {additionalMembers.length > 0 ? (
                   <StyledAvatarGroup max={isMobile ? 3 : 4}>
-                    <StyledAvatar src={iconUrl} alt={channelTitle} />
+                    <StyledAvatar
+                      src={iconUrl}
+                      alt={channelTitle}
+                      slotProps={{ img: { loading: "lazy" } }}
+                    />
                     {additionalMembers.map((member) => (
                       <StyledAvatar
                         key={member.name}
@@ -223,7 +231,11 @@ export const LivestreamCard: React.FC<LivestreamCardProps> = (props) => {
                     ))}
                   </StyledAvatarGroup>
                 ) : (
-                  <StyledAvatar src={iconUrl} alt={channelTitle} />
+                  <StyledAvatar
+                    src={iconUrl}
+                    alt={channelTitle}
+                    slotProps={{ img: { loading: "lazy" } }}
+                  />
                 )}
               </Box>
 

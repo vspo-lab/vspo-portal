@@ -33,7 +33,6 @@ const nextConfig = {
     optimizePackageImports: [
       "@mui/icons-material",
       "date-fns-tz",
-      "@fortawesome/free-solid-svg-icons",
       "@fortawesome/free-brands-svg-icons",
     ],
     staleTimes: {
@@ -42,37 +41,9 @@ const nextConfig = {
     },
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 3600,
-    remotePatterns: [
-      {
-        hostname: "localhost",
-        protocol: "http",
-        port: "3000",
-        pathname: "**",
-      },
-      {
-        hostname: "imagegw03.twitcasting.tv",
-        protocol: "http",
-        port: "",
-        pathname: "**",
-      },
-      ...[
-        "i.ytimg.com",
-        "vod-secure.twitch.tv",
-        "static-cdn.jtvnw.net",
-        "imagegw03.twitcasting.tv",
-        "secure-dcdn.cdn.nimg.jp",
-        "yt3.googleusercontent.com",
-        "yt3.ggpht.com",
-        "clips-media-assets2.twitch.tv",
-      ].map((hostname) => ({
-        hostname,
-        protocol: "https",
-        port: "",
-        pathname: "**",
-      })),
-    ],
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
+    deviceSizes: [640, 750, 828, 1080, 1200, 1280],
   },
   skipProxyUrlNormalize: true,
   async headers() {

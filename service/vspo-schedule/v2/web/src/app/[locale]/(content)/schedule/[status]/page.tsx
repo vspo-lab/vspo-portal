@@ -10,11 +10,7 @@ import type { FavoriteSearchCondition } from "@/features/schedule/types/favorite
 import { groupLivestreamsByDate } from "@/features/schedule/utils/groupLivestreamsByDate";
 import { ScheduleSkeleton } from "@/features/shared/components/Elements/Loading/ScheduleSkeleton";
 import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout";
-import {
-  DEFAULT_TIME_ZONE,
-  SESSION_ID_COOKIE,
-  TIME_ZONE_COOKIE,
-} from "@/lib/Const";
+import { DEFAULT_TIME_ZONE, TIME_ZONE_COOKIE } from "@/lib/Const";
 import { generateAlternates } from "@/lib/metadata";
 import { formatDate } from "@/lib/utils";
 
@@ -79,7 +75,6 @@ async function ScheduleContent({
   const cookieStore = await cookies();
   const timeZone =
     cookieStore.get(TIME_ZONE_COOKIE)?.value ?? DEFAULT_TIME_ZONE;
-  const sessionId = cookieStore.get(SESSION_ID_COOKIE)?.value;
 
   // Favorite search conditions from cookie
   const favoriteCookie = cookieStore.get("favorite-search-condition")?.value;
@@ -136,7 +131,6 @@ async function ScheduleContent({
     timeZone,
     memberType,
     platform,
-    sessionId,
   });
 
   const livestreams = schedule.livestreams || [];

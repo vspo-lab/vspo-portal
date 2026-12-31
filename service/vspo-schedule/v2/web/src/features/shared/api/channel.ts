@@ -15,11 +15,7 @@ type FetchVspoMembersResult = Result<
 /**
  * Fetch VSPO member information
  */
-export const fetchVspoMembers = async ({
-  sessionId,
-}: {
-  sessionId?: string;
-}): Promise<FetchVspoMembersResult> => {
+export const fetchVspoMembers = async (): Promise<FetchVspoMembersResult> => {
   const getVspoMembersData = async (): Promise<{ members: Channel[] }> => {
     const worker = await getAppWorker();
 
@@ -65,7 +61,6 @@ export const fetchVspoMembers = async ({
       // Use regular VSPO API
       const client = new VSPOApi({
         baseUrl: process.env.API_URL_V2 || "",
-        sessionId: sessionId,
       });
 
       // Fetch Japanese and English members in parallel
@@ -111,7 +106,7 @@ export const fetchVspoMembers = async ({
         message: "Failed to fetch VSPO members",
         code: "INTERNAL_SERVER_ERROR",
         cause: error,
-        context: { sessionId },
+        context: {},
       }),
   );
 };

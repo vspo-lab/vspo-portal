@@ -18,12 +18,23 @@ Next.js 16 + Cloudflare Workers でのキャッシュ戦略ガイド。
 
 | ページ | レンダリング | revalidate | 理由 |
 |--------|-------------|-----------|------|
-| schedule/[status] | `force-dynamic` | - | cookies依存 (timezone, favorite, sessionId) |
+| schedule/[status] | `force-dynamic` | - | cookies依存 (timezone, favorite) |
 | clips (4ページ) | `force-dynamic` | - | searchParams依存 → ISR不可 |
 | freechat | ISR | 1800s (30分) | 公開データ、低頻度更新 |
 | multiview | ISR | 60s (1分) | 公開データ、ライブ配信リスト |
 | site-news/[id] | ISR | 3600s (1時間) | 静的コンテンツ |
 | about, terms, privacy | Static | ∞ | generateStaticParams |
+
+### ページ応答のキャッシュ (Workers Cache)
+
+すべてのページは `worker.ts` の `Pages` を通り、Cloudflare の Workers Cache が応答する。`force-dynamic` のページも対象になる。
+
+- 鮮度は 60 秒。期限後の 60 秒間は古い応答を返しながら裏で更新する。
+- ブラウザには `max-age=0, must-revalidate` を返し、戻る操作の復元 (bfcache) を妨げる `no-store` は使わない。
+- 表示を変える値 (`time-zone`、`favorite-search-condition`、`NEXT_LOCALE` の各 Cookie、`Accept-Language` の言語、Markdown の要求) だけを `ctx.props` に入れる。値が違えば別のキャッシュになる。
+- それ以外の Cookie はページに渡らない。**表示を変える Cookie やヘッダーを増やすときは `src/lib/pageCache.ts` に追加する。**
+- API、`_next`、GET / HEAD 以外、ISR の再生成はキャッシュを通らない。200 以外の応答は保存しない。
+- 配備すると新しい版のキャッシュに切り替わる。
 
 ### 制約事項
 

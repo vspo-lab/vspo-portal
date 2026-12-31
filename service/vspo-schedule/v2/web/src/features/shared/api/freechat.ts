@@ -7,7 +7,6 @@ import { type Freechat, freechatSchema } from "../domain/freechat";
 
 type FetchFreechatsParams = {
   lang?: string;
-  sessionId?: string;
 };
 
 type FreechatFetchResult = Result<
@@ -71,7 +70,6 @@ export const fetchFreechats = async (
       // Use regular VSPO API
       const api = new VSPOApi({
         baseUrl: process.env.API_URL_V2 || "",
-        sessionId: params.sessionId,
       });
 
       const result = await api.freechats.list({

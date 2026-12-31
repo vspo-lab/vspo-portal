@@ -14,6 +14,7 @@ import { Box } from "@mui/system";
 import type React from "react";
 import { VideoCard } from "@/features/shared/components/Elements/Card/VideoCard";
 import type { Freechat } from "../../../shared/domain/freechat";
+import imageLoader from "@/lib/imageLoader";
 
 // Styled components
 const StyledCard = styled(Card)(() => ({
@@ -116,7 +117,10 @@ export const FreechatCardPresenter: React.FC<FreechatCardPresenterProps> = ({
 
   const title = freechat.title || "";
   const channelTitle = freechat.channelTitle || "";
-  const iconUrl = freechat.channelThumbnailUrl || "";
+  const iconUrl = imageLoader({
+    src: freechat.channelThumbnailUrl || "",
+    width: 72,
+  });
 
   return (
     <VideoCard video={freechat}>
@@ -142,7 +146,11 @@ export const FreechatCardPresenter: React.FC<FreechatCardPresenterProps> = ({
               <Box>
                 {additionalMembers.length > 0 ? (
                   <StyledAvatarGroup max={isMobile ? 3 : 4}>
-                    <StyledAvatar src={iconUrl} alt={channelTitle} />
+                    <StyledAvatar
+                      src={iconUrl}
+                      alt={channelTitle}
+                      slotProps={{ img: { loading: "lazy" } }}
+                    />
                     {additionalMembers.map((member) => (
                       <StyledAvatar
                         key={member.name}
@@ -152,7 +160,11 @@ export const FreechatCardPresenter: React.FC<FreechatCardPresenterProps> = ({
                     ))}
                   </StyledAvatarGroup>
                 ) : (
-                  <StyledAvatar src={iconUrl} alt={channelTitle} />
+                  <StyledAvatar
+                    src={iconUrl}
+                    alt={channelTitle}
+                    slotProps={{ img: { loading: "lazy" } }}
+                  />
                 )}
               </Box>
             </Box>
