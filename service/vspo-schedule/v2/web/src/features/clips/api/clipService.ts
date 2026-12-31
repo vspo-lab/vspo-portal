@@ -13,7 +13,6 @@ type ClipService = {
 type FetchClipServiceParams = {
   beforePublishedAtDate?: string;
   afterPublishedAtDate?: string;
-  sessionId?: string;
 };
 
 /**
@@ -25,7 +24,7 @@ type FetchClipServiceParams = {
 const fetchClipService = async (
   params: FetchClipServiceParams,
 ): Promise<ClipService> => {
-  const { beforePublishedAtDate, afterPublishedAtDate, sessionId } = params;
+  const { beforePublishedAtDate, afterPublishedAtDate } = params;
 
   const ITEMS_PER_CATEGORY = 10;
 
@@ -39,7 +38,6 @@ const fetchClipService = async (
       orderKey: "viewCount",
       beforePublishedAtDate,
       afterPublishedAtDate,
-      sessionId,
     }),
     fetchClips({
       platform: "youtube",
@@ -50,7 +48,6 @@ const fetchClipService = async (
       orderKey: "viewCount",
       beforePublishedAtDate,
       afterPublishedAtDate,
-      sessionId,
     }),
     fetchClips({
       platform: "twitch",
@@ -61,11 +58,8 @@ const fetchClipService = async (
       orderKey: "viewCount",
       beforePublishedAtDate,
       afterPublishedAtDate,
-      sessionId,
     }),
-    fetchVspoMembers({
-      sessionId,
-    }),
+    fetchVspoMembers(),
   ]);
 
   const popularYoutubeClips =
@@ -109,7 +103,6 @@ type FetchSingleClipServiceParams = {
   order: "asc" | "desc";
   orderKey: "viewCount" | "publishedAt";
   afterPublishedAtDate?: string;
-  sessionId?: string;
 };
 
 /**
@@ -129,7 +122,6 @@ const fetchSingleClipService = async (
     order,
     orderKey,
     afterPublishedAtDate,
-    sessionId,
   } = params;
 
   const result = await fetchClips({
@@ -140,7 +132,6 @@ const fetchSingleClipService = async (
     order,
     orderKey,
     afterPublishedAtDate,
-    sessionId,
   });
 
   const clipResult =

@@ -29,6 +29,7 @@ import type { Platform, Video } from "@/features/shared/domain/video";
 import { convertVideoPlayerLink } from "@/features/shared/utils";
 import { useTimeZoneContext, useVideoModalContext } from "@/hooks";
 import { usePathname } from "@/i18n/navigation";
+import imageLoader from "@/lib/imageLoader";
 import { formatDate } from "@/lib/utils";
 import { Link, PlatformIcon } from "..";
 import { ChatEmbed } from "../ChatEmbed";
@@ -222,7 +223,10 @@ const LivestreamInfoTabsPresenter: React.FC<
               mb: 2,
             }}
           >
-            <Avatar src={video.channelThumbnailUrl} />
+            <Avatar
+              src={imageLoader({ src: video.channelThumbnailUrl, width: 72 })}
+              slotProps={{ img: { loading: "lazy" } }}
+            />
             <TypographySmallOnMobile variant="h6" style={{ marginLeft: 8 }}>
               {video.channelTitle}
             </TypographySmallOnMobile>
@@ -390,7 +394,10 @@ const FreechatInfoTabsPresenter: React.FC<
               mb: 2,
             }}
           >
-            <Avatar src={video.channelThumbnailUrl} />
+            <Avatar
+              src={imageLoader({ src: video.channelThumbnailUrl, width: 72 })}
+              slotProps={{ img: { loading: "lazy" } }}
+            />
             <TypographySmallOnMobile variant="h6" style={{ marginLeft: 8 }}>
               {video.channelTitle}
             </TypographySmallOnMobile>
@@ -524,7 +531,10 @@ const ClipInfoTabsPresenter: React.FC<
               mb: 2,
             }}
           >
-            <Avatar src={video.channelThumbnailUrl} />
+            <Avatar
+              src={imageLoader({ src: video.channelThumbnailUrl, width: 72 })}
+              slotProps={{ img: { loading: "lazy" } }}
+            />
             <TypographySmallOnMobile variant="h6" style={{ marginLeft: 8 }}>
               {video.channelTitle}
             </TypographySmallOnMobile>

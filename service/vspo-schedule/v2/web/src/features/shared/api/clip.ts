@@ -20,7 +20,6 @@ type FetchClipsParams = {
   orderKey: "viewCount" | "publishedAt";
   beforePublishedAtDate?: string;
   afterPublishedAtDate?: string;
-  sessionId?: string;
 };
 
 type ClipFetchResult = Result<
@@ -100,7 +99,6 @@ export const fetchClips = async (
       const { page, limit, platform, order, orderKey } = params;
       const client = new VSPOApi({
         baseUrl: process.env.API_URL_V2 || "",
-        sessionId: params.sessionId,
       });
 
       const result = await client.clips.list({

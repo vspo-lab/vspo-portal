@@ -67,7 +67,8 @@ export const Footer: React.FC<Props> = ({
           mt: 1,
         }}
       >
-        &copy; {t("spodule")} {getCurrentUTCDate().getFullYear()}
+        &copy; {t("spodule")}{" "}
+        {formatDate(getCurrentUTCDate(), "yyyy", { timeZone })}
       </Typography>
     </Box>
   );

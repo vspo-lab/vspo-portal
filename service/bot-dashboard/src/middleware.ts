@@ -22,7 +22,7 @@ const MOCK_USER = {
  *
  * CSP note: `'unsafe-inline'` in script-src is required while `<ClientRouter />` is active.
  * Once ClientRouter is removed, migrate to Astro built-in `security.csp` with hash-based
- * directives (see docs/astro/19_CSP_BUILTIN.md).
+ * directives.
  */
 const STATIC_HEADERS: ReadonlyArray<readonly [string, string]> = [
   ["X-Content-Type-Options", "nosniff"],

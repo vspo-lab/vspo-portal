@@ -2,7 +2,7 @@
 
 ## Overview
 
-`src/middleware.ts` intercepts all requests (except `/_next`, `/api/`, and static files) to handle locale routing, timezone, and session tracking.
+`src/middleware.ts` intercepts all requests (except `/_next`, `/api/`, and static files) to handle locale routing only. It is the `next-intl` default middleware and performs no additional cookie handling.
 
 ## Request Flow
 
@@ -10,9 +10,7 @@
 Request
   → Skip if static file / _next / api (matcher config)
   → createIntlMiddleware(routing): resolve locale, redirect if needed
-  → setTimeZone(): initialize time-zone cookie
-  → setSessionId(): generate x-session-id if missing
-  → NextResponse (with cookies set)
+  → NextResponse
 ```
 
 ## Locale Resolution
@@ -28,27 +26,6 @@ If the URL has no locale prefix, middleware redirects to `/{locale}/{path}`.
 
 Supported locales: `en`, `ja`, `cn`, `tw`, `ko`.
 
-## Timezone
+## Cookies
 
-Sets `time-zone` cookie if not present. Default: `Asia/Tokyo`.
-
-The cookie is read by Server Components via `cookies()` from `next/headers` to format dates in the user's timezone. Users can change it via the `TimeZoneSelector` component, which updates the cookie and triggers a page refresh.
-
-## Session ID
-
-Generates a `crypto.randomUUID()` and stores it in the `x-session-id` cookie if not present. Used for analytics and API request tracking.
-
-## Cookie Settings
-
-All cookies share the same configuration:
-
-| Setting | Value |
-|---------|-------|
-| `maxAge` | 34560000 (400 days) |
-| `path` | `/` |
-
-| Cookie | Purpose | Default |
-|--------|---------|---------|
-| `NEXT_LOCALE` | User's locale | `ja` |
-| `time-zone` | User's timezone | `Asia/Tokyo` |
-| `x-session-id` | Analytics session | Auto-generated UUID |
+The middleware only manages the `NEXT_LOCALE` cookie. The `time-zone` cookie is written by the client (`TimeZoneSelector`) only when the user changes their timezone; there is no middleware default.

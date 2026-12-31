@@ -15,7 +15,7 @@ Next.js 16 application using the **App Router**, deployed to Cloudflare Workers 
 | Error Handling | Result type (`@vspo-lab/error`) |
 | Date | date-fns + date-fns-tz (display), `@vspo-lab/dayjs` (UTC ops) |
 | Runtime | Cloudflare Workers |
-| Grid Layout | react-grid-layout v2 |
+| Grid Layout | react-grid-layout |
 
 ## Related Documents
 
@@ -28,7 +28,7 @@ Next.js 16 application using the **App Router**, deployed to Cloudflare Workers 
 | [Styling](./styling.md) | MUI + Emotion theming and component styling |
 | [Shared Components](./shared-components.md) | Layout, VideoCard, VideoModal, common UI elements |
 | [Multiview](./multiview.md) | Multi-stream viewer, grid layouts, playback controls |
-| [Middleware](./middleware.md) | Locale routing, timezone, session tracking |
+| [Middleware](./middleware.md) | Locale routing |
 | [PWA](./pwa.md) | Progressive Web App configuration and caching |
 
 ## Directory Structure
@@ -72,7 +72,7 @@ service/vspo-schedule/v2/web/src/
 ├── lib/                           # Utilities (Const, i18n, cloudflare, markdown)
 ├── constants/navigation.ts        # Route definitions
 ├── hooks/                         # Shared hooks (useCookie, etc.)
-├── middleware.ts                   # Locale, timezone, session ID handling
+├── middleware.ts                   # Locale routing
 └── styles/                        # Global styles
 ```
 

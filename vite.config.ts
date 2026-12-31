@@ -2,7 +2,6 @@ import { defineConfig } from "vite-plus";
 
 const generatedAndBuildOutput = [
   "**/node_modules/**",
-  "**/.nx/**",
   "**/.wrangler/**",
   "**/.cloudflare/**",
   "**/storybook-static/**",
@@ -18,7 +17,6 @@ const generatedAndBuildOutput = [
   "**/.vscode/**",
   "**/gen/**",
   "**/.open-next/**",
-  "**/.mastra/**",
   "service/vspo-schedule/v2/web/**/*.d.ts",
   "**/.pnpm-store/**",
   "**/coverage/**",

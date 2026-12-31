@@ -120,7 +120,7 @@ The suite runs against a production build (`next start` on port 4010) rather tha
 
 ### Where the external boundary is
 
-The only external dependency is the VSPO API. The `webServer` sets `ENV=local`, which makes `@vspo-lab/api` return its bundled mock data (`packages/api/src/mock`) instead of calling the API, so streams, clips, events and freechats are fixed. Everything in this repository runs for real: Next.js routing and redirects, `next-intl`, middleware cookies (time zone, session id), server components, MUI client components.
+The only external dependency is the VSPO API. The `webServer` sets `ENV=local`, which makes `@vspo-lab/api` return its bundled mock data (`packages/api/src/mock`) instead of calling the API, so streams, clips, events and freechats are fixed. Everything in this repository runs for real: Next.js routing and redirects, `next-intl`, the time-zone cookie, server components, MUI client components.
 
 Consequences to keep in mind:
 

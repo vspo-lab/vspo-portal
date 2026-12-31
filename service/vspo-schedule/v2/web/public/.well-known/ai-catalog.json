@@ -1,0 +1,32 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "すぽじゅーる (VSPO Schedule)",
+    "identifier": "https://www.vspo-schedule.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.vspo-schedule.com:schedule:mcp",
+      "displayName": "VSPO Schedule MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.vspo-schedule.com/mcp/server-card",
+      "description": "Read-only schedule and clips data for VSPO! members.",
+      "representativeQueries": [
+        "Which VSPO! members are streaming right now?",
+        "What VSPO! streams are scheduled today?",
+        "Show the most-viewed VSPO! YouTube clips this week"
+      ]
+    },
+    {
+      "identifier": "urn:air:www.vspo-schedule.com:schedule:skill",
+      "displayName": "VSPO Schedule skill",
+      "type": "text/markdown",
+      "url": "https://www.vspo-schedule.com/.well-known/agent-skills/vspo-schedule/SKILL.md",
+      "description": "How to read VSPO! schedules and clips over MCP or Markdown.",
+      "representativeQueries": [
+        "How do I query VSPO! schedules over MCP?",
+        "How do I get a VSPO Schedule page as Markdown?"
+      ]
+    }
+  ]
+}

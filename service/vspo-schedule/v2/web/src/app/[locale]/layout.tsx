@@ -3,11 +3,16 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { AppProviders } from "@/components/AppProviders";
+import { JsonLdScript } from "@/features/agent/components/JsonLdScript";
+import { WebMcpRegistrar } from "@/features/agent/components/WebMcpRegistrar";
+import { buildWebsiteJsonLd } from "@/features/agent/api/jsonLd";
 import { GoogleAnalytics } from "@/features/shared/components/Elements/Google/GoogleAnalytics";
 import { ExternalLinks } from "@/constants/navigation";
 import { LayoutShell } from "@/features/shared/components/Layout/LayoutShell";
 import { routing } from "@/i18n/routing";
 import { languageTag } from "@/lib/metadata";
+
+const websiteJsonLd = buildWebsiteJsonLd();
 
 export default async function LocaleLayout({
   children,
@@ -32,10 +37,8 @@ export default async function LocaleLayout({
           href="https://yt3.ggpht.com"
           crossOrigin="anonymous"
         />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://yt3.ggpht.com" />
         <link rel="dns-prefetch" href="https://i.ytimg.com" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
       <body>
         <InitColorSchemeScript attribute="class" />
@@ -52,6 +55,8 @@ export default async function LocaleLayout({
           </AppProviders>
         </NextIntlClientProvider>
         <GoogleAnalytics />
+        <WebMcpRegistrar />
+        <JsonLdScript data={websiteJsonLd} />
       </body>
     </html>
   );

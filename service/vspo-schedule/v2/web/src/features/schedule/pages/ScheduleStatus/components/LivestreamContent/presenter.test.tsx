@@ -23,10 +23,19 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => mockSearchParams,
 }));
 
+let capturedCards: Array<{ id: string; priority?: boolean }> = [];
+
 vi.mock("./LivestreamCard", () => ({
-  LivestreamCard: ({ livestream }: { livestream: Livestream }) => (
-    <div data-testid="livestream-card">{livestream.title}</div>
-  ),
+  LivestreamCard: ({
+    livestream,
+    priority,
+  }: {
+    livestream: Livestream;
+    priority?: boolean;
+  }) => {
+    capturedCards.push({ id: livestream.id, priority });
+    return <div data-testid="livestream-card">{livestream.title}</div>;
+  },
 }));
 
 vi.mock("@/lib/utils", () => ({
@@ -46,6 +55,7 @@ describe("LivestreamContentPresenter", () => {
   beforeEach(() => {
     mockSearchParams = new URLSearchParams("date=2024-01-15");
     mockPush.mockClear();
+    capturedCards = [];
   });
 
   it("shows noLivestreams message when empty", () => {
@@ -180,6 +190,47 @@ describe("LivestreamContentPresenter", () => {
     // Both dates should have nav buttons (4 buttons total: 2 per date)
     expect(screen.getAllByText("navigation.previousDay")).toHaveLength(2);
     expect(screen.getAllByText("navigation.nextDay")).toHaveLength(2);
+  });
+
+  it("prioritizes only the first 2 livestreams across all time blocks", () => {
+    const livestreamsByDate = {
+      "2024-01-15": [
+        makeLivestream({
+          id: "a1",
+          scheduledStartTime: "2024-01-15T10:00:00Z",
+        }),
+        makeLivestream({
+          id: "a2",
+          scheduledStartTime: "2024-01-15T11:00:00Z",
+        }),
+        makeLivestream({
+          id: "a3",
+          scheduledStartTime: "2024-01-15T12:00:00Z",
+        }),
+        makeLivestream({
+          id: "a4",
+          scheduledStartTime: "2024-01-15T13:00:00Z",
+        }),
+        makeLivestream({
+          id: "a5",
+          scheduledStartTime: "2024-01-15T18:00:00Z",
+        }),
+        makeLivestream({
+          id: "a6",
+          scheduledStartTime: "2024-01-15T19:00:00Z",
+        }),
+      ],
+    };
+    renderWithTheme(
+      <LivestreamContentPresenter
+        livestreamsByDate={livestreamsByDate}
+        timeZone="UTC"
+      />,
+    );
+    const prioritized = capturedCards
+      .filter((c) => c.priority)
+      .map((c) => c.id);
+    expect(prioritized).toEqual(["a1", "a2"]);
   });
 
   it("uses current date when no date query param is set", () => {

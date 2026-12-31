@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://www.vspo-schedule.com/mcp",
+      "service-doc": [
+        {
+          "href": "https://www.vspo-schedule.com/llms.txt",
+          "type": "text/markdown"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://www.vspo-schedule.com/mcp/server-card",
+          "type": "application/mcp-server-card+json"
+        }
+      ]
+    }
+  ]
+}

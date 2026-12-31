@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout";
+import { JsonLdScript } from "@/features/agent/components/JsonLdScript";
+import { buildArticleJsonLd } from "@/features/agent/api/jsonLd";
 import { SiteNewsDetailPageContainer } from "@/features/site-news/pages/SiteNewsDetailPage/container";
 import { getSiteNewsItem } from "@/lib/markdown";
 import { generateAlternates } from "@/lib/metadata";
@@ -40,6 +42,7 @@ export default async function SiteNewsDetailPage({
       maxPageWidth="md"
       padTop
     >
+      <JsonLdScript data={buildArticleJsonLd(siteNewsItem)} />
       <SiteNewsDetailPageContainer siteNewsItem={siteNewsItem} />
     </ContentLayout>
   );
