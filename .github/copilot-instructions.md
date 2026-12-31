@@ -1,4 +1,4 @@
-# vspo-portal (Next.js 15 + Cloudflare Workers)
+# vspo-portal (Next.js 16 + Astro 7)
 
 ## Guiding Principles
 
@@ -26,8 +26,7 @@
 
 - `docs/domain/` - Domain specifications (overview, entities, use cases, glossary)
 - `docs/web-frontend/` - Frontend (architecture, hooks, CSS, a11y, testing, error handling, TypeScript)
-- `docs/backend/` - Backend (server architecture, API client, function documentation, PR guidelines, datetime handling)
 - `docs/design/` - Design system (tokens, colors, typography, UI patterns)
-- `docs/infra/` - Infrastructure (Terraform, CI/CD)
+- `docs/infra/` - Build and CI
 - `docs/security/` - Security
 - `.agent/skills/` - AI agent skill definitions

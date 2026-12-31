@@ -1,4 +1,4 @@
-import { Platform } from "@/features/shared/domain/video";
+import type { Platform } from "@/features/shared/domain/video";
 import { z } from "zod";
 
 // URL validation schema
@@ -40,7 +40,7 @@ const TWITCH_PATTERNS = {
 };
 
 // Platform detection (internal)
-const detectPlatform = (url: string): Platform => {
+const detectPlatform = (url: string): ParsedUrl["platform"] => {
   for (const pattern of Object.values(YOUTUBE_PATTERNS)) {
     if (pattern.test(url)) {
       return "youtube";

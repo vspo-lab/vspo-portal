@@ -28,7 +28,7 @@ type OAuthGuild = {
 };
 
 /**
- * Discord OAuth2 API access layer via vspo-server RPC.
+ * Discord OAuth2 API access layer via Worker RPC.
  * @precondition APP_WORKER Service Binding must be configured (except in dev-mock mode)
  */
 const DiscordOAuthRpcRepository = {
@@ -81,9 +81,4 @@ const DiscordOAuthRpcRepository = {
   },
 } as const;
 
-export {
-  DiscordOAuthRpcRepository,
-  type OAuthGuild,
-  type OAuthTokenResponse,
-  type OAuthUser,
-};
+export { DiscordOAuthRpcRepository };

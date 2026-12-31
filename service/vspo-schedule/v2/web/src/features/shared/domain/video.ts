@@ -6,6 +6,7 @@ const platformSchema = z.enum([
   "twitch",
   "twitcasting",
   "niconico",
+  "bilibili",
   "unknown",
 ]);
 export type Platform = z.infer<typeof platformSchema>;

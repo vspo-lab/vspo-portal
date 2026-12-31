@@ -2,15 +2,15 @@
 
 ## Overview
 
-Next.js 16 application using the **App Router**, deployed to Cloudflare Workers via OpenNextJS. UI is built with **MUI v7 + Emotion**. Code is organized into feature modules following the **Container/Presenter** pattern. Components are Server Components by default; client interactivity is opted-in via `"use client"`.
+Next.js 16 application using the **App Router**, deployed to Cloudflare Workers via OpenNextJS. UI is built with **MUI v9 + Emotion**. Code is organized into feature modules following the **Container/Presenter** pattern. Components are Server Components by default; client interactivity is opted-in via `"use client"`.
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|------------|
 | Framework | Next.js 16 (App Router) |
-| UI Library | MUI v7 (Material UI) + Emotion CSS-in-JS |
-| Language | TypeScript 5.9 (strict mode, Zod Schema First) |
+| UI Library | MUI v9 (Material UI) + Emotion CSS-in-JS |
+| Language | TypeScript 7 (strict mode, Zod Schema First) |
 | i18n | next-intl (ja, en, cn, tw, ko) |
 | Error Handling | Result type (`@vspo-lab/error`) |
 | Date | date-fns + date-fns-tz (display), `@vspo-lab/dayjs` (UTC ops) |
@@ -30,7 +30,6 @@ Next.js 16 application using the **App Router**, deployed to Cloudflare Workers 
 | [Multiview](./multiview.md) | Multi-stream viewer, grid layouts, playback controls |
 | [Middleware](./middleware.md) | Locale routing, timezone, session tracking |
 | [PWA](./pwa.md) | Progressive Web App configuration and caching |
-| [Performance](./performance/app-router-improvements.md) | App Router performance and UI/UX improvement plan |
 
 ## Directory Structure
 
@@ -209,57 +208,9 @@ The domain entity "Stream" is called `Livestream` in frontend code. The entity "
 **Platform enum**: `youtube`, `twitch`, `twitcasting`, `niconico`, `unknown`.
 **Status enum**: `live`, `upcoming`, `ended`, `unknown`.
 
----
+## Bot Dashboard
 
-## Bot Dashboard (Astro v6)
-
-The bot-dashboard (`service/bot-dashboard/`) is a separate Astro 6 SSR application for managing the Spodule Discord Bot. It does NOT use React, MUI, or the Container/Presenter pattern described above.
-
-### Technology Stack
-
-| Layer | Technology |
-|---|---|
-| Framework | Astro 6 (server-side rendering) |
-| Runtime | Cloudflare Workers |
-| Styling | Tailwind CSS 4 with custom theme |
-| Type Safety | TypeScript + Zod Schema First |
-| Error Handling | `@vspo-lab/error` Result type |
-| Session | Astro.session + Cloudflare KV |
-| Auth | Discord OAuth2 |
-| i18n | Custom `dict.ts` (not next-i18next) |
-
-### Architecture
-
-The bot-dashboard follows Clean Architecture with feature-based modules:
-
-```text
-src/
-├── pages/              # Astro file-based routing (SSR)
-├── layouts/            # Page layout wrappers (Base, Dashboard)
-├── components/         # Astro components (.astro, no React)
-│   ├── ui/             # Shared UI (Button, Card, ThemeToggle, etc.)
-│   ├── auth/           # Auth components (UserMenu)
-│   ├── guild/          # Guild components (GuildCard)
-│   └── channel/        # Channel components (ChannelTable, etc.)
-├── features/           # Clean Architecture layers
-│   ├── auth/           # Discord OAuth2 (domain/repository/usecase)
-│   ├── guild/          # Server management (domain/repository/usecase)
-│   ├── channel/        # Channel config (domain/repository/usecase)
-│   └── shared/         # Shared domain (Creator)
-├── actions/            # Astro Actions (form handlers for channel ops)
-├── i18n/               # Custom i18n (dict.ts)
-├── middleware.ts       # Session + auth middleware
-└── pages/api/          # Plain API routes (e.g., change-locale)
-```
-
-### Key Differences from vspo-schedule
-
-| Aspect | vspo-schedule | bot-dashboard |
-|---|---|---|
-| Framework | Next.js 16 | Astro 6 |
-| UI Library | React + MUI | Astro components (no JS framework) |
-| Routing | App Router | Astro file-based routing |
-| State | React hooks | Server-side only (no client state) |
-| Forms | React state + fetch | HTML forms + Astro Actions |
-| i18n | next-i18next | Custom dict.ts |
-| Interactivity | Client-side React | Inline `<script>` (minimal JS) |
+The [dashboard](../README.md#dashboard) uses Astro 7, Tailwind CSS and React
+islands. Its [feature modules](../../service/bot-dashboard/src/features)
+separate authentication, guild access and channel configuration. Keep
+Discord sessions on the server. Submit changes through Astro Actions.

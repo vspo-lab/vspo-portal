@@ -133,5 +133,4 @@ describe("Item.archive", () => {
 
 ## Related Documents
 
-- [Server Architecture](./server-architecture.md) - Overall architecture
 - [Unit Testing](../testing/unit-testing.md) - Table-driven test implementation guidelines

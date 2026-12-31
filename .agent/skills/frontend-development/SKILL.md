@@ -1,6 +1,6 @@
 ---
 name: Frontend Development
-description: "Next.js 15 Pages Router frontend development. Feature-based + Container/Presenter pattern, MUI v7 + Emotion CSS-in-JS."
+description: "Next.js 16 App Router frontend development. Feature-based + Container/Presenter pattern, MUI v9 + Emotion CSS-in-JS."
 ---
 
 # Trigger
@@ -12,5 +12,5 @@ description: "Next.js 15 Pages Router frontend development. Feature-based + Cont
 
 - `docs/web-frontend/architecture.md` - Feature-based + Container/Presenter pattern
 - `docs/web-frontend/react-hooks.md` - React hooks guidelines
-- `docs/web-frontend/styling.md` - MUI v7 + Emotion theming and component styling
+- `docs/web-frontend/styling.md` - MUI v9 + Emotion theming and component styling
 - `docs/web-frontend/accessibility.md` - WCAG 2.2 Level AA

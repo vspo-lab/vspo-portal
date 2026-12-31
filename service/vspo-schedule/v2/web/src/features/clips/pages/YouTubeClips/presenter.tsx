@@ -185,8 +185,7 @@ export const Presenter: React.FC<YouTubeClipsPresenterProps> = ({
           <FilterListIcon sx={{ mr: 1, color: "#3474db" }} />
           <Typography
             variant="h6"
-            fontWeight={600}
-            fontSize={isMobile ? "1.1rem" : "1.25rem"}
+            sx={{ fontWeight: 600, fontSize: isMobile ? "1.1rem" : "1.25rem" }}
           >
             {t("searchDialog.timeframe")}
           </Typography>

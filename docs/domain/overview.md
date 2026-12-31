@@ -64,7 +64,7 @@ Spodule provides a centralized schedule and content browser. It normalizes strea
 | --- | --- |
 | Framework | Next.js 16 |
 | UI Library | React 19 |
-| Styling | MUI v7 + Emotion |
+| Styling | MUI v9 + Emotion |
 | Deployment | Cloudflare Workers via OpenNext adapter |
 | Package Manager | pnpm (monorepo) |
 | i18n | 5 languages (en, ja, cn, tw, ko) |
@@ -73,10 +73,9 @@ Spodule provides a centralized schedule and content browser. It normalizes strea
 
 | Package | Purpose |
 | --- | --- |
-| `@vspo-lab/api` | OpenAPI client for the external backend API |
+| `@vspo-lab/api` | API client with local fixtures |
 | `@vspo-lab/error` | Result type for error handling (`Ok`, `Err`, `AppError`) |
 | `@vspo-lab/dayjs` | Date/time utilities with timezone support |
-| `@vspo-lab/logging` | Structured logging |
 
 ## Web Application
 

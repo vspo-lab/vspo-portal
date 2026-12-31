@@ -16,8 +16,8 @@ type AdjustBotChannelRpcParams = Parameters<
 >[0];
 
 /**
- * Maps the vspo-server memberType to the bot-dashboard's MemberType domain value.
- * @precondition serverMemberType is one of the vspo-server API values or undefined
+ * Maps the the Worker memberType to the bot-dashboard's MemberType domain value.
+ * @precondition serverMemberType is one of the RPC values or undefined
  * @postcondition Returns a valid MemberTypeValue
  */
 const toFrontendMemberType = (
@@ -51,9 +51,9 @@ const toFrontendMemberType = (
 };
 
 /**
- * Maps the bot-dashboard's MemberType to the vspo-server API value.
+ * Maps the bot-dashboard's MemberType to the RPC value.
  * @precondition frontendMemberType is a valid MemberTypeValue
- * @postcondition Returns a vspo-server API memberType string
+ * @postcondition Returns a RPC memberType string
  */
 const toServerMemberType = (
   frontendMemberType: MemberTypeValue,
@@ -73,7 +73,7 @@ const toServerMemberType = (
 };
 
 /**
- * Channel configuration API access layer for vspo-server.
+ * Channel configuration API access layer for the Worker.
  * Communicates via Cloudflare Workers RPC through the APP_WORKER service binding.
  * @precondition APP_WORKER Service Binding must be configured (except in dev-mock mode)
  */
@@ -126,10 +126,10 @@ const adjustAndEnqueue = async (
 const VspoChannelApiRepository = {
   /**
    * Retrieve the Bot configuration for a server.
-   * Calls vspo-server's DiscordService.get() via RPC and transforms the response
+   * Calls the Worker's DiscordService.get() via RPC and transforms the response
    * into the bot-dashboard's GuildBotConfig domain model.
    *
-   * @param appWorker - APP_WORKER service binding to vspo-server
+   * @param appWorker - APP_WORKER service binding to the Worker
    * @param guildId - Discord guild ID
    * @returns GuildBotConfig with all registered channels marked as enabled
    * @precondition appWorker is a valid service binding with DiscordService RPC
@@ -225,7 +225,7 @@ const VspoChannelApiRepository = {
   },
 
   /**
-   * Retrieve all creators (JP and EN) from vspo-server.
+   * Retrieve all creators (JP and EN) from the Worker.
    *
    * @param appWorker - APP_WORKER service binding
    * @returns Object with jp and en creator arrays
@@ -315,7 +315,7 @@ const VspoChannelApiRepository = {
   },
 
   /**
-   * Retrieve all text channels in a Discord guild via vspo-server RPC.
+   * Retrieve all text channels in a Discord guild via Worker RPC.
    *
    * @param appWorker - APP_WORKER service binding
    * @param guildId - Discord guild ID

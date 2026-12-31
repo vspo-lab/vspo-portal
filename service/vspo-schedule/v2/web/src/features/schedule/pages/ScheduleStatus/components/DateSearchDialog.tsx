@@ -80,12 +80,14 @@ export const DateSearchDialog: React.FC<DateSearchDialogProps> = ({
               value={dateInputValue}
               onChange={onDateInputChange}
               fullWidth
-              InputLabelProps={{
-                shrink: true,
-              }}
-              inputProps={{
-                max: "2030-12-31",
-                min: "2020-01-01",
+              slotProps={{
+                inputLabel: {
+                  shrink: true,
+                },
+                htmlInput: {
+                  max: "2030-12-31",
+                  min: "2020-01-01",
+                },
               }}
             />
           </FormControl>

@@ -6,6 +6,9 @@ on:
       - 'service/vspo-schedule/v2/web/**'
       - 'packages/**'
 
+permissions:
+  contents: read
+
 concurrency:
   group: lighthouse-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -19,24 +22,23 @@ jobs:
     # continue-on-error. A dependency bump gains no signal from it.
     if: "!contains(github.event.pull_request.labels.*.name, 'dependencies')"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup PNPM
         uses: ./.github/actions/setup-pnpm
 
       - name: Build web app
         working-directory: service/vspo-schedule/v2/web
-        run: npx next build
+        run: pnpm build
         env:
           NEXT_PUBLIC_SITE_URL: "http://localhost:3333"
 
       - name: Run Lighthouse CI
         continue-on-error: true
-        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # 13.9.0
         with:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
-          temporaryPublicStorage: true
           workingDir: service/vspo-schedule/v2/web
-        env:
-          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}

@@ -23,7 +23,7 @@ export const TermsPagePresenter: React.FC = () => {
       </ol>
 
       <h2>{t("article3.title")}</h2>
-      <p>{t("article3.intro")}</p>
+      <p>{t("article3.paragraph1")}</p>
       <ol>
         {(t.raw("article3.items") as string[]).map((item) => (
           <li key={item}>{item}</li>
@@ -39,7 +39,7 @@ export const TermsPagePresenter: React.FC = () => {
       <p>{t("article5.paragraph2")}</p>
 
       <h2>{t("article6.title")}</h2>
-      <p>{t("article6.intro")}</p>
+      <p>{t("article6.paragraph1")}</p>
       <ul>
         {(t.raw("article6.apis") as string[]).map((api) => (
           <li key={api}>{api}</li>

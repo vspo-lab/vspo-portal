@@ -1,7 +1,8 @@
+import type { Video } from "../types/api";
 import "server-only";
-import { type ListFreechats200FreechatsItem, VSPOApi } from "@vspo-lab/api";
+import { VSPOApi } from "@vspo-lab/api";
 import { AppError, type BaseError, type Result, wrap } from "@vspo-lab/error";
-import { getCloudflareEnvironmentContext } from "@/lib/cloudflare/context";
+import { getAppWorker } from "@/lib/cloudflare/context";
 import { type Freechat, freechatSchema } from "../domain/freechat";
 
 type FetchFreechatsParams = {
@@ -16,33 +17,7 @@ type FreechatFetchResult = Result<
   BaseError
 >;
 
-const mapToFreechat = (
-  apiFreechat: ListFreechats200FreechatsItem,
-): Freechat => {
-  return freechatSchema.parse({
-    id: apiFreechat.id,
-    type: "freechat",
-    title: apiFreechat.title,
-    description: apiFreechat.description,
-    platform: apiFreechat.platform,
-    thumbnailUrl: apiFreechat.thumbnailURL,
-    viewCount: apiFreechat.viewCount,
-    status: "live", // Assuming freechats are typically live
-    scheduledStartTime: apiFreechat.publishedAt,
-    scheduledEndTime: null,
-    channelId: apiFreechat.rawChannelID,
-    channelTitle: apiFreechat.creatorName || "",
-    channelThumbnailUrl: apiFreechat.creatorThumbnailURL || "",
-    link: apiFreechat.link || "",
-    videoPlayerLink: apiFreechat.videoPlayerLink || "",
-    chatPlayerLink: apiFreechat.chatPlayerLink || "",
-    tags: apiFreechat.tags || [],
-  });
-};
-
-const mapWorkerResponseToFreechat = (
-  apiFreechat: ListFreechats200FreechatsItem,
-): Freechat => {
+const mapToFreechat = (apiFreechat: Video): Freechat => {
   return freechatSchema.parse({
     id: apiFreechat.id,
     type: "freechat",
@@ -71,14 +46,12 @@ export const fetchFreechats = async (
   params: FetchFreechatsParams = {},
 ): Promise<FreechatFetchResult> => {
   const getFreechatsData = async (): Promise<{ freechats: Freechat[] }> => {
-    const { cfEnv } = await getCloudflareEnvironmentContext();
+    const worker = await getAppWorker();
 
     let freechats: Freechat[] = [];
 
-    if (cfEnv) {
-      const { APP_WORKER } = cfEnv;
-
-      const result = await APP_WORKER.newFreechatUsecase().list({
+    if (worker) {
+      const result = await worker.newFreechatUsecase().list({
         limit: 100,
         page: 0,
         languageCode:
@@ -92,7 +65,7 @@ export const fetchFreechats = async (
       }
 
       if (result.val?.freechats) {
-        freechats = result.val.freechats.map(mapWorkerResponseToFreechat);
+        freechats = result.val.freechats.map(mapToFreechat);
       }
     } else {
       // Use regular VSPO API

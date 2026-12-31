@@ -5,7 +5,7 @@ import { Livestream } from "@/features/shared/domain";
 import AddLinkIcon from "@mui/icons-material/AddLink";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import CloseIcon from "@mui/icons-material/Close";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import OpenInFullIcon from "@mui/icons-material/OpenInFull";
@@ -842,7 +842,7 @@ export const Presenter: React.FC<MultiviewPagePresenterProps> = ({
                 handleSaveLayout();
               }
             }}
-            inputProps={{ maxLength: 30 }}
+            slotProps={{htmlInput:{maxLength:30}}}
             sx={{ mt: 1 }}
           />
           <Typography variant="caption" color="text.secondary" sx={{ mt: 1 }}>

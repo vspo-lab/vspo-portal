@@ -94,7 +94,7 @@ export const UrlInputPresenter: React.FC<UrlInputPresenterProps> = ({
           disabled={isLoading || isMaxStreamsReached}
           error={!!error}
           size="small"
-          InputProps={{
+          slotProps={{input:{
             startAdornment: (
               <InputAdornment position="start">
                 <LinkIcon color="action" />
@@ -112,7 +112,7 @@ export const UrlInputPresenter: React.FC<UrlInputPresenterProps> = ({
                 </IconButton>
               </InputAdornment>
             ),
-          }}
+          }}}
         />
 
         <Button

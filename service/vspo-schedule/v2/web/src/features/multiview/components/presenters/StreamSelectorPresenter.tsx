@@ -1,7 +1,7 @@
 "use client";
 
 import { Livestream } from "@/features/shared/domain";
-import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
+import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutlined";
 import ChatIcon from "@mui/icons-material/Chat";
 import LiveTvIcon from "@mui/icons-material/LiveTv";
 import ScheduleIcon from "@mui/icons-material/Schedule";
@@ -126,11 +126,11 @@ export const StreamSelectorPresenter: React.FC<
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           aria-label={t("selector.search.ariaLabel")}
-          InputProps={{
+          slotProps={{input:{
             startAdornment: (
               <SearchIcon sx={{ mr: 1, color: "text.secondary" }} />
             ),
-          }}
+          }}}
         />
       </SearchContainer>
 

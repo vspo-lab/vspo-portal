@@ -35,7 +35,7 @@ jobs:
           build: 'false'
 
       - name: Build packages
-        run: pnpm turbo build --filter='./packages/*'
+        run: pnpm --filter "@vspo-lab/*" build
 
       - name: Build Storybook
         working-directory: service/bot-dashboard
@@ -71,7 +71,7 @@ jobs:
           build: 'false'
 
       - name: Build packages
-        run: pnpm turbo build --filter='./packages/*'
+        run: pnpm --filter "@vspo-lab/*" build
 
       - name: Build Storybook
         working-directory: service/vspo-schedule/v2/web

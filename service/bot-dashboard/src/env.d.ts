@@ -41,3 +41,5 @@ declare namespace App {
     locale: import("~/i18n/dict").Locale;
   }
 }
+
+/// <reference types="astro/client" />

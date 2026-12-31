@@ -1,0 +1,87 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dev-vspo-schedule-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets",
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": false },
+  },
+  "placement": {
+    "mode": "smart",
+  },
+  "services": [
+    {
+      "binding": "APP_WORKER",
+      "service": "dev-vspo-portal-app",
+      "entrypoint": "PublicReadService",
+    },
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "dev-vspo-schedule-web",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "dev-vspo-schedule-web-cache",
+    },
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NEXT_TAG_CACHE_DO_SHARDED",
+        "class_name": "DOShardedTagCache",
+      },
+      {
+        "name": "NEXT_CACHE_DO_QUEUE",
+        "class_name": "DOQueueHandler",
+      },
+    ],
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DOShardedTagCache", "DOQueueHandler"],
+    },
+  ],
+  "env": {
+    "prd": {
+      "name": "prd-vspo-schedule-web",
+      "services": [
+        {
+          "binding": "APP_WORKER",
+          "service": "prd-vspo-portal-app",
+          "entrypoint": "PublicReadService",
+        },
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "prd-vspo-schedule-web",
+        },
+      ],
+      "r2_buckets": [
+        {
+          "binding": "NEXT_INC_CACHE_R2_BUCKET",
+          "bucket_name": "prd-vspo-schedule-web-cache",
+        },
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "NEXT_TAG_CACHE_DO_SHARDED",
+            "class_name": "DOShardedTagCache",
+          },
+          {
+            "name": "NEXT_CACHE_DO_QUEUE",
+            "class_name": "DOQueueHandler",
+          },
+        ],
+      },
+    },
+  },
+}

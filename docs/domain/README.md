@@ -28,4 +28,4 @@ This directory is the **Single Source of Truth** for domain knowledge of the vsp
 ## Related
 
 - `docs/web-frontend/` -- Frontend technical documentation
-- `docs/backend/` -- Backend technical documentation
+- `docs/backend/` -- Dates, function contracts and PR conventions

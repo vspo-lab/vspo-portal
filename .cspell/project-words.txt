@@ -169,3 +169,4 @@ youtu
 ytimg
 zricethezav
 zustand
+esbuild

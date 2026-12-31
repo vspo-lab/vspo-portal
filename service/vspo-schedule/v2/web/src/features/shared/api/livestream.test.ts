@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { fetchLivestreams } from "./livestream";
 
 const mocks = vi.hoisted(() => ({
@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/cloudflare/context", () => ({
-  getCloudflareEnvironmentContext: mocks.context,
+  getAppWorker: mocks.context,
 }));
 vi.mock("@vspo-lab/api", () => ({
   VSPOApi: class {
@@ -50,7 +50,7 @@ describe("fetchLivestreams", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     mocks.context.mockResolvedValue({
-      cfEnv: { APP_WORKER: { newStreamUsecase: () => ({ list: mocks.list }) } },
+      newStreamUsecase: () => ({ list: mocks.list }),
     });
     mocks.list.mockResolvedValue(response);
     mocks.restList.mockResolvedValue(response);
@@ -139,7 +139,7 @@ describe("fetchLivestreams", () => {
   });
 
   it("keeps the REST fallback compatible with the public API", async () => {
-    mocks.context.mockResolvedValue({ cfEnv: undefined });
+    mocks.context.mockResolvedValue(undefined);
     const result = await fetchLivestreams(base);
     expect(result.err).toBeFalsy();
     expect(result.val?.livestreams.map((stream) => stream.id)).toEqual([
