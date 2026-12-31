@@ -15,6 +15,8 @@ const withSerwist = withSerwistInit({
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig = {
+  // Cached pages are shared by people and crawlers, so metadata is always in <head>.
+  htmlLimitedBots: /.*/,
   output: "standalone",
   // Trace files up to monorepo root for standalone build (required by @opennextjs/cloudflare)
   outputFileTracingRoot: resolve(__dirname, "../../../../"),
