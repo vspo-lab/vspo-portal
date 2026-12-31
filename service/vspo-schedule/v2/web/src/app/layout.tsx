@@ -1,10 +1,6 @@
-import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@/styles/globals.css";
 import "@/styles/normalize.css";
-import { config } from "@fortawesome/fontawesome-svg-core";
 import type { Metadata, Viewport } from "next";
-
-config.autoAddCss = false;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -25,7 +21,7 @@ export const metadata: Metadata = {
   },
   robots: "all",
   manifest: "/manifest.json",
-  icons: { apple: "/icon.png" },
+  icons: { apple: "/icon-192x192.png" },
 };
 
 export default function RootLayout({

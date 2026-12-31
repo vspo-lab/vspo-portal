@@ -1,16 +1,17 @@
 "use client";
 
-import { faXTwitter } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import MenuIcon from "@mui/icons-material/Menu";
 import { AppBar, IconButton, Toolbar, Typography } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { Box } from "@mui/system";
 import Image from "next/image";
+import { BrandIcon } from "../Elements/Icon/BrandIcon";
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { useState } from "react";
-import { CustomDrawer, Link } from "../Elements";
+import { usePathname } from "@/i18n/navigation";
+import { CustomDrawer } from "../Elements/Drawer/Drawer";
+import { Link } from "../Elements/Link/Link";
 
 const StyledAppBar = styled(AppBar)(({ theme }) => ({
   backgroundColor: theme.vars.palette.customColors.vspoPurple,
@@ -62,12 +63,19 @@ const SocialIconNextLink: React.FC<{
 
 const AppBarOffset = styled("div")(({ theme }) => theme.mixins.toolbar);
 
-type Props = {
-  title: string;
+type HeaderProps = {
+  /** Page subtitle by locale-less pathname, translated on the server. */
+  titles: Record<string, string>;
 };
-export const Header: React.FC<Props> = ({ title }) => {
+
+export const Header: React.FC<HeaderProps> = ({ titles }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const t = useTranslations("common");
+  const pathname = usePathname();
+  // Site news articles share the list page's title.
+  const title =
+    titles[pathname.startsWith("/site-news/") ? "/site-news" : pathname] ?? "";
+
   const toggleDrawerOpen = () => {
     setDrawerOpen(!drawerOpen);
   };
@@ -100,11 +108,11 @@ export const Header: React.FC<Props> = ({ title }) => {
               href={"/schedule/all"}
             >
               <Image
-                src="/icon-top_transparent.png"
+                src="/icon-top_transparent-80.png"
                 alt="Page Icon"
                 width={40}
                 height={40}
-                sizes="40px"
+                unoptimized
                 priority
               />
               <Box>
@@ -122,7 +130,7 @@ export const Header: React.FC<Props> = ({ title }) => {
             >
               <SocialIconNextLink
                 url="https://twitter.com/vspodule"
-                icon={<FontAwesomeIcon icon={faXTwitter} />}
+                icon={<BrandIcon brand="x" />}
                 label="X (Twitter)"
               />
             </Box>

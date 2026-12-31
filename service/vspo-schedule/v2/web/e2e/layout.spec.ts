@@ -168,7 +168,10 @@ test.describe("共通レイアウト", () => {
     const response = await page.goto("/no-such-page");
     expect(response?.status()).toBe(404);
     await expect(
-      page.getByRole("heading", { name: "404 - Page Not Found" }),
+      page.getByRole("heading", { name: "ページが見つかりません" }),
     ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "トップへ戻る" }),
+    ).toHaveAttribute("href", "/schedule/all");
   });
 });

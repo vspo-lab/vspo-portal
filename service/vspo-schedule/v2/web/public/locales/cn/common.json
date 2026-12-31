@@ -6,6 +6,16 @@
   "close": "关闭",
   "save": "保存",
   "back": "返回",
+  "backToTop": "返回首页",
+  "notFound": {
+    "title": "页面未找到",
+    "description": "找不到您要访问的页面。请确认网址，或返回首页。"
+  },
+  "error": {
+    "title": "发生错误",
+    "description": "发生了问题，请重试。",
+    "retry": "重试"
+  },
   "liveStatus": {
     "live": "直播",
     "upcoming": "即将直播"

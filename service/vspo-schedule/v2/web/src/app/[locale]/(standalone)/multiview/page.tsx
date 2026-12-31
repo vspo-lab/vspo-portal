@@ -1,6 +1,7 @@
 import { getCurrentUTCDate } from "@vspo-lab/dayjs";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { fetchMultiviewService } from "@/features/multiview/api/multiviewService";
 import { MultiviewPageContainer } from "@/features/multiview/pages/MultiviewPage/container";
@@ -9,6 +10,13 @@ import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout
 import { generateAlternates } from "@/lib/metadata";
 
 export const revalidate = 60;
+
+// Never render at build time: APP_WORKER is unavailable then, so a failure
+// would bake empty results into the cache for the whole revalidate window.
+// Rendering on the first request (ISR) fetches live data instead.
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({
   params,
@@ -55,20 +63,24 @@ export default async function MultiviewPage({
 
   const lastUpdateTimestamp = getCurrentUTCDate().getTime();
 
-  const t = await getTranslations({ locale, namespace: "multiview" });
-  const title = t("meta.title");
+  const messages = await getMessages({ locale });
+  const clientMessages = {
+    common: messages.common,
+    multiview: messages.multiview,
+  };
 
   return (
     <ContentLayout
-      title={title}
       lastUpdateTimestamp={lastUpdateTimestamp}
       path="/multiview"
       padTop={false}
       maxPageWidth={false}
     >
-      <Suspense fallback={<MultiviewSkeleton />}>
-        <MultiviewContent locale={locale} />
-      </Suspense>
+      <NextIntlClientProvider messages={clientMessages}>
+        <Suspense fallback={<MultiviewSkeleton />}>
+          <MultiviewContent locale={locale} />
+        </Suspense>
+      </NextIntlClientProvider>
     </ContentLayout>
   );
 }

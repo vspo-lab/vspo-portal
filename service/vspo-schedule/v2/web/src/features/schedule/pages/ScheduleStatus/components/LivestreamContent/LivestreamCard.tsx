@@ -7,8 +7,6 @@ import {
   Card,
   CardContent,
   Typography,
-  useMediaQuery,
-  useTheme,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { Box } from "@mui/system";
@@ -162,8 +160,6 @@ type LivestreamCardProps =
 
 export const LivestreamCard: React.FC<LivestreamCardProps> = (props) => {
   const { livestream, isFreechat, additionalMembers = [], priority } = props;
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const title = livestream.title || "";
   const channelTitle = livestream.channelTitle || "";
@@ -191,6 +187,23 @@ export const LivestreamCard: React.FC<LivestreamCardProps> = (props) => {
       ? formatDate(scheduledStartTime, "HH:mm", { timeZone: props.timeZone })
       : "";
 
+  const memberAvatars = (
+    <>
+      <StyledAvatar
+        src={iconUrl}
+        alt={channelTitle}
+        slotProps={{ img: { loading: "lazy" } }}
+      />
+      {additionalMembers.map((member) => (
+        <StyledAvatar
+          key={member.name}
+          src={member.iconUrl}
+          alt={member.name}
+        />
+      ))}
+    </>
+  );
+
   return (
     <VideoCard video={livestream} highlight={highlight} priority={priority}>
       <StyledCard>
@@ -216,20 +229,20 @@ export const LivestreamCard: React.FC<LivestreamCardProps> = (props) => {
               {/* Icon(s) */}
               <Box>
                 {additionalMembers.length > 0 ? (
-                  <StyledAvatarGroup max={isMobile ? 3 : 4}>
-                    <StyledAvatar
-                      src={iconUrl}
-                      alt={channelTitle}
-                      slotProps={{ img: { loading: "lazy" } }}
-                    />
-                    {additionalMembers.map((member) => (
-                      <StyledAvatar
-                        key={member.name}
-                        src={member.iconUrl}
-                        alt={member.name}
-                      />
-                    ))}
-                  </StyledAvatarGroup>
+                  <>
+                    <StyledAvatarGroup
+                      max={3}
+                      sx={{ display: { xs: "flex", sm: "none" } }}
+                    >
+                      {memberAvatars}
+                    </StyledAvatarGroup>
+                    <StyledAvatarGroup
+                      max={4}
+                      sx={{ display: { xs: "none", sm: "flex" } }}
+                    >
+                      {memberAvatars}
+                    </StyledAvatarGroup>
+                  </>
                 ) : (
                   <StyledAvatar
                     src={iconUrl}

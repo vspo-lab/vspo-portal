@@ -15,6 +15,7 @@ import {
   Typography,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import React from "react";
 import {
@@ -23,9 +24,17 @@ import {
   type NavigationRouteId,
 } from "@/constants/navigation";
 import { ThemeToggleButton } from "../Button";
-import { LanguageSelector, TimeZoneSelector } from "../Control";
-import { DrawerIcon } from "../Icon";
-import { Link } from "../Link";
+import { LanguageSelector } from "../Control/LanguageSelector";
+import { DrawerIcon } from "../Icon/Icon";
+import { Link } from "../Link/Link";
+
+const TimeZoneSelector = dynamic(
+  () =>
+    import("../Control/TimeZoneSelector").then((m) => ({
+      default: m.TimeZoneSelector,
+    })),
+  { ssr: false },
+);
 
 const drawerNavigationSections: NavSectionProps[] = [
   {

@@ -5,6 +5,9 @@
  */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Set on <html> by Base.astro before first paint, so a collapsed sidebar never flashes open. */
+@custom-variant sidebar-collapsed (&:where([data-sidebar-collapsed] *));
+
 /*
  * === Brand Colors (constant across modes) ===
  */

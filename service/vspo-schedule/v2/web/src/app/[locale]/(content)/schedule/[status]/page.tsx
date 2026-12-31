@@ -2,7 +2,9 @@ import { getCurrentUTCDate } from "@vspo-lab/dayjs";
 import { AppError, wrap } from "@vspo-lab/error";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { fetchSchedule } from "@/features/schedule/api/scheduleService";
 import { JsonLdScript } from "@/features/agent/components/JsonLdScript";
@@ -42,7 +44,7 @@ export async function generateMetadata({
       title = t("titles.archive");
       break;
     default:
-      title = t("titles.dateStatus", { date: status });
+      title = t("titles.streamSchedule");
       break;
   }
 
@@ -167,40 +169,34 @@ export default async function SchedulePage({
   }>;
 }) {
   const { locale, status } = await params;
-  const query = await searchParams;
+  if (!["all", "live", "upcoming", "archive"].includes(status)) {
+    notFound();
+  }
 
-  const t = await getTranslations({ locale, namespace: "streams" });
+  const [query, t] = await Promise.all([
+    searchParams,
+    getTranslations({ locale, namespace: "streams" }),
+  ]);
   const footerMessage = t("membersOnlyStreamsHidden");
 
-  let title = "";
-  switch (status) {
-    case "all":
-      title = t("titles.streamSchedule");
-      break;
-    case "live":
-      title = t("titles.live");
-      break;
-    case "upcoming":
-      title = t("titles.upcoming");
-      break;
-    case "archive":
-      title = t("titles.archive");
-      break;
-    default:
-      title = t("titles.streamSchedule");
-      break;
-  }
+  const messages = await getMessages({ locale });
+  const clientMessages = {
+    common: messages.common,
+    streams: messages.streams,
+    schedule: messages.schedule,
+  };
 
   return (
     <ContentLayout
-      title={title}
       path={`/schedule/${status}`}
-      lastUpdateTimestamp={Date.now()}
+      lastUpdateTimestamp={getCurrentUTCDate().getTime()}
       footerMessage={footerMessage}
     >
-      <Suspense fallback={<ScheduleSkeleton />}>
-        <ScheduleContent locale={locale} status={status} query={query} />
-      </Suspense>
+      <NextIntlClientProvider messages={clientMessages}>
+        <Suspense fallback={<ScheduleSkeleton />}>
+          <ScheduleContent locale={locale} status={status} query={query} />
+        </Suspense>
+      </NextIntlClientProvider>
     </ContentLayout>
   );
 }

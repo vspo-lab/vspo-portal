@@ -81,7 +81,7 @@ export const en: Record<keyof typeof ja, string> = {
   "dashboard.allServers": "All Servers",
   "dashboard.channelsCount": "{total} channels configured",
   "dashboard.stat.channels": "Active Channels",
-  "dashboard.error": "Error: {message}",
+  "dashboard.error": "Failed to load channel settings.",
 
   // Guild
   "guild.serverTitle": "Server {guildId}",

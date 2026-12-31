@@ -4,6 +4,7 @@ import Base from "~/layouts/Base.astro";
 import Header from "~/features/shared/components/Header.astro";
 import Footer from "~/features/shared/components/Footer.astro";
 import Button from "~/features/shared/components/Button.astro";
+import Skeleton from "~/features/shared/components/Skeleton.astro";
 import ScrollReveal from "~/features/landing/components/ScrollReveal.astro";
 import BotStats from "~/features/landing/components/BotStats.astro";
 import { FeatureShowcase } from "~/features/landing/components/FeatureShowcase";
@@ -132,8 +133,17 @@ const errorKey = errorParam === "auth_failed" || errorParam === "no_code" || err
               </Button>
             </div>
 
-            {/* Stats — inline-rendered with 30min cache; fixed frame prevents layout shift */}
-            <BotStats locale={locale} />
+            {/* Stats — deferred Server Island; fixed-size frame prevents layout shift */}
+            <BotStats server:defer locale={locale}>
+              <div slot="fallback" class="hero-stats inline-grid grid-cols-2 gap-3 sm:gap-4">
+                <div class="stat-card flex h-20 min-w-[9rem] items-center justify-center rounded-2xl sm:h-24 sm:min-w-[10.5rem]">
+                  <Skeleton variant="stat" />
+                </div>
+                <div class="stat-card flex h-20 min-w-[9rem] items-center justify-center rounded-2xl sm:h-24 sm:min-w-[10.5rem]">
+                  <Skeleton variant="stat" />
+                </div>
+              </div>
+            </BotStats>
           </div>
 
           {/* Right: Discord preview images */}
@@ -147,6 +157,7 @@ const errorKey = errorParam === "auth_failed" || errorParam === "no_code" || err
                     alt={t(locale, "login.previewAlt1")}
                     class="h-full w-full object-cover object-top"
                     loading="eager"
+                    fetchpriority="high"
                     width="580"
                     height="1024"
                   />
@@ -159,7 +170,7 @@ const errorKey = errorParam === "auth_failed" || errorParam === "no_code" || err
                     src="/discord-preview-2.png"
                     alt={t(locale, "login.previewAlt2")}
                     class="h-full w-full object-cover object-top"
-                    loading="eager"
+                    loading="lazy"
                     width="580"
                     height="1024"
                   />

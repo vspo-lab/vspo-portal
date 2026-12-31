@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dev-vspo-schedule-web",
   "main": "worker.ts",
+  "minify": true,
+  "upload_source_maps": true,
   // Pages come from Workers Cache; the default entrypoint picks the variant first.
   "cache": { "enabled": true },
   "exports": {
@@ -41,10 +43,20 @@
       "service": "dev-vspo-schedule-web",
     },
   ],
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1101",
+      "simple": {
+        "limit": 120,
+        "period": 60,
+      },
+    },
+  ],
   "r2_buckets": [
     {
       "binding": "NEXT_INC_CACHE_R2_BUCKET",
-      "bucket_name": "dev-vspo-schedule-web-cache",
+      "bucket_name": "dev-vspo-schedule-web-cache-apac",
     },
   ],
   "durable_objects": {
@@ -88,10 +100,20 @@
           "service": "prd-vspo-schedule-web",
         },
       ],
+      "ratelimits": [
+        {
+          "name": "RATE_LIMITER",
+          "namespace_id": "1001",
+          "simple": {
+            "limit": 120,
+            "period": 60,
+          },
+        },
+      ],
       "r2_buckets": [
         {
           "binding": "NEXT_INC_CACHE_R2_BUCKET",
-          "bucket_name": "prd-vspo-schedule-web-cache",
+          "bucket_name": "prd-vspo-schedule-web-cache-apac",
         },
       ],
       "durable_objects": {

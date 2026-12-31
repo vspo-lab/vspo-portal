@@ -5,14 +5,10 @@ import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout
 import { getAllMarkdownSlugs, getMarkdownContent } from "@/lib/markdown";
 import { generateAlternates } from "@/lib/metadata";
 
-export async function generateStaticParams() {
-  return [
-    { locale: "en" },
-    { locale: "ja" },
-    { locale: "cn" },
-    { locale: "tw" },
-    { locale: "ko" },
-  ];
+// Rendered on the first request, then served from the cache: contact links and
+// analytics come from Worker variables that do not exist at build time.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({
@@ -36,7 +32,6 @@ export default async function AboutPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "about" });
 
   const slugs = await getAllMarkdownSlugs("about");
   const sectionsResults = await Promise.all(
@@ -61,7 +56,7 @@ export default async function AboutPage({
     .map(({ slug, title, content }) => ({ slug, title, content }));
 
   return (
-    <ContentLayout title={t("title")} path="/about" maxPageWidth="md" padTop>
+    <ContentLayout path="/about" maxPageWidth="md" padTop>
       <AboutPageContainer sections={sections} locale={locale} />
     </ContentLayout>
   );

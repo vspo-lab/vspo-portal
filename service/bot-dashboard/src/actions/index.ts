@@ -42,16 +42,17 @@ const requireGuildAdmin = async (
   }
 };
 
-/** Unwrap a Result or throw an ActionError */
+/**
+ * Unwrap a Result or throw a generic ActionError.
+ * Server error details are logged but never returned to the client.
+ */
 const unwrapOrThrow = <T>(result: {
   err?: { message: string } | null;
   val?: T;
 }): T => {
   if (result.err) {
-    throw new ActionError({
-      code: "INTERNAL_SERVER_ERROR",
-      message: result.err.message,
-    });
+    console.error(result.err);
+    throw new ActionError({ code: "INTERNAL_SERVER_ERROR" });
   }
   return result.val as T;
 };
@@ -95,7 +96,7 @@ export const server = {
         "default",
       ]),
       memberType: z.enum(["vspo_jp", "vspo_en", "all", "custom"]),
-      customMemberIds: z.array(z.string().min(1).max(128)).optional(),
+      customMemberIds: z.array(z.string().min(1).max(128)).max(100).optional(),
     }),
     handler: async (input, context) => {
       const user = requireAuth(context);

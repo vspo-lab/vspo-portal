@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useClickOutside } from "~/features/shared/hooks/useClickOutside";
 import { useTheme } from "~/features/shared/hooks/useTheme";
 
@@ -27,10 +27,6 @@ export function UserMenuIsland({
   const close = useCallback(() => setIsOpen(false), []);
   const ref = useClickOutside<HTMLDivElement>(close);
   const { isDark, toggle } = useTheme();
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-  }, [isDark]);
 
   return (
     <div ref={ref} className="group relative">

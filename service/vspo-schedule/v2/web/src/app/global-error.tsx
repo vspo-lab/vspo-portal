@@ -1,5 +1,7 @@
 "use client";
 
+import { StandaloneStatusPage } from "@/features/shared/components/StandaloneStatusPage";
+
 export default function GlobalError({
   reset,
 }: {
@@ -7,15 +9,14 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <html lang="ja">
-      <body>
-        <div style={{ textAlign: "center", padding: "4rem" }}>
-          <h1>Something went wrong</h1>
-          <button type="button" onClick={reset}>
-            Try again
-          </button>
-        </div>
-      </body>
-    </html>
+    <StandaloneStatusPage
+      title="エラーが発生しました"
+      description={<span lang="en">Something went wrong.</span>}
+      action={
+        <button type="button" onClick={reset}>
+          再試行
+        </button>
+      }
+    />
   );
 }

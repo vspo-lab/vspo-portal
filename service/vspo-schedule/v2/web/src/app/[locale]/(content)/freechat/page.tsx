@@ -10,6 +10,13 @@ import { generateAlternates } from "@/lib/metadata";
 
 export const revalidate = 1800;
 
+// Never render at build time: APP_WORKER is unavailable then, so a failure
+// would bake empty results into the cache for the whole revalidate window.
+// Rendering on the first request (ISR) fetches live data instead.
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -45,13 +52,11 @@ export default async function FreechatPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "freechat" });
 
   const lastUpdateTimestamp = getCurrentUTCDate().getTime();
 
   return (
     <ContentLayout
-      title={t("title")}
       path="/freechat"
       lastUpdateTimestamp={lastUpdateTimestamp}
       maxPageWidth="lg"

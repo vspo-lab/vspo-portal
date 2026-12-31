@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout";
 import { JsonLdScript } from "@/features/agent/components/JsonLdScript";
 import { buildArticleJsonLd } from "@/features/agent/api/jsonLd";
@@ -9,6 +10,12 @@ import { getSiteNewsItem } from "@/lib/markdown";
 import { generateAlternates } from "@/lib/metadata";
 
 export const revalidate = 3600;
+
+// Rendered on the first request, then served from the cache: contact links and
+// analytics come from Worker variables that do not exist at build time.
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({
   params,
@@ -35,15 +42,18 @@ export default async function SiteNewsDetailPage({
   const siteNewsItem = await getSiteNewsItem(locale, id);
   if (!siteNewsItem) notFound();
 
+  const messages = await getMessages({ locale });
+  const clientMessages = {
+    common: messages.common,
+    "site-news": messages["site-news"],
+  };
+
   return (
-    <ContentLayout
-      title={siteNewsItem.title}
-      path={`/site-news/${id}`}
-      maxPageWidth="md"
-      padTop
-    >
+    <ContentLayout path={`/site-news/${id}`} maxPageWidth="md" padTop>
       <JsonLdScript data={buildArticleJsonLd(siteNewsItem)} />
-      <SiteNewsDetailPageContainer siteNewsItem={siteNewsItem} />
+      <NextIntlClientProvider messages={clientMessages}>
+        <SiteNewsDetailPageContainer siteNewsItem={siteNewsItem} />
+      </NextIntlClientProvider>
     </ContentLayout>
   );
 }

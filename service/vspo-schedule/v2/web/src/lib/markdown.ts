@@ -290,7 +290,9 @@ export async function getMarkdownContent(
     return null;
   }
 
-  return parseFrontmatter(fileContents);
+  return parseFrontmatter(
+    fileContents.replaceAll("{QA_LINK}", process.env.NEXT_PUBLIC_FORM ?? ""),
+  );
 }
 
 /**

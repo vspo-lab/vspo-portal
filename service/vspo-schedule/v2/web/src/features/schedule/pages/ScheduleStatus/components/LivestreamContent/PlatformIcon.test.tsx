@@ -8,16 +8,6 @@ vi.mock("next/image", () => ({
   ),
 }));
 
-vi.mock("@fortawesome/react-fontawesome", () => ({
-  FontAwesomeIcon: (_props: { icon: unknown }) => (
-    <span data-testid="fa-icon" />
-  ),
-}));
-
-vi.mock("@fortawesome/free-brands-svg-icons", () => ({
-  faTwitch: { iconName: "twitch" },
-}));
-
 describe("PlatformIcon", () => {
   it.each([
     {
@@ -37,9 +27,9 @@ describe("PlatformIcon", () => {
     expect(screen.getByAltText(expected.alt)).toBeInTheDocument();
   });
 
-  it("renders FontAwesome icon for twitch", () => {
-    render(<PlatformIcon platform="twitch" />);
-    expect(screen.getByTestId("fa-icon")).toBeInTheDocument();
+  it("renders an inline svg for twitch", () => {
+    const { container } = render(<PlatformIcon platform="twitch" />);
+    expect(container.querySelector("svg path")).toBeInTheDocument();
   });
 
   it("renders empty fragment for unknown platform", () => {

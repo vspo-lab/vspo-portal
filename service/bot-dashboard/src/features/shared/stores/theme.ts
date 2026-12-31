@@ -21,9 +21,10 @@ export const initTheme = (): void => {
   }
 };
 
-/** Toggle between light and dark, persisting to localStorage */
+/** Toggle between light and dark, persisting to localStorage and updating the page */
 export const toggleTheme = (): void => {
   const next: Theme = $theme.get() === "dark" ? "light" : "dark";
   $theme.set(next);
   localStorage.setItem("theme", next);
+  document.documentElement.classList.toggle("dark", next === "dark");
 };

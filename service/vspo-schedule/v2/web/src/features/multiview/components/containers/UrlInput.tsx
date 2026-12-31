@@ -1,6 +1,6 @@
 "use client";
 
-import { Livestream } from "@/features/shared/domain";
+import type { Livestream } from "@/features/shared/domain";
 import { useTranslations } from "next-intl";
 import React, { useState, useCallback } from "react";
 import { generateEmbedUrl } from "../../utils/platformUtils";

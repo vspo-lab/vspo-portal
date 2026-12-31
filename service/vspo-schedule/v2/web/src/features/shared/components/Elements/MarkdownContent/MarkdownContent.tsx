@@ -66,8 +66,12 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
         {children}
       </a>
     ),
+    // Markdown puts images inside <p>, where only inline elements are valid.
     img: ({ src, alt }) => (
-      <Box sx={{ maxWidth: "500px", margin: "20px 0" }}>
+      <Box
+        component="span"
+        sx={{ display: "block", maxWidth: "500px", margin: "20px 0" }}
+      >
         <img src={src} alt={alt} style={{ width: "100%", height: "auto" }} />
       </Box>
     ),

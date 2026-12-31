@@ -72,7 +72,7 @@ export const ja = {
   "dashboard.allServers": "すべてのサーバー",
   "dashboard.channelsCount": "{total} チャンネル設定済み",
   "dashboard.stat.channels": "導入チャンネル数",
-  "dashboard.error": "エラー: {message}",
+  "dashboard.error": "チャンネル設定の読み込みに失敗しました。",
 
   // Guild
   "guild.serverTitle": "サーバー {guildId}",

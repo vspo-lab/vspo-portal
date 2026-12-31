@@ -1,6 +1,7 @@
 import { getCurrentUTCDate } from "@vspo-lab/dayjs";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { fetchClipService } from "@/features/clips/api/clipService";
 import { ClipsHome } from "@/features/clips/pages/ClipsHome/container";
@@ -64,23 +65,24 @@ export default async function ClipsHomePage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { locale } = await params;
-  const resolvedSearchParams = await searchParams;
+  const [resolvedSearchParams, t] = await Promise.all([
+    searchParams,
+    getTranslations({ locale, namespace: "clips" }),
+  ]);
   const period = getSearchParam(resolvedSearchParams, "period", "week");
 
   const lastUpdateTimestamp = getCurrentUTCDate().getTime();
 
-  const t = await getTranslations({ locale, namespace: "clips" });
-  const title = t("home.meta.title");
+  const messages = await getMessages({ locale });
+  const clientMessages = { common: messages.common, clips: messages.clips };
 
   return (
-    <ContentLayout
-      title={title}
-      path="/clips"
-      lastUpdateTimestamp={lastUpdateTimestamp}
-    >
-      <Suspense fallback={<ClipsSkeleton />}>
-        <ClipsContent period={period} />
-      </Suspense>
+    <ContentLayout path="/clips" lastUpdateTimestamp={lastUpdateTimestamp}>
+      <NextIntlClientProvider messages={clientMessages}>
+        <Suspense fallback={<ClipsSkeleton />}>
+          <ClipsContent period={period} />
+        </Suspense>
+      </NextIntlClientProvider>
     </ContentLayout>
   );
 }

@@ -8,14 +8,16 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
 
-vi.mock("./components", () => ({
-  DateSearchDialogContainer: () => null,
-  EventsContent: () => <div data-testid="events-content" />,
-  LivestreamContent: () => <div data-testid="livestream-content" />,
+vi.mock("./components/EventsContent/presenter", () => ({
+  EventsContentPresenter: () => <div data-testid="events-content" />,
+}));
+vi.mock("./components/LivestreamContent/presenter", () => ({
+  LivestreamContentPresenter: () => <div data-testid="livestream-content" />,
 }));
 
-vi.mock("@/features/shared/components/Elements/Loading/Loading", () => ({
-  Loading: () => <div data-testid="loading-spinner" />,
+// The search dialog is lazy-loaded via next/dynamic; it renders nothing here.
+vi.mock("next/dynamic", () => ({
+  default: () => () => null,
 }));
 
 const defaultProps = {
@@ -66,18 +68,24 @@ describe("ScheduleStatusPresenter", () => {
     expect(onStatusFilterChange).toHaveBeenCalledWith("live");
   });
 
-  it("shows loading overlay when isLoading is true", () => {
+  it("marks content as busy (aria-busy) while loading", () => {
     renderWithTheme(
       <ScheduleStatusPresenter {...defaultProps} isLoading={true} />,
     );
-    expect(screen.getByTestId("loading-spinner")).toBeInTheDocument();
+    expect(screen.getByTestId("events-content").parentElement).toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
   });
 
-  it("does not show loading overlay when isLoading is false", () => {
+  it("does not mark content as busy when not loading", () => {
     renderWithTheme(
       <ScheduleStatusPresenter {...defaultProps} isLoading={false} />,
     );
-    expect(screen.queryByTestId("loading-spinner")).not.toBeInTheDocument();
+    expect(screen.getByTestId("events-content").parentElement).toHaveAttribute(
+      "aria-busy",
+      "false",
+    );
   });
 
   it("FAB search button calls onSearchDialogOpen", async () => {

@@ -6,6 +6,16 @@
   "close": "閉じる",
   "save": "保存",
   "back": "戻る",
+  "backToTop": "トップへ戻る",
+  "notFound": {
+    "title": "ページが見つかりません",
+    "description": "お探しのページが見つかりませんでした。URL をご確認いただくか、トップへお戻りください。"
+  },
+  "error": {
+    "title": "エラーが発生しました",
+    "description": "問題が発生しました。もう一度お試しください。",
+    "retry": "再試行"
+  },
   "liveStatus": {
     "live": "Live",
     "upcoming": "配信予定"

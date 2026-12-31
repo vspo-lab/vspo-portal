@@ -9,6 +9,7 @@ describe("useTheme", () => {
   beforeEach(() => {
     $theme.set("light");
     localStorage.clear();
+    document.documentElement.classList.remove("dark");
   });
 
   it("returns current theme from store", () => {

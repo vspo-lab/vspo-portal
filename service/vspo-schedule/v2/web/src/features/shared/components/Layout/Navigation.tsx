@@ -7,7 +7,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { internalRoutes } from "@/constants/navigation";
 import { Link as NextIntlLink, usePathname } from "@/i18n/navigation";
-import { DrawerIcon } from "../Elements";
+import { DrawerIcon } from "../Elements/Icon/Icon";
 
 const bottomNavigationRoutes = ["list", "clip", "multiview"] as const;
 

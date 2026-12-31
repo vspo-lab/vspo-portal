@@ -8,7 +8,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const withSerwist = withSerwistInit({
   swSrc: "src/app/sw.ts",
   swDest: "public/sw.js",
-  globPublicPatterns: ["**/!(_headers)"],
+  // No precache on first visit: precache no public files and no build output,
+  // keeping only the runtime cache (defaultCache) defined in src/app/sw.ts.
+  globPublicPatterns: [],
+  exclude: [() => true],
   disable: process.env.NODE_ENV !== "production",
 });
 
@@ -35,7 +38,6 @@ const nextConfig = {
     optimizePackageImports: [
       "@mui/icons-material",
       "date-fns-tz",
-      "@fortawesome/free-brands-svg-icons",
     ],
     staleTimes: {
       dynamic: 30,
@@ -59,6 +61,11 @@ const nextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
+            key: "Content-Security-Policy",
+            value:
+              "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
           },
           {
             key: "Link",

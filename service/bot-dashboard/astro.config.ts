@@ -2,7 +2,8 @@ import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig, envField, fontProviders } from "astro/config";
+import { defineConfig, envField } from "astro/config";
+import { SESSION_COOKIE_NAME } from "./src/session-cookie";
 
 export default defineConfig({
   image: {
@@ -35,24 +36,6 @@ export default defineConfig({
       }),
     },
   },
-  fonts: [
-    {
-      provider: fontProviders.google(),
-      name: "Noto Sans JP",
-      cssVariable: "--font-sans",
-      weights: [400, 500, 700],
-      styles: ["normal"],
-      subsets: ["latin", "japanese"],
-    },
-    {
-      provider: fontProviders.google(),
-      name: "M PLUS Rounded 1c",
-      cssVariable: "--font-heading",
-      weights: [700, 800],
-      styles: ["normal"],
-      subsets: ["latin", "japanese"],
-    },
-  ],
   site: "https://discord.vspo-schedule.com",
   // Astro 7 defaults to "jsx", which drops spaces around inline elements (e.g. the hero heading). Keep the 6.x output.
   compressHTML: true,
@@ -70,7 +53,7 @@ export default defineConfig({
   },
   session: {
     cookie: {
-      name: "vspo-dash-session",
+      name: SESSION_COOKIE_NAME,
       sameSite: "lax",
       secure: true,
     },
@@ -88,5 +71,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    environments: {
+      ssr: { build: { rolldownOptions: { output: { minify: true } } } },
+    },
   },
 });

@@ -4,15 +4,6 @@ import { ThemeModeProvider } from "@/context/Theme";
 import { makeLivestream } from "@/features/schedule/__testutils__/fixtures";
 import { LivestreamCard } from "./LivestreamCard";
 
-const mockUseMediaQuery = vi.fn().mockReturnValue(false);
-vi.mock("@mui/material", async () => {
-  const actual = await vi.importActual("@mui/material");
-  return {
-    ...actual,
-    useMediaQuery: (...args: unknown[]) => mockUseMediaQuery(...args),
-  };
-});
-
 let capturedHighlight: unknown;
 
 vi.mock("@/features/shared/components/Elements/Card/VideoCard", () => ({
@@ -106,8 +97,8 @@ describe("LivestreamCard", () => {
       />,
     );
     // Check that the additional member avatars are rendered
-    expect(screen.getByAltText("Member A")).toBeInTheDocument();
-    expect(screen.getByAltText("Member B")).toBeInTheDocument();
+    expect(screen.getAllByAltText("Member A").length).toBeGreaterThan(0);
+    expect(screen.getAllByAltText("Member B").length).toBeGreaterThan(0);
   });
 
   it("renders upcoming highlight when status is upcoming", () => {
@@ -149,24 +140,6 @@ describe("LivestreamCard", () => {
     expect(screen.queryByText("19:00~")).not.toBeInTheDocument();
     // Card still renders
     expect(screen.getByText("Test Stream Title")).toBeInTheDocument();
-  });
-
-  it("renders AvatarGroup with mobile max when isMobile is true", () => {
-    mockUseMediaQuery.mockReturnValueOnce(true);
-    const additionalMembers = [
-      { name: "Member A", iconUrl: "https://example.com/a.jpg" },
-      { name: "Member B", iconUrl: "https://example.com/b.jpg" },
-    ];
-    renderWithTheme(
-      <LivestreamCard
-        livestream={makeCardLivestream()}
-        isFreechat={false}
-        timeZone="Asia/Tokyo"
-        additionalMembers={additionalMembers}
-      />,
-    );
-    expect(screen.getByAltText("Member A")).toBeInTheDocument();
-    expect(screen.getByAltText("Member B")).toBeInTheDocument();
   });
 
   it("handles falsy title, channelTitle, and scheduledStartTime", () => {

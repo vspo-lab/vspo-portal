@@ -94,4 +94,32 @@ test.describe("HTTP レベルの振る舞い", () => {
     const response = await request.get("/definitely-missing");
     expect(response.status()).toBe(404);
   });
+
+  test("無効な配信ステータスは 404 を返す", async ({ request }) => {
+    const response = await request.get("/schedule/invalid-status");
+    expect(response.status()).toBe(404);
+  });
+
+  test("存在しないお知らせ id は 404 を返す", async ({ request }) => {
+    const response = await request.get("/site-news/does-not-exist");
+    expect(response.status()).toBe(404);
+  });
+});
+
+test.describe("server-rendered content", () => {
+  for (const [path, heading] of [
+    ["/terms", "利用規約"],
+    ["/cn/terms", "使用条款"],
+    ["/ko/privacy-policy", "개인정보"],
+    ["/about", "すぽじゅーる"],
+  ] as const) {
+    test(`${path} has its content in the HTML`, async ({ request }) => {
+      const response = await request.get(path);
+      expect(response.status()).toBe(200);
+      const body = (await response.text())
+        .split("<main")[1]
+        ?.split("</main>")[0];
+      expect(body).toContain(heading);
+    });
+  }
 });
