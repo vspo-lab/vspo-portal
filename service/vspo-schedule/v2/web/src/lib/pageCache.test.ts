@@ -22,7 +22,7 @@ describe("isSharedPageRequest", () => {
 });
 
 describe("pageVariant", () => {
-  const defaults = { cookie: "", language: "ja", accept: "text/html" };
+  const defaults = { cookie: "", "accept-language": "ja", accept: "text/html" };
   it.each([
     ["no settings", {}, defaults],
     [
@@ -43,13 +43,18 @@ describe("pageVariant", () => {
     [
       "supported language",
       { "accept-language": "fr, en-US;q=0.8" },
-      { ...defaults, language: "en" },
+      { ...defaults, "accept-language": "en" },
     ],
     ["unsupported language", { "accept-language": "fr" }, defaults],
     [
       "Markdown",
       { accept: "text/markdown" },
       { ...defaults, accept: "text/markdown" },
+    ],
+    [
+      "client-side navigation",
+      { rsc: "1", "next-url": "/ja/clips", "user-agent": "x", "x-a": "b" },
+      { ...defaults, rsc: "1", "next-url": "/ja/clips" },
     ],
   ])("%s", (_, headers, expected) => {
     expect(pageVariant(new Headers(headers as HeadersInit))).toEqual(expected);

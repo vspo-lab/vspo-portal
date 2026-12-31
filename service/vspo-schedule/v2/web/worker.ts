@@ -38,13 +38,8 @@ export default {
   fetch(request, env, ctx): Response | Promise<Response> {
     if (!isSharedPageRequest(request)) return openNext.fetch(request, env, ctx);
     const props = pageVariant(request.headers);
-    const headers = new Headers(request.headers);
-    headers.set("cookie", props.cookie);
-    headers.set("accept-language", props.language);
-    headers.set("accept", props.accept);
-    headers.delete("authorization");
     return ctx.exports
       .Pages({ props })
-      .fetch(new Request(request, { headers }));
+      .fetch(new Request(request, { headers: props }));
   },
 } satisfies ExportedHandler<CloudflareEnv>;

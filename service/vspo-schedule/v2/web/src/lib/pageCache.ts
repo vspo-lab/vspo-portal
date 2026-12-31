@@ -9,6 +9,15 @@ const PAGE_COOKIES = [
 ];
 const DEFAULT_COOKIES = [`${TIME_ZONE_COOKIE}=${DEFAULT_TIME_ZONE}`];
 
+/** Headers of the Next.js router, which change the format of the response. */
+const ROUTER_HEADERS = [
+  "rsc",
+  "next-router-state-tree",
+  "next-router-prefetch",
+  "next-router-segment-prefetch",
+  "next-url",
+];
+
 /**
  * Tell whether a request asks for a page that visitors with the same settings can share.
  * @postcondition Returns false for APIs, MCP, writes, and Next.js cache regeneration.
@@ -20,11 +29,13 @@ export const isSharedPageRequest = (request: Request): boolean =>
   !/^\/(api|mcp|_next)(\/|$)/.test(new URL(request.url).pathname);
 
 /**
- * Reduce request headers to the values that change a page.
+ * Reduce request headers to the ones that change a page.
+ * The result is both the cache key and everything the page receives, so a page
+ * cannot depend on a header that is missing from the key.
  * @postcondition Equal settings yield equal values, and no other cookie is kept.
  * @idempotent Yes - pure function.
  */
-export const pageVariant = (headers: Headers) => {
+export const pageVariant = (headers: Headers): PageVariant => {
   const cookie = (headers.get("cookie") ?? "")
     .split(";")
     .map((pair) => pair.trim())
@@ -42,7 +53,16 @@ export const pageVariant = (headers: Headers) => {
   const accept = acceptsMarkdown(headers.get("accept"))
     ? "text/markdown"
     : "text/html";
-  return { cookie, language, accept };
+  const router = ROUTER_HEADERS.flatMap((name) => {
+    const value = headers.get(name);
+    return value === null ? [] : [[name, value]];
+  });
+  return {
+    cookie,
+    "accept-language": language,
+    accept,
+    ...Object.fromEntries(router),
+  };
 };
 
-export type PageVariant = ReturnType<typeof pageVariant>;
+export type PageVariant = Record<string, string>;

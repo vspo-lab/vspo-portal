@@ -31,9 +31,9 @@ Next.js 16 + Cloudflare Workers でのキャッシュ戦略ガイド。
 
 - 鮮度は 60 秒。期限後の 60 秒間は古い応答を返しながら裏で更新する。
 - ブラウザには `max-age=0, must-revalidate` を返し、戻る操作の復元 (bfcache) を妨げる `no-store` は使わない。
-- 表示を変える値 (`time-zone`、`favorite-search-condition`、`NEXT_LOCALE` の各 Cookie、`Accept-Language` の言語、Markdown の要求) だけを `ctx.props` に入れる。値が違えば別のキャッシュになる。
-- それ以外の Cookie はページに渡らない。**表示を変える Cookie やヘッダーを増やすときは `src/lib/pageCache.ts` に追加する。**
-- API、`_next`、GET / HEAD 以外、ISR の再生成はキャッシュを通らない。200 以外の応答は保存しない。
+- 表示を変える値 (`time-zone`、`favorite-search-condition`、`NEXT_LOCALE` の各 Cookie、`Accept-Language` の言語、Markdown の要求、画面遷移用の Next.js ヘッダー) だけを `ctx.props` に入れる。値が違えば別のキャッシュになる。
+- それ以外の Cookie やヘッダーはページに渡らない。**表示を変える Cookie やヘッダーを増やすときは `src/lib/pageCache.ts` に追加する。**
+- API、`_next`、GET / HEAD 以外、ISR の再生成はキャッシュを通らない。`<title>` などは User-Agent に関係なく `<head>` に入れる。200 以外の応答は保存しない。
 - 配備すると新しい版のキャッシュに切り替わる。
 
 ### 制約事項
