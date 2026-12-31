@@ -28,6 +28,7 @@ jobs:
       - uses: ./.github/actions/setup-pnpm
       - run: pnpm --filter vspo-schedule-v2-web build
       - name: Report static bundle sizes in bytes
+        shell: bash
         working-directory: service/vspo-schedule/v2/web
         run: du --bytes --max-depth=1 .next/static | sort -rn | tee bundle.tsv >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
