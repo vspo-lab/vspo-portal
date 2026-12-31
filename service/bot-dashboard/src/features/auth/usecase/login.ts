@@ -74,7 +74,7 @@ const buildAuthorizationUrl = async (
  *
  * @param code - Authorization code received from the Discord OAuth2 callback
  * @param env - Discord OAuth2 redirect URI used for token exchange
- * @param appWorker - APP_WORKER service binding used for RPC calls to vspo-server
+ * @param appWorker - APP_WORKER service binding used for RPC calls to the Worker
  * @returns Parsed Discord user information together with access and refresh tokens, or an AppError
  * @precondition code !== "" && env.DISCORD_REDIRECT_URI !== "" && appWorker is configured
  * @postcondition On Ok, return.val.user is parsed from the Discord API response and return.val.expiresAt is later than the invocation time

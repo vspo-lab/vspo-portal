@@ -46,9 +46,8 @@ describe("normalizeText", () => {
 
 ## Execution Commands
 
-- All: `pnpm test:unit`
-- Web: `pnpm --filter vspo-schedule-v2-web vitest run`
-- Packages: `pnpm --filter @vspo-lab/* test`
+- All: `pnpm test`
+- Web: `pnpm --filter vspo-schedule-v2-web test:run`
 
 ### Bot Dashboard Component Testing
 

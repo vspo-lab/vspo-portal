@@ -10,8 +10,6 @@ const ChannelSummarySchema = z.object({
   previewNames: z.array(z.string()).max(3),
 });
 
-type ChannelSummary = z.infer<typeof ChannelSummarySchema>;
-
 /** Shared OAuth2 query parameters for the bot invite URL. */
 const BOT_OAUTH_PARAMS =
   "permissions=2147485696&integration_type=0&scope=bot%20applications.commands";
@@ -142,14 +140,8 @@ const GuildBotConfigSchema = z.object({
 
 type GuildBotConfig = z.infer<typeof GuildBotConfigSchema>;
 
-const GuildBotConfig = {
-  schema: GuildBotConfigSchema,
-} as const;
-
 export {
   buildBotInviteUrl,
-  type ChannelSummary as ChannelSummaryType,
-  GuildBotConfig,
   type GuildBotConfig as GuildBotConfigType,
   GuildSummary,
   type GuildSummary as GuildSummaryType,

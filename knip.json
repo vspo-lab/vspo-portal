@@ -1,36 +1,11 @@
 {
   "workspaces": {
-    "packages/api": {
-      "entry": ["orval.config.ts"],
-      "project": "**/*.ts"
-    },
-    "packages/dayjs": {
-      "project": "**/*.ts"
-    },
-    "packages/errors": {
-      "project": "**/*.ts"
-    },
-    "packages/logging": {
-      "project": "**/*.ts"
-    },
     "service/vspo-schedule/v2/web": {
-      "entry": [
-        "next.config.{js,mjs,ts}",
-        "open-next.config.ts",
-        "src/app/sw.ts"
-      ],
-      "project": "**/*.{ts,tsx}",
-      "ignore": [
-        "src/features/multiview/**",
-        "src/features/shared/types/api.d.ts"
-      ]
+      "entry": ["open-next.config.ts", "src/app/sw.ts"],
+      "ignore": ["src/features/multiview/**"]
+    },
+    "service/bot-dashboard": {
+      "entry": ["src/pages/**/*.{astro,ts}", "scripts/generate-icons.mjs"]
     }
-  },
-  "ignoreDependencies": [
-    "@textlint/textlint-plugin-markdown",
-    "textlint-rule-common-misspellings",
-    "textlint-rule-preset-ja-technical-writing"
-  ],
-  "ignoreBinaries": ["wrangler", "report"],
-  "ignoreWorkspaces": ["service/bot-dashboard"]
+  }
 }

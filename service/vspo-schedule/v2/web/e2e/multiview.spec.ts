@@ -89,7 +89,7 @@ test.describe("マルチビュー", () => {
   test("URL から配信を追加でき、対応外の URL はエラーになる", async ({
     page,
   }) => {
-    await urlInput(page).fill("https://example.com/watch");
+    await urlInput(page).fill("https://twitcasting.tv.example.org/watch");
     await addButton(page).click();
     await expect(page.getByText("サポートされていないURLです")).toBeVisible();
 

@@ -1,11 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import type { LayoutItem } from "react-grid-layout";
-import {
-  GRID_COLS,
-  resolveOverlaps,
-  computeSwapDuringDrag,
-  getOverlapArea,
-} from "./gridSwap";
+import { GRID_COLS, resolveOverlaps, computeSwapDuringDrag, getOverlapArea } from "./gridSwap";
 
 /** Helper to create a minimal layout item. */
 const makeItem = (
@@ -114,8 +109,7 @@ describe("resolveOverlaps", () => {
 
     // Total displacement should be small (VPSC minimizes squared displacement)
     const totalDisplacement = result.reduce(
-      (sum, item, i) =>
-        sum + Math.abs(item.x - layout[i].x) + Math.abs(item.y - layout[i].y),
+      (sum, item, i) => sum + Math.abs(item.x - layout[i].x) + Math.abs(item.y - layout[i].y),
       0,
     );
     // The minimum to resolve 5-unit horizontal overlap is ~5 total shift

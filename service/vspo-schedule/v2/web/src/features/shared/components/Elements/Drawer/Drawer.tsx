@@ -185,20 +185,22 @@ export const CustomDrawer: React.FC<DrawerProps> = ({
       open={open}
       onOpen={onOpen}
       onClose={onClose}
-      PaperProps={{
-        style: {
-          width: "240px",
-          zIndex: 1200,
+      slotProps={{
+        paper: {
+          style: {
+            width: "240px",
+            zIndex: 1200,
+          },
+        },
+        swipeArea: {
+          style: {
+            position: "absolute",
+          },
         },
       }}
       ModalProps={{
         keepMounted: true,
         disablePortal: true,
-      }}
-      SwipeAreaProps={{
-        style: {
-          position: "absolute",
-        },
       }}
     >
       <AppBarOffset />

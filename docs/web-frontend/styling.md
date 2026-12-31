@@ -2,7 +2,7 @@
 
 ## Approach
 
-- **MUI v7** components as the primary UI building blocks
+- **MUI v9** components as the primary UI building blocks
 - **Emotion** `styled()` for custom styling and theme-aware components
 - **MUI `sx` prop** for inline/one-off styling
 - **CSS variables** for theme colors (`cssVariables: true` in theme config)

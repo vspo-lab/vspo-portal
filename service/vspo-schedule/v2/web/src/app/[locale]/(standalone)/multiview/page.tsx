@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title: t("meta.title"),
     description: t("meta.description"),
-    alternates: generateAlternates("/multiview"),
+    alternates: generateAlternates(locale, "/multiview"),
   };
 }
 

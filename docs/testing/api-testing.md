@@ -4,7 +4,7 @@
 
 - Ensure API client contracts (`@vspo-lab/api`) are not broken
 - Validate MockHandler responses match expected shapes
-- Detect divergence between OpenAPI spec and client usage
+- Detect divergence between committed response types and client usage
 
 ## Scope
 
@@ -17,19 +17,17 @@
 1. Test API calls through `VSPOApi` client with `MockHandler` for deterministic data
 2. Always include failure contracts (`Err` results), not just success paths
 3. Cover input variations with table-driven tests
-4. Validate response shapes against OpenAPI-generated types
+4. Validate response shapes against public types
 
 ## Mocking Policy
 
 - Default: use `MockHandler` for API responses (no real network calls in tests)
-- Validate that mock data matches OpenAPI-generated types from `packages/api/src/gen/`
+- Validate that mock data matches public types from `packages/api/src/gen/`
 
 ## Execution Commands
 
 - Web: `pnpm --filter vspo-schedule-v2-web test:run`
-- API package: `pnpm --filter @vspo-lab/api test`
 
 ## References (Primary Sources)
 
 - Vitest Mocking: <https://vitest.dev/guide/mocking.html>
-- Orval (OpenAPI codegen): <https://orval.dev/>

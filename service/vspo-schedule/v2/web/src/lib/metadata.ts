@@ -1,7 +1,11 @@
 import "server-only";
+import { routing } from "@/i18n/routing";
 
 const BASE_URL = "https://www.vspo-schedule.com";
-const LOCALES = ["en", "ja", "cn", "tw", "ko"] as const;
+
+/** Keep the public route prefixes while using BCP 47 language tags in HTML. */
+export const languageTag = (locale: string) =>
+  locale === "cn" ? "zh-CN" : locale === "tw" ? "zh-TW" : locale;
 
 /**
  * Generate alternates metadata with hreflang and canonical URL.
@@ -10,16 +14,12 @@ const LOCALES = ["en", "ja", "cn", "tw", "ko"] as const;
  * @postcondition Returns an object with canonical URL and hreflang language map.
  * @idempotent Yes - pure function with no side effects.
  */
-export function generateAlternates(path: string) {
-  const languages: Record<string, string> = {};
-  for (const locale of LOCALES) {
-    languages[locale] =
-      locale === "ja" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`;
-  }
-  languages["x-default"] = `${BASE_URL}${path}`;
-
-  return {
-    canonical: `${BASE_URL}${path}`,
-    languages,
+export function generateAlternates(locale: string, path: string) {
+  const url = (code: string) =>
+    `${BASE_URL}${code === routing.defaultLocale ? "" : `/${code}`}${path}`;
+  const languages: Record<string, string> = {
+    "x-default": url(routing.defaultLocale),
   };
+  for (const code of routing.locales) languages[languageTag(code)] = url(code);
+  return { canonical: url(locale), languages };
 }

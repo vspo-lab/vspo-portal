@@ -21,38 +21,12 @@ This directory is the Single Source of Truth for implementation guidelines per t
 | VRT | Detect visual regressions | Storybook + Playwright | Stabilize snapshots |
 | E2E | Guarantee entire user flows | Playwright | Verify paths in production-equivalent environments |
 
-## Coverage Policy
+## Running tests
 
-| Target | Minimum Coverage | CI Enforced |
-| --- | --- | --- |
-| `packages/**` | 60% | Yes |
-| `service/vspo-schedule/v2/web/src/**` (whole service) | Informational | No (Codecov informational) |
-| `service/bot-dashboard/src/**` (whole service, route files excluded) | Informational | No (Codecov informational) |
-
-- Coverage is measured over each service's whole `src/` (tests, stories, type declarations and `index.ts` barrels excluded), so the number reflects the service, not a single feature
-- Coverage is uploaded to Codecov per service with separate flags (`web`, `bot-dashboard`), and the PR Check Summary comment shows a per-service table (tests, statements, branches, functions, lines) built from `coverage/coverage-summary.json` by `scripts/coverage-summary-row.sh`
-- Do not write meaningless tests just for coverage. Achieve coverage naturally through tests that verify behavior
-
-## Current Test Infrastructure
-
-| Service | Framework | UI Testing | Storybook | Config |
-| --- | --- | --- | --- | --- |
-| vspo-schedule/v2/web | Vitest + jsdom | @testing-library/react | Yes (@storybook/nextjs) | `vitest.config.ts` |
-| bot-dashboard | Vitest + Astro Container API | @testing-library/dom | Yes (@storybook/html-vite) | `vitest.config.ts` |
-
-### Test Commands
-
-```bash
-# Schedule (Next.js)
-pnpm --filter vspo-schedule-v2-web test          # Watch mode
-pnpm --filter vspo-schedule-v2-web test:run      # Single run
-pnpm --filter vspo-schedule-v2-web test:coverage # With coverage
-
-# Bot Dashboard (Astro)
-pnpm --filter bot-dashboard test          # Watch mode
-pnpm --filter bot-dashboard test:run      # Single run
-pnpm --filter bot-dashboard test:coverage # With coverage
-```
+Run `pnpm test` at the workspace root for both services. Use
+`pnpm test:coverage` for local coverage reports. From a service directory,
+run `pnpm test` in watch mode or `pnpm test:run` for a single run.
+See [browser tests](e2e-testing.md) for Playwright.
 
 ## Document Index
 

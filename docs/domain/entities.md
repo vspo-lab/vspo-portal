@@ -10,8 +10,8 @@
 | Event | Event | External API | A scheduled event such as a tournament, collab, or special broadcast |
 | FreeChat | FreeChat | External API | A standing free-chat room on YouTube (always-open chat space) |
 | SiteNews | SiteNews | Local | Announcement or changelog entry for the vspo-portal application itself |
-| GuildSummary | Guild | Discord API + vspo-server | A Discord server summary with bot installation status and channel configuration overview |
-| ChannelConfig | Guild | vspo-server | Bot notification settings for a specific Discord channel within a guild |
+| GuildSummary | Guild | Discord API + Dashboard API | A Discord server summary with bot installation status and channel configuration overview |
+| ChannelConfig | Guild | Dashboard API | Bot notification settings for a specific Discord channel within a guild |
 | DiscordUser | Auth | Discord API | An authenticated Discord user with profile information |
 
 ## Relationships

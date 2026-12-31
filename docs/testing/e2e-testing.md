@@ -90,7 +90,7 @@ pnpm test:e2e:ui                        # interactive
 
 ### Where the external boundary is
 
-The dashboard has two external dependencies: Discord OAuth and the `APP_WORKER` service binding (the `vspo-portal-app` Worker, which lives in another repository). Both are replaced by the dev mock the app already ships (`src/features/shared/dev-mock.ts`, active when `astro dev` runs with `DEV_MOCK_AUTH=true`). Everything in this repository runs for real: Astro pages, middleware, session storage, Astro Actions, API routes, React islands.
+The dashboard has two external dependencies: Discord OAuth and the `APP_WORKER` service binding. Both are replaced by the dev mock the app already ships (`src/features/shared/dev-mock.ts`, active when `astro dev` runs with `DEV_MOCK_AUTH=true`). Everything in this repository runs for real: Astro pages, middleware, session storage, Astro Actions, API routes, React islands.
 
 Consequences to keep in mind:
 
@@ -98,10 +98,6 @@ Consequences to keep in mind:
 - The mock middleware skips the guild-admin guard and token refresh, so those branches are not covered here. They are the middleware's job and belong in unit tests.
 - Channel mutations are persisted in a process-wide in-memory store inside the dev mock, and only while `astro dev` runs with the mock enabled; without the mock, mutations still fail when `APP_WORKER` is unavailable. Tests therefore run with one worker, and every mutation test arranges the state it needs and restores the seed before it ends, so a single test can be run with `--grep`.
 - `storageState` is deliberately not used: sessions are server-side, so sharing a cookie between tests would leak the locale one test set into the next. Each test gets a fresh context and therefore a fresh session.
-
-### CI
-
-`.github/workflows/pr-check.yaml` runs the suite in the `e2e-bot-dashboard` job whenever `service/bot-dashboard/**`, `packages/**` or the root manifests change. The HTML report is uploaded as an artifact on failure, and the result appears in the PR Check Summary comment.
 
 ## vspo-schedule web
 
@@ -133,9 +129,10 @@ Consequences to keep in mind:
 - Adding a stream by URL in multiview uses a Twitcasting URL because YouTube and Twitch URLs trigger an oEmbed request to the platform.
 - The navigation drawer is rendered with `disablePortal`, so MUI marks its ancestor `aria-hidden` while it is open. Locators inside the drawer use `includeHidden: true` until that is fixed in the app.
 
-### CI
+## Pull request checks
 
-`.github/workflows/pr-check.yaml` runs the suite in the `e2e-web` job whenever `service/vspo-schedule/v2/web/**`, `packages/**` or the root manifests change. The HTML report is uploaded as an artifact on failure, and the result appears in the PR Check Summary comment.
+The [PR workflow](../../.github/workflows/pr-check.yaml) runs both suites
+on Chromium. Download the corresponding Playwright report from the failed job.
 
 ## References (Primary Sources)
 

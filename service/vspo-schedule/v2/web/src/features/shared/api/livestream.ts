@@ -1,6 +1,6 @@
+import type { Stream } from "../types/api";
 import "server-only";
 import {
-  type ListStreams200StreamsItem,
   type ListStreamsMemberType,
   type ListStreamsParams,
   type ListStreamsPlatform,
@@ -14,7 +14,7 @@ import {
 } from "@vspo-lab/dayjs";
 import type { BaseError, Result } from "@vspo-lab/error";
 import { AppError, wrap } from "@vspo-lab/error";
-import { getCloudflareEnvironmentContext } from "@/lib/cloudflare/context";
+import { getAppWorker } from "@/lib/cloudflare/context";
 import { type Livestream, livestreamSchema, type Status } from "../domain";
 
 type FetchLivestreamsParams = {
@@ -40,14 +40,14 @@ type LivestreamFetchResult = Result<
  * Transforms API event data to domain Livestream model
  */
 const transformLivestreamsToDomain = (
-  apiLivestreams?: ListStreams200StreamsItem[],
+  apiLivestreams?: Stream[],
 ): Livestream[] => {
   if (!apiLivestreams) {
     return [];
   }
 
   const streamsWithStartTime = apiLivestreams.filter(
-    (stream): stream is ListStreams200StreamsItem & { startedAt: string } =>
+    (stream): stream is Stream & { startedAt: string } =>
       Boolean(stream.startedAt),
   );
 
@@ -87,12 +87,10 @@ export const fetchLivestreams = async (
   const getLivestreamsData = async (): Promise<{
     livestreams: Livestream[];
   }> => {
-    const { cfEnv } = await getCloudflareEnvironmentContext();
+    const worker = await getAppWorker();
     let livestreams: Livestream[] = [];
 
-    if (cfEnv) {
-      const { APP_WORKER } = cfEnv;
-
+    if (worker) {
       const statusMap: Record<string, Status | undefined> = {
         live: "live",
         upcoming: "upcoming",
@@ -159,7 +157,7 @@ export const fetchLivestreams = async (
         workerParams.startDateFrom = thirtyDaysAgo;
       }
 
-      const result = await APP_WORKER.newStreamUsecase().list(workerParams);
+      const result = await worker.newStreamUsecase().list(workerParams);
 
       if (result.err) {
         throw result.err;

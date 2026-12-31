@@ -1,6 +1,6 @@
 import { atom } from "nanostores";
 
-export type FlashType = "success" | "error";
+type FlashType = "success" | "error";
 
 export type FlashMessage = {
   type: FlashType;

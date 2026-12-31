@@ -105,24 +105,9 @@ Every shared API function supports two backends:
 1. **Cloudflare Worker binding** (`APP_WORKER`) -- preferred when available
 2. **VSPOApi REST client** -- fallback for non-Cloudflare environments
 
-```typescript
-// features/shared/api/livestream.ts
-export const fetchLivestreams = async (params): Promise<LivestreamFetchResult> => {
-  const cfEnv = getCloudflareEnvironmentContext();
-
-  if (cfEnv) {
-    // Direct worker-to-worker call via service binding
-    const res = await cfEnv.APP_WORKER.usecases.listStreams({ ... });
-    return Ok({ livestreams: res.map(toLivestreamDomain) });
-  }
-
-  // Fallback: REST API via VSPOApi client
-  const api = new VSPOApi({ baseUrl, apiKey, ... });
-  const result = await api.streams.list({ ... });
-  if (result.err) return Err(result.err);
-  return Ok({ livestreams: result.val.data.map(toLivestreamDomain) });
-};
-```
+See [the stream client](../../service/vspo-schedule/v2/web/src/features/shared/api/livestream.ts)
+for the binding and REST paths. Use `ENV=local` with the local development
+server to serve responses from fixtures.
 
 ### Cloudflare Environment Detection
 

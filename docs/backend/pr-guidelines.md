@@ -52,5 +52,4 @@ Use the template defined in `.github/pull_request_template.md` (GitHub auto-appl
 
 ## Related Documents
 
-- [Server Architecture](./server-architecture.md) - Overall architecture
 - [Code Review Skill](../../.agent/skills/code-review/SKILL.md) - Execute with `/code-review`

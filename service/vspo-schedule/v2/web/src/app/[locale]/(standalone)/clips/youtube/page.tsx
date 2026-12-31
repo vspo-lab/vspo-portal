@@ -23,7 +23,7 @@ export async function generateMetadata({
   return {
     title: t("youtubeClips.title"),
     description: t("youtubeClips.description"),
-    alternates: generateAlternates("/clips/youtube"),
+    alternates: generateAlternates(locale, "/clips/youtube"),
   };
 }
 

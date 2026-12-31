@@ -27,5 +27,4 @@ user_invocable: true
 
 - `docs/infra/drawio-mcp.md` - Setup configuration, operational procedures, reference links
 - `docs/web-frontend/architecture.md` - Frontend architecture
-- `docs/backend/server-architecture.md` - Backend architecture
-- `docs/infra/ci-cd.md` - CI/CD and Terraform architecture
+- `docs/infra/ci-cd.md` - Check and release workflow

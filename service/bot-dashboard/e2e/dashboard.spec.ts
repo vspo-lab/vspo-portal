@@ -155,6 +155,8 @@ test.describe("サーバー一覧", () => {
     await expect(
       page.getByText("Channel Settings", { exact: true }).first(),
     ).toBeVisible();
+    await waitForIsland(page, "GuildDashboardIsland");
+    expect(await page.pageErrors()).toEqual([]);
   });
 
   test("ユーザーメニューのテーマボタンで dark モードに切り替わる", async ({
@@ -177,6 +179,8 @@ test.describe("サーバー一覧", () => {
     await page.getByRole("link", { name: "設定を管理" }).click();
     await expect(page).toHaveURL(new RegExp(`/dashboard/${DEV_GUILD_ID}$`));
     await expect(page.locator("html")).toHaveClass(/dark/);
+    await waitForIsland(page, "ThemeToggle");
+    expect(await page.pageErrors()).toEqual([]);
   });
 
   test("モバイル幅ではハンバーガーメニューからナビゲーションを開閉できる", async ({

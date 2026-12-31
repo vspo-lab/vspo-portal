@@ -141,9 +141,9 @@ export const ClipCarouselPresenter: React.FC<ClipCarouselPresenterProps> = ({
           <CarouselContent>
             <Typography
               variant={isMobile ? "subtitle1" : "h5"}
-              fontWeight="bold"
               gutterBottom
               sx={{
+                fontWeight: "bold",
                 fontSize: isMobile ? "1rem" : undefined,
                 lineHeight: isMobile ? 1.2 : undefined,
               }}

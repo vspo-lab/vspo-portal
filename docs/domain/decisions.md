@@ -24,17 +24,13 @@ Architectural and specification decisions are recorded here in chronological ord
 
 ---
 
-### D-002: OpenAPI Client Generation via Orval
+### D-002: Public API contracts
 
-- **Date**: 2026-03-01
-- **Status**: Accepted
-- **Decision**: Use Orval to generate a type-safe API client from the backend's OpenAPI specification.
-- **Context**: The external backend exposes an OpenAPI spec. Manual API client maintenance is error-prone and drifts from the actual API.
-- **Rationale**: Code generation ensures the frontend client is always in sync with the backend API contract. Orval generates TypeScript types and request functions directly from the OpenAPI spec.
-- **Alternatives Considered**: (1) Manual fetch wrappers -- rejected due to maintenance burden and type drift. (2) Other codegen tools (openapi-typescript, swagger-codegen) -- Orval was chosen for its TypeScript-first approach and React Query integration support.
-- **Impact**: `@vspo-lab/api` package contains generated code. Regeneration is required when the backend API spec changes.
-
----
+The original decision on 2026-03-01 favored generated types over manually
+maintained request definitions to prevent contract drift. The API client and
+fixtures now share [checked-in response types](../../packages/api/src/gen/openapi.ts).
+Review contract changes alongside their consumers. A clean checkout can check
+types and run fixture tests without contacting a live API.
 
 ### D-003: Result<T, AppError> Error Handling (No try-catch)
 
@@ -78,9 +74,9 @@ Architectural and specification decisions are recorded here in chronological ord
 - **Status**: Accepted
 - **Decision**: Implement a MockHandler system that intercepts API calls during local development with realistic fixture data.
 - **Context**: The external backend API may be unavailable during development, or developers may need deterministic data for testing UI states.
-- **Rationale**: A mock system enables frontend development without backend dependency. MockHandler provides fixture data that matches the OpenAPI schema, allowing developers to work on UI features independently and test edge cases (empty states, error states, large datasets).
+- **Rationale**: A mock system enables frontend development without backend dependency. MockHandler provides fixture data that matches the public response types, allowing developers to work on UI features independently and test edge cases (empty states, error states, large datasets).
 - **Alternatives Considered**: (1) Shared staging backend -- rejected because it requires network access and data is non-deterministic. (2) MSW (Mock Service Worker) -- viable alternative; MockHandler was chosen for its simplicity and tight integration with the existing `@vspo-lab/api` package.
-- **Impact**: MockHandler must be kept in sync with the OpenAPI schema. Mock fixtures should cover representative data for all entity types and status combinations.
+- **Impact**: MockHandler must be kept in sync with the public response types. Mock fixtures should cover representative data for all entity types and status combinations.
 
 ---
 
