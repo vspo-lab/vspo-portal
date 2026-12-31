@@ -7,8 +7,8 @@ const mocks = vi.hoisted(() => ({
   context: vi.fn(),
 }));
 vi.mock("server-only", () => ({}));
-vi.mock("@/lib/cloudflare/context", () => ({
-  getAppWorker: mocks.context,
+vi.mock("@opennextjs/cloudflare", () => ({
+  getCloudflareContext: mocks.context,
 }));
 vi.mock("@vspo-lab/api", () => ({
   VSPOApi: class {
@@ -50,7 +50,7 @@ describe("fetchLivestreams", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     mocks.context.mockResolvedValue({
-      newStreamUsecase: () => ({ list: mocks.list }),
+      env: { APP_WORKER: { newStreamUsecase: () => ({ list: mocks.list }) } },
     });
     mocks.list.mockResolvedValue(response);
     mocks.restList.mockResolvedValue(response);
@@ -138,8 +138,14 @@ describe("fetchLivestreams", () => {
     );
   });
 
-  it("keeps the REST fallback compatible with the public API", async () => {
-    mocks.context.mockResolvedValue(undefined);
+  it.each([
+    ["missing binding", () => Promise.resolve({ env: {} })],
+    [
+      "unavailable context",
+      () => Promise.reject(new Error("No Cloudflare context")),
+    ],
+  ] as const)("uses REST with %s", async (_, context) => {
+    mocks.context.mockImplementation(context);
     const result = await fetchLivestreams(base);
     expect(result.err).toBeFalsy();
     expect(result.val?.livestreams.map((stream) => stream.id)).toEqual([
@@ -159,6 +165,7 @@ describe("fetchLivestreams", () => {
   it("preserves RPC errors as a Result error", async () => {
     mocks.list.mockResolvedValue({ err: new Error("RPC failed") });
     const result = await fetchLivestreams(base);
+    expect(mocks.restList).not.toHaveBeenCalled();
     expect(result.err?.message).toBe("Failed to fetch livestreams");
     expect(result.val).toBeUndefined();
   });
