@@ -86,6 +86,16 @@ const adjustAndEnqueue = async (
   appWorker: ApplicationService,
   params: AdjustBotChannelRpcParams & { type: "add" | "remove" },
 ): Promise<Result<void, AppError>> => {
+  if (!appWorker?.newDiscordUsecase) {
+    return Err(
+      new AppError({
+        code: "INTERNAL_SERVER_ERROR",
+        message: "APP_WORKER is not available",
+        context: {},
+      }),
+    );
+  }
+
   const discord = appWorker.newDiscordUsecase();
   const result = await discord.adjustBotChannel(params);
   if (result.err) return result;
@@ -198,16 +208,6 @@ const VspoChannelApiRepository = {
       });
       return Ok(undefined);
     }
-    if (!appWorker?.newDiscordUsecase) {
-      return Err(
-        new AppError({
-          code: "INTERNAL_SERVER_ERROR",
-          message: "APP_WORKER is not available",
-          context: {},
-        }),
-      );
-    }
-
     return adjustAndEnqueue(appWorker, {
       type: "add",
       serverId: guildId,
@@ -293,16 +293,6 @@ const VspoChannelApiRepository = {
       devMockChannelStore.add(guildId, channelId);
       return Ok(undefined);
     }
-    if (!appWorker?.newDiscordUsecase) {
-      return Err(
-        new AppError({
-          code: "INTERNAL_SERVER_ERROR",
-          message: "APP_WORKER is not available",
-          context: {},
-        }),
-      );
-    }
-
     return adjustAndEnqueue(appWorker, {
       type: "add",
       serverId: guildId,
@@ -357,16 +347,6 @@ const VspoChannelApiRepository = {
       devMockChannelStore.remove(guildId, channelId);
       return Ok(undefined);
     }
-    if (!appWorker?.newDiscordUsecase) {
-      return Err(
-        new AppError({
-          code: "INTERNAL_SERVER_ERROR",
-          message: "APP_WORKER is not available",
-          context: {},
-        }),
-      );
-    }
-
     return adjustAndEnqueue(appWorker, {
       type: "remove",
       serverId: guildId,

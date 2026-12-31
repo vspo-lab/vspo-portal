@@ -95,7 +95,7 @@ export function GuildDashboardIsland({
   langChipLabels,
   memberTypeLabels,
 }: GuildDashboardIslandProps) {
-  const channels = useStore($channels);
+  const channels = useStore($channels, { ssr: () => initialChannels });
 
   useEffect(() => {
     initChannels(initialChannels);

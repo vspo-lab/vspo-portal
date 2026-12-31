@@ -8,7 +8,6 @@ export const isDevMockActive = (): boolean =>
 
 const DEV_GUILD_ID = "111111111111111111";
 
-/** ローカル開発用のモックデータ。 */
 export const devMock = {
   guildConfig: (guildId: string): GuildBotConfigType => ({
     guildId,

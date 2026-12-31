@@ -27,6 +27,15 @@ type OAuthGuild = {
   permissions: string;
 };
 
+const unavailable = () =>
+  Err(
+    new AppError({
+      code: "INTERNAL_SERVER_ERROR",
+      message: "APP_WORKER is not available",
+      context: {},
+    }),
+  );
+
 /**
  * Discord OAuth2 API access layer via Worker RPC.
  * @precondition APP_WORKER Service Binding must be configured (except in dev-mock mode)
@@ -40,15 +49,7 @@ const DiscordOAuthRpcRepository = {
     if (isDevMockActive()) {
       return Ok(devMock.oauthToken);
     }
-    if (!appWorker?.newDiscordUsecase) {
-      return Err(
-        new AppError({
-          code: "INTERNAL_SERVER_ERROR",
-          message: "APP_WORKER is not available",
-          context: {},
-        }),
-      );
-    }
+    if (!appWorker?.newDiscordUsecase) return unavailable();
     return appWorker.newDiscordUsecase().exchangeOAuthCode(params);
   },
 
@@ -60,6 +61,7 @@ const DiscordOAuthRpcRepository = {
     if (isDevMockActive()) {
       return Ok(devMock.oauthToken);
     }
+    if (!appWorker?.newDiscordUsecase) return unavailable();
     const discord = appWorker.newDiscordUsecase();
     return discord.refreshOAuthToken(refreshToken);
   },
@@ -72,6 +74,7 @@ const DiscordOAuthRpcRepository = {
     if (isDevMockActive()) {
       return Ok(devMock.oauthUser);
     }
+    if (!appWorker?.newDiscordUsecase) return unavailable();
     const discord = appWorker.newDiscordUsecase();
     return discord.getOAuthUser(accessToken);
   },
@@ -84,6 +87,7 @@ const DiscordOAuthRpcRepository = {
     if (isDevMockActive()) {
       return Ok([...devMock.oauthUserGuilds]);
     }
+    if (!appWorker?.newDiscordUsecase) return unavailable();
     const discord = appWorker.newDiscordUsecase();
     return discord.getOAuthUserGuilds(accessToken);
   },
