@@ -13,7 +13,7 @@ export const Breadcrumb = () => {
 
   return (
     <Breadcrumbs aria-label="breadcrumb">
-      <Link href="/">{t("breadcrumbs.pages.home")}</Link>
+      <Link href="/schedule/all">{t("breadcrumbs.pages.home")}</Link>
       {pathnames.map((value, index) => {
         const last = index === pathnames.length - 1;
         const to = `/${pathnames.slice(0, index + 1).join("/")}`;

@@ -95,6 +95,14 @@ test.describe("HTTP レベルの振る舞い", () => {
     expect(response.status()).toBe(404);
   });
 
+  for (const locale of ["en", "cn", "tw", "ko"]) {
+    test(`/${locale} は配信一覧へ転送する`, async ({ request }) => {
+      const response = await request.get(`/${locale}`, { maxRedirects: 0 });
+      expect(response.status()).toBe(308);
+      expect(response.headers().location).toBe(`/${locale}/schedule/all`);
+    });
+  }
+
   test("無効な配信ステータスは 404 を返す", async ({ request }) => {
     const response = await request.get("/schedule/invalid-status");
     expect(response.status()).toBe(404);

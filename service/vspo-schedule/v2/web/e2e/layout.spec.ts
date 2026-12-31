@@ -145,8 +145,6 @@ test.describe("共通レイアウト", () => {
       })
       .toBe("America%2FNew_York");
 
-    // The same-URL router.replace is served from the client cache, so the new zone shows after reload.
-    await page.reload();
     await expect(card).toContainText("10:45~");
   });
 

@@ -63,7 +63,8 @@
       "chat": "ライブチャット"
     },
     "watch": "視聴",
-    "share": "共有"
+    "share": "共有",
+    "copied": "コピーしました"
   },
   "videoCard": {
     "watch": "視聴",

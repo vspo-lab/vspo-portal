@@ -85,7 +85,8 @@ test.describe("配信スケジュール", () => {
     await expect(page).toHaveURL(/date=2025-05-09/);
   });
 
-  test("配信カードから詳細モーダルを開閉できる", async ({ page }) => {
+  test("配信カードから詳細モーダルを開閉できる", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-write"]);
     await page.goto("/schedule/all");
     const dialog = await openVideoModal(page, UPCOMING_STREAM.title);
 
@@ -104,11 +105,18 @@ test.describe("配信スケジュール", () => {
       "href",
       UPCOMING_STREAM.link,
     );
-    await expect(dialog.getByRole("button", { name: "共有" })).toBeVisible();
+    await dialog.getByRole("button", { name: "共有" }).click();
+    await expect(
+      dialog.getByRole("button", { name: "コピーしました" }),
+    ).toBeVisible();
     await expect(dialog.locator("iframe")).toBeAttached();
 
     await closeVideoModal(dialog);
     await expect(page).toHaveURL(/\/schedule\/all$/);
+
+    const reopened = await openVideoModal(page, UPCOMING_STREAM.title);
+    await page.keyboard.press("Escape");
+    await expect(reopened).toBeHidden();
   });
 
   test("配信中の YouTube 配信はモーダルにライブチャットタブがある", async ({

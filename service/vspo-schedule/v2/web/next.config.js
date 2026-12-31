@@ -102,6 +102,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/:locale(en|cn|tw|ko)",
+        destination: "/:locale/schedule/all",
+        permanent: true,
+      },
+      {
         source: "/notifications/:id*",
         destination: "/site-news/:id*",
         permanent: true,

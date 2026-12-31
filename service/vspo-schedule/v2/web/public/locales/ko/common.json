@@ -66,7 +66,8 @@
       "chat": "라이브 채팅"
     },
     "watch": "시청",
-    "share": "공유"
+    "share": "공유",
+    "copied": "복사했습니다"
   },
   "videoCard": {
     "watch": "시청",
