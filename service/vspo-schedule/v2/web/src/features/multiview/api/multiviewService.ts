@@ -8,7 +8,6 @@ export type MultiviewServiceResponse = {
 
 export type FetchMultiviewServiceParams = {
   locale: string;
-  sessionId?: string;
   timezone?: string;
   limit?: number;
   includeUpcoming?: boolean;
@@ -24,7 +23,6 @@ export type FetchMultiviewServiceParams = {
  */
 export const fetchMultiviewService = async ({
   locale,
-  sessionId,
   timezone = "UTC",
   limit = 50,
   includeUpcoming = true,
@@ -39,7 +37,6 @@ export const fetchMultiviewService = async ({
       status: "live",
       order: "desc",
       timezone,
-      sessionId,
       memberType,
       platform,
     }),
@@ -50,7 +47,6 @@ export const fetchMultiviewService = async ({
           status: "upcoming",
           order: "desc",
           timezone,
-          sessionId,
           memberType,
           platform,
         })

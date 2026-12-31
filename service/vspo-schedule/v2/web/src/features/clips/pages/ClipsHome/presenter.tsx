@@ -73,7 +73,7 @@ const PeriodButton = styled(ButtonBase, {
   width: "100%", // Use full width for better mobile layout
   // Dynamic color based on theme mode and active state
   backgroundColor: active
-    ? "#3474db" // Specific blue color for active state
+    ? "#2f6fd6" // Specific blue color for active state
     : theme.palette.mode === "dark"
       ? "#333333" // Dark grey for inactive buttons in dark mode
       : "#e0e0e0", // Light grey for inactive buttons in light mode
@@ -129,7 +129,6 @@ export const Presenter: React.FC<ClipsHomePresenterProps> = ({
   currentPeriod,
 }) => {
   const t = useTranslations("clips");
-  const tCommon = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -145,7 +144,7 @@ export const Presenter: React.FC<ClipsHomePresenterProps> = ({
   const getDateFilterOptions = (): DateFilterOption[] => {
     return [
       {
-        label: isMobile ? tCommon("all") : t("searchDialog.timeframes.all"),
+        label: t("searchDialog.timeframes.all"),
         value: "all",
         showIcon: false,
       },
@@ -190,14 +189,15 @@ export const Presenter: React.FC<ClipsHomePresenterProps> = ({
     router.push(`${pathname}?${params.toString()}`);
   };
 
-  const carouselClips = useMemo(() => {
-    const arr = [...popularYoutubeClips, ...popularTwitchClips];
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  }, [popularYoutubeClips, popularTwitchClips]);
+  // Server and browser must agree on the first slide, so the order is fixed.
+  const carouselClips = useMemo(
+    () =>
+      popularYoutubeClips
+        .flatMap((clip, index) => [clip, popularTwitchClips[index]])
+        .concat(popularTwitchClips.slice(popularYoutubeClips.length))
+        .filter((clip) => clip !== undefined),
+    [popularYoutubeClips, popularTwitchClips],
+  );
 
   const navigateToClips = (platform?: string, type?: string) => {
     const query: Record<string, string> = {};

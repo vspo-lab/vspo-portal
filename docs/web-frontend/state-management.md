@@ -11,7 +11,7 @@ State lives in the **narrowest scope** possible. No global state library is used
 | **Server data** | Async Server Component (page.tsx) -> props | Livestreams, clips, events |
 | **Page-level UI** | `useState` in containers | Tab selection, dialog open/close, loading |
 | **Computed data** | `useMemo` in hooks | Grouped livestreams by date |
-| **User preferences** | Cookies via context | Timezone, locale, session ID |
+| **User preferences** | Cookies via context | Timezone, locale |
 | **Theme** | React Context | Light/dark mode |
 | **Video modal** | React Context | Modal visibility, video stack |
 | **Complex persistence** | LocalStorage + URL params | Multiview layout, selected streams |
@@ -53,9 +53,8 @@ Stack-based video modal with history navigation.
 |--------|---------|---------|
 | `NEXT_LOCALE` | User's locale preference | `ja` |
 | `time-zone` | User's timezone | `Asia/Tokyo` |
-| `x-session-id` | Analytics session tracking | Auto-generated UUID |
 
-Cookies are set by middleware on first request and updated by context providers.
+`NEXT_LOCALE` is set by the `next-intl` middleware. `time-zone` is written by the client (`TimeZoneSelector`) only when the user changes their timezone.
 
 ## Feature-Specific State
 

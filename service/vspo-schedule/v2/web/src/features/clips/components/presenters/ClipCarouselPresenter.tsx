@@ -119,46 +119,58 @@ export const ClipCarouselPresenter: React.FC<ClipCarouselPresenterProps> = ({
     setActiveSlide((prev) => (prev - 1 + clips.length) % clips.length);
   };
 
+  const nextSlideIndex = (activeSlide + 1) % clips.length;
+  const visibleSlides =
+    clips.length === 0
+      ? []
+      : clips.length === 1
+        ? [activeSlide]
+        : [activeSlide, nextSlideIndex];
+
   return (
     <CarouselContainer>
-      {clips.map((clip, index) => (
-        <CarouselSlide
-          key={clip.id}
-          className={index === activeSlide ? "active" : ""}
-          onClick={() => pushVideo(clip)}
-          sx={{ cursor: "pointer" }}
-        >
-          <CarouselImageWrapper>
-            <Image
-              src={clip.thumbnailUrl}
-              alt={clip.title}
-              fill
-              sizes="(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 1200px"
-              style={{ objectFit: "contain" }}
-              priority={index === 0}
-            />
-          </CarouselImageWrapper>
-          <CarouselContent>
-            <Typography
-              variant={isMobile ? "subtitle1" : "h5"}
-              gutterBottom
-              sx={{
-                fontWeight: "bold",
-                fontSize: isMobile ? "1rem" : undefined,
-                lineHeight: isMobile ? 1.2 : undefined,
-              }}
-            >
-              {clip.title}
-            </Typography>
-            <Typography
-              variant="body2"
-              sx={{ fontSize: isMobile ? "0.75rem" : undefined }}
-            >
-              {clip.channelTitle}
-            </Typography>
-          </CarouselContent>
-        </CarouselSlide>
-      ))}
+      {visibleSlides.map((index) => {
+        const clip = clips[index];
+        const isActive = index === activeSlide;
+        return (
+          <CarouselSlide
+            key={clip.id}
+            className={isActive ? "active" : ""}
+            onClick={() => pushVideo(clip)}
+            sx={{ cursor: "pointer" }}
+          >
+            <CarouselImageWrapper>
+              <Image
+                src={clip.thumbnailUrl}
+                alt={clip.title}
+                fill
+                sizes="(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 1200px"
+                style={{ objectFit: "contain" }}
+                priority={isActive}
+              />
+            </CarouselImageWrapper>
+            <CarouselContent>
+              <Typography
+                variant={isMobile ? "subtitle1" : "h5"}
+                gutterBottom
+                sx={{
+                  fontWeight: "bold",
+                  fontSize: isMobile ? "1rem" : undefined,
+                  lineHeight: isMobile ? 1.2 : undefined,
+                }}
+              >
+                {clip.title}
+              </Typography>
+              <Typography
+                variant="body2"
+                sx={{ fontSize: isMobile ? "0.75rem" : undefined }}
+              >
+                {clip.channelTitle}
+              </Typography>
+            </CarouselContent>
+          </CarouselSlide>
+        );
+      })}
 
       <CarouselControls>
         <CarouselButton onClick={handlePrevSlide} aria-label="Previous slide">
