@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dev-vspo-schedule-web",
   "main": "worker.ts",
+  "minify": true,
+  "upload_source_maps": true,
   // Pages come from Workers Cache; the default entrypoint picks the variant first.
   "cache": { "enabled": true },
   "exports": {

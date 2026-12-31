@@ -4,7 +4,7 @@ import { GlobalStyles } from "@mui/material";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { PageMetaProvider, usePageMeta } from "@/context/PageMetaContext";
-import { AlertSnackbar } from "../Elements";
+import { AlertSnackbar } from "../Elements/Snackbar/AlertSnackbar";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { CustomBottomNavigation } from "./Navigation";

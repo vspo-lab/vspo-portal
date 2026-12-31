@@ -3,16 +3,22 @@
 import SearchIcon from "@mui/icons-material/Search";
 import { Box, Container, Fab, Paper, Tab, Tabs } from "@mui/material";
 import { styled } from "@mui/material/styles";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { Loading } from "@/features/shared/components/Elements/Loading/Loading";
 import type { Event } from "@/features/shared/domain";
 import type { Livestream } from "../../../shared/domain/livestream";
-import {
-  DateSearchDialogContainer,
-  EventsContent,
-  LivestreamContent,
-} from "./components";
+import { EventsContentPresenter as EventsContent } from "./components/EventsContent/presenter";
+import { LivestreamContentPresenter as LivestreamContent } from "./components/LivestreamContent/presenter";
+
+const DateSearchDialogContainer = dynamic(
+  () =>
+    import("./components/DateSearchDialogContainer").then((m) => ({
+      default: m.DateSearchDialogContainer,
+    })),
+  { ssr: false },
+);
 
 // Header height estimation (adjust if needed based on your actual header height)
 const HEADER_HEIGHT = "54px";

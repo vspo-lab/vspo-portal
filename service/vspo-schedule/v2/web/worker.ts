@@ -29,7 +29,7 @@ export class Pages extends WorkerEntrypoint<CloudflareEnv, PageVariant> {
       headers.set("cache-control", "public, max-age=0, must-revalidate");
       headers.set(
         "cloudflare-cdn-cache-control",
-        "public, max-age=60, stale-while-revalidate=60",
+        "public, max-age=60, stale-while-revalidate=300",
       );
     } else {
       headers.set("cloudflare-cdn-cache-control", "no-store");

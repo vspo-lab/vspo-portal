@@ -1,4 +1,4 @@
-import { Livestream } from "@/features/shared/domain";
+import type { Livestream } from "@/features/shared/domain";
 import { useCallback, useEffect, useState } from "react";
 
 export interface StreamPlaybackState {

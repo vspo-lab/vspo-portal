@@ -15,9 +15,6 @@
     "build": "vp pack index.ts --format esm,cjs --no-fixed-extension --sourcemap --dts",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {
-    "zod": "catalog:"
-  },
   "devDependencies": {
     "typescript": "catalog:",
     "vite-plus": "catalog:"

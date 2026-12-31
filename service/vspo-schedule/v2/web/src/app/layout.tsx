@@ -1,10 +1,6 @@
-import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@/styles/globals.css";
 import "@/styles/normalize.css";
-import { config } from "@fortawesome/fontawesome-svg-core";
 import type { Metadata, Viewport } from "next";
-
-config.autoAddCss = false;
 
 export const viewport: Viewport = {
   width: "device-width",

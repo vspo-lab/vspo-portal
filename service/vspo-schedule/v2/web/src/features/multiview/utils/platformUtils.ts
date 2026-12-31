@@ -1,4 +1,4 @@
-import { Platform } from "@/features/shared/domain/video";
+import type { Platform } from "@/features/shared/domain/video";
 
 /**
  * Generate embed URL for a given platform and video ID.

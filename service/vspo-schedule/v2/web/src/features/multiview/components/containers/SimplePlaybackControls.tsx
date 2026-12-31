@@ -1,6 +1,6 @@
 "use client";
 
-import { Livestream } from "@/features/shared/domain";
+import type { Livestream } from "@/features/shared/domain";
 import React, { useCallback } from "react";
 import { usePlaybackContext } from "../../context/PlaybackContext";
 import { usePlaybackControls } from "../../hooks/usePlaybackControls";

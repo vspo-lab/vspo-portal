@@ -1,7 +1,5 @@
 "use client";
 
-import { faDiscord, faTwitch } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import AllInboxIcon from "@mui/icons-material/AllInbox";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutlined";
@@ -15,8 +13,9 @@ import { styled } from "@mui/material/styles";
 import Image from "next/image";
 import type { NavigationRouteId } from "@/constants/navigation";
 import type { Platform } from "@/features/shared/domain/video";
+import { BrandIcon } from "./BrandIcon";
 
-const StyledFontAwesomeIcon = styled(FontAwesomeIcon)(({ theme }) => ({
+const TwitchIcon = styled(BrandIcon)(({ theme }) => ({
   color: "black",
 
   [theme.getColorSchemeSelector("dark")]: {
@@ -40,9 +39,7 @@ export const PlatformIcon: React.FC<PlatformIconProps> = ({ platform }) => {
         />
       );
     case "twitch":
-      return (
-        <StyledFontAwesomeIcon icon={faTwitch} style={{ height: "20px" }} />
-      );
+      return <TwitchIcon brand="twitch" style={{ height: "20px" }} />;
     case "twitcasting":
       return (
         <Image
@@ -91,7 +88,7 @@ export const DrawerIcon: React.FC<DrawerIconProps> = ({ id }) => {
     case "about":
       return <InfoIcon />;
     case "discord":
-      return <FontAwesomeIcon icon={faDiscord} style={{ height: "20px" }} />;
+      return <BrandIcon brand="discord" style={{ height: "20px" }} />;
     case "multiview":
       return <GridViewIcon />;
     default:

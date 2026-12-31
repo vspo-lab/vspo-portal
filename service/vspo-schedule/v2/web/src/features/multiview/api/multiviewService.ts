@@ -1,6 +1,6 @@
 import "server-only";
 import { fetchLivestreams } from "@/features/shared/api/livestream";
-import { Livestream } from "@/features/shared/domain";
+import type { Livestream } from "@/features/shared/domain";
 
 export type MultiviewServiceResponse = {
   livestreams: Livestream[];

@@ -35,7 +35,6 @@ const nextConfig = {
     optimizePackageImports: [
       "@mui/icons-material",
       "date-fns-tz",
-      "@fortawesome/free-brands-svg-icons",
     ],
     staleTimes: {
       dynamic: 30,

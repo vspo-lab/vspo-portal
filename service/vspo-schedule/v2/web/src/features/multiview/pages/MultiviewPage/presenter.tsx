@@ -1,7 +1,7 @@
 "use client";
 
 import { Loading } from "@/features/shared/components/Elements";
-import { Livestream } from "@/features/shared/domain";
+import type { Livestream } from "@/features/shared/domain";
 import AddLinkIcon from "@mui/icons-material/AddLink";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import CloseIcon from "@mui/icons-material/Close";

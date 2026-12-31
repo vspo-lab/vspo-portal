@@ -71,5 +71,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    environments: {
+      ssr: { build: { rolldownOptions: { output: { minify: true } } } },
+    },
   },
 });

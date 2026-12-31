@@ -1,16 +1,12 @@
 import type { Platform } from "@/features/shared/domain/video";
-import { z } from "zod";
 
-// URL validation schema
-const urlSchema = z.object({
-  url: z.string().url("Invalid URL"),
-  platform: z.enum(["youtube", "twitch", "twitcasting", "niconico", "unknown"]),
-  videoId: z.string(),
-  isValid: z.boolean(),
-  type: z.enum(["live", "vod", "unknown"]),
-});
-
-type ParsedUrl = z.infer<typeof urlSchema>;
+type ParsedUrl = {
+  url: string;
+  platform: Platform;
+  videoId: string;
+  isValid: boolean;
+  type: "live" | "vod" | "unknown";
+};
 
 // Platform-specific URL patterns
 const YOUTUBE_PATTERNS = {
