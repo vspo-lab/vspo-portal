@@ -86,16 +86,12 @@ test.describe("共通レイアウト", () => {
       ["切り抜き一覧", "/clips"],
       ["すぽじゅーるについて", "/about"],
       ["お知らせ", "/site-news"],
+      ["お問い合わせ", "https://example.org/contact"],
+      ["Discord Bot", "https://example.org/discord"],
     ];
     for (const [name, href] of expected) {
       await expect(drawerLink(drawer, name)).toHaveAttribute("href", href);
     }
-    await expect(
-      drawer.getByRole("button", { name: "お問い合わせ", includeHidden: true }),
-    ).toBeVisible();
-    await expect(
-      drawer.getByRole("button", { name: "Discord Bot", includeHidden: true }),
-    ).toBeVisible();
   });
 
   test("ドロワーのリンクから別ページへ遷移できる", async ({ page }) => {
