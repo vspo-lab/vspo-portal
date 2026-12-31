@@ -8,10 +8,16 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
 
-vi.mock("./components", () => ({
-  DateSearchDialogContainer: () => null,
-  EventsContent: () => <div data-testid="events-content" />,
-  LivestreamContent: () => <div data-testid="livestream-content" />,
+vi.mock("./components/EventsContent/presenter", () => ({
+  EventsContentPresenter: () => <div data-testid="events-content" />,
+}));
+vi.mock("./components/LivestreamContent/presenter", () => ({
+  LivestreamContentPresenter: () => <div data-testid="livestream-content" />,
+}));
+
+// The search dialog is lazy-loaded via next/dynamic; it renders nothing here.
+vi.mock("next/dynamic", () => ({
+  default: () => () => null,
 }));
 
 vi.mock("@/features/shared/components/Elements/Loading/Loading", () => ({

@@ -1,6 +1,6 @@
 "use client";
 
-import { Livestream } from "@/features/shared/domain";
+import type { Livestream } from "@/features/shared/domain";
 import { useMediaQuery, useTheme } from "@mui/material";
 import dynamic from "next/dynamic";
 import React from "react";

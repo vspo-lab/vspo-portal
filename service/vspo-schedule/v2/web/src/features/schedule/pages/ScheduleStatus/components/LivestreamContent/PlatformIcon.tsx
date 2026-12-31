@@ -1,12 +1,11 @@
 "use client";
 
-import { faTwitch } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { styled } from "@mui/material/styles";
 import Image from "next/image";
+import { BrandIcon } from "@/features/shared/components/Elements/Icon/BrandIcon";
 import type { Platform } from "@/features/shared/domain/video";
 
-const StyledFontAwesomeIcon = styled(FontAwesomeIcon)(() => ({
+const TwitchIcon = styled(BrandIcon)(() => ({
   color: "black",
 }));
 
@@ -26,9 +25,7 @@ export const PlatformIcon: React.FC<PlatformIconProps> = ({ platform }) => {
         />
       );
     case "twitch":
-      return (
-        <StyledFontAwesomeIcon icon={faTwitch} style={{ height: "20px" }} />
-      );
+      return <TwitchIcon brand="twitch" style={{ height: "20px" }} />;
     case "twitcasting":
       return (
         <Image

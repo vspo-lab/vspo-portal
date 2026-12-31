@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Livestream } from "@/features/shared/domain";
+import type { Livestream } from "@/features/shared/domain";
 import { LayoutType } from "../hooks/useMultiviewLayout";
 
 // Grid layout item for react-grid-layout

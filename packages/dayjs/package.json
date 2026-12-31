@@ -16,8 +16,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "dayjs": "catalog:",
-    "zod": "catalog:"
+    "dayjs": "catalog:"
   },
   "devDependencies": {
     "typescript": "catalog:",

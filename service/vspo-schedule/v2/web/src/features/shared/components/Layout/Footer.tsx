@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import type React from "react";
 import { useTimeZoneContext } from "@/hooks";
 import { formatDate } from "@/lib/utils";
-import { Link } from "../Elements";
+import { Link } from "../Elements/Link/Link";
 
 type Props = {
   lastUpdateTimestamp?: number;
