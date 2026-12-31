@@ -30,75 +30,72 @@ const getScheduleOutputSchema = z.object({
 });
 const getClipsOutputSchema = z.object({ items: z.array(clipItemSchema) });
 
-const handler = createMcpHandler(
-  () => {
-    const server = new McpServer({
-      name: "com.vspo-schedule/schedule",
-      version: "0.1.0",
-    });
+const handler = createMcpHandler(() => {
+  const server = new McpServer({
+    name: "com.vspo-schedule/schedule",
+    version: "0.1.0",
+  });
 
-    server.registerTool(
-      "get_schedule",
-      {
-        title: "Get schedule",
-        description:
-          "Fetch the VSPO! streaming schedule (live, upcoming, archive, or all).",
-        inputSchema: getScheduleInputSchema,
-        outputSchema: getScheduleOutputSchema,
-        annotations: { readOnlyHint: true },
-      },
-      async ({ status, date, platform, language, limit }) => {
-        const result = await getScheduleItems({
-          status,
-          date,
-          platform,
-          language,
-          limit,
-        });
-        if (result.err) {
-          return {
-            isError: true,
-            content: [{ type: "text" as const, text: result.err.message }],
-          };
-        }
-        return { structuredContent: { items: result.val.items } };
-      },
-    );
+  server.registerTool(
+    "get_schedule",
+    {
+      title: "Get schedule",
+      description:
+        "Fetch the VSPO! streaming schedule (live, upcoming, archive, or all).",
+      inputSchema: getScheduleInputSchema,
+      outputSchema: getScheduleOutputSchema,
+      annotations: { readOnlyHint: true },
+    },
+    async ({ status, date, platform, language, limit }) => {
+      const result = await getScheduleItems({
+        status,
+        date,
+        platform,
+        language,
+        limit,
+      });
+      if (result.err) {
+        return {
+          isError: true,
+          content: [{ type: "text" as const, text: result.err.message }],
+        };
+      }
+      return { structuredContent: { items: result.val.items } };
+    },
+  );
 
-    server.registerTool(
-      "get_clips",
-      {
-        title: "Get clips",
-        description:
-          "Fetch popular video clips or shorts by platform and period.",
-        inputSchema: getClipsInputSchema,
-        outputSchema: getClipsOutputSchema,
-        annotations: { readOnlyHint: true },
-      },
-      async ({ platform, type, period, sort, limit }) => {
-        const result = await getClipsItems({
-          platform,
-          type,
-          order: "desc",
-          orderKey: sort === "views" ? "viewCount" : "publishedAt",
-          afterPublishedAtDate: getPeriodStartDate(period),
-          page: 0,
-          limit,
-        });
-        if (result.err) {
-          return {
-            isError: true,
-            content: [{ type: "text" as const, text: result.err.message }],
-          };
-        }
-        return { structuredContent: { items: result.val.items } };
-      },
-    );
+  server.registerTool(
+    "get_clips",
+    {
+      title: "Get clips",
+      description:
+        "Fetch popular video clips or shorts by platform and period.",
+      inputSchema: getClipsInputSchema,
+      outputSchema: getClipsOutputSchema,
+      annotations: { readOnlyHint: true },
+    },
+    async ({ platform, type, period, sort, limit }) => {
+      const result = await getClipsItems({
+        platform,
+        type,
+        order: "desc",
+        orderKey: sort === "views" ? "viewCount" : "publishedAt",
+        afterPublishedAtDate: getPeriodStartDate(period),
+        page: 0,
+        limit,
+      });
+      if (result.err) {
+        return {
+          isError: true,
+          content: [{ type: "text" as const, text: result.err.message }],
+        };
+      }
+      return { structuredContent: { items: result.val.items } };
+    },
+  );
 
-    return server;
-  },
-  { responseMode: "json" },
-);
+  return server;
+});
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",

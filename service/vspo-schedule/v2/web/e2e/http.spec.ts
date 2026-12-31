@@ -84,9 +84,9 @@ test.describe("HTTP レベルの振る舞い", () => {
       { name: "get_schedule", arguments: { status: "live" } },
       { name: "get_clips", arguments: { platform: "youtube" } },
     ]) {
-      const { result } = await (await call("tools/call", params)).json();
-      expect(result.isError).toBeFalsy();
-      expect(Array.isArray(result.structuredContent.items)).toBe(true);
+      const result = await (await call("tools/call", params)).text();
+      expect(result).toContain('"structuredContent":{"items":[');
+      expect(result).not.toContain('"isError":true');
     }
   });
 
