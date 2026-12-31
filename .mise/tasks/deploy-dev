@@ -4,6 +4,7 @@
 set -eu
 unset CLOUDFLARE_ENV
 : "${NEXT_PUBLIC_FORM:?}" "${NEXT_PUBLIC_GOOGLE_ANALYTICS:?}" "${NEXT_PUBLIC_DISCORD_LINK:?}"
+: "${DEV_SESSION_KV_ID:?}"
 sha=$(git rev-parse HEAD)
 check_checkout() {
   git fetch https://github.com/vspo-lab/vspo-portal.git develop
@@ -23,7 +24,7 @@ pnpm test
 pnpm --dir "$web" cf:build --env ""
 STORYBOOK_BOT_DASHBOARD_URL=https://storybook-bot.vspo-schedule.com pnpm -r run storybook:build
 check_checkout
-pnpm --dir "$dashboard" cf:deploy --mode dev --no-provision --message "$sha"
+pnpm --dir "$dashboard" cf:deploy --mode dev --message "$sha"
 check_checkout
 pnpm --dir "$web" cf:deploy --env "" --strict --keep-vars --message "$sha"
 for app in "$dashboard" "$web"; do

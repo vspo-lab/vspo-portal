@@ -16,6 +16,11 @@ export default defineConfig(({ mode }) => {
           : "dev-discord.vspo-schedule.com",
       ],
       env: {
+        SESSION: bindings.kv({
+          id: production
+            ? process.env.PRD_SESSION_KV_ID
+            : process.env.DEV_SESSION_KV_ID,
+        }),
         APP_WORKER: bindings.worker({
           worker: `${stage}-vspo-portal-app`,
           exportName: "ApplicationService",
