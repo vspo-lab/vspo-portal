@@ -10,15 +10,15 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "binding": "ASSETS",
-    "directory": ".open-next/assets"
+    "directory": ".open-next/assets",
   },
   "observability": {
     "enabled": true,
-    "invocation_logs": false
+    "invocation_logs": false,
   },
   "build": {
     "command": "pnpm cf:build",
-    "watch_dir": "."
+    "watch_dir": ".",
   },
   /**
    * Smart Placement
@@ -57,12 +57,12 @@
     {
       "binding": "APP_WORKER",
       "service": "prd-vspo-portal-app",
-      "entrypoint": "ApplicationService"
+      "entrypoint": "ApplicationService",
     },
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "prd-vspo-schedule-web"
-    }
+      "service": "prd-vspo-schedule-web",
+    },
   ],
 
   /**
@@ -72,8 +72,8 @@
   "r2_buckets": [
     {
       "binding": "NEXT_INC_CACHE_R2_BUCKET",
-      "bucket_name": "prd-vspo-schedule-web-cache"
-    }
+      "bucket_name": "prd-vspo-schedule-web-cache",
+    },
   ],
 
   /**
@@ -84,18 +84,18 @@
     "bindings": [
       {
         "name": "NEXT_TAG_CACHE_DO_SHARDED",
-        "class_name": "DOShardedTagCache"
+        "class_name": "DOShardedTagCache",
       },
       {
         "name": "NEXT_CACHE_DO_QUEUE",
-        "class_name": "DOQueueHandler"
-      }
-    ]
+        "class_name": "DOQueueHandler",
+      },
+    ],
   },
   "migrations": [
     {
       "tag": "v1",
-      "new_sqlite_classes": ["DOShardedTagCache", "DOQueueHandler"]
-    }
-  ]
+      "new_sqlite_classes": ["DOShardedTagCache", "DOQueueHandler"],
+    },
+  ],
 }

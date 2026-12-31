@@ -5,7 +5,7 @@
   "compatibility_date": "2025-04-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
-    "enabled": true
+    "enabled": true,
   },
   "workers_dev": false,
   "routes": [{ "pattern": "discord.vspo-schedule.com", "custom_domain": true }],
@@ -13,7 +13,7 @@
     {
       "binding": "APP_WORKER",
       "service": "prd-vspo-portal-app",
-      "entrypoint": "ApplicationService"
-    }
-  ]
+      "entrypoint": "ApplicationService",
+    },
+  ],
 }
