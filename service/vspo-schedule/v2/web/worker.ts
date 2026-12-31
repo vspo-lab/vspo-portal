@@ -38,8 +38,10 @@ export default {
   fetch(request, env, ctx): Response | Promise<Response> {
     if (!isSharedPageRequest(request)) return openNext.fetch(request, env, ctx);
     const props = pageVariant(request.headers);
+    // Without `host`, OpenNext takes its own rewrites for another site and calls itself forever.
+    const headers = { ...props, host: new URL(request.url).host };
     return ctx.exports
       .Pages({ props })
-      .fetch(new Request(request, { headers: props }));
+      .fetch(new Request(request, { headers }));
   },
 } satisfies ExportedHandler<CloudflareEnv>;
