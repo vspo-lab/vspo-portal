@@ -1,27 +1,26 @@
 {
   "name": "@vspo-lab/api",
   "version": "0.1.0",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "module": "./dist/index.mjs",
+  "description": "",
+  "keywords": [],
+  "license": "MIT",
+  "author": "sugar-cat7",
   "files": [
     "./dist/**"
   ],
-  "description": "",
-  "keywords": [],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "tsup && tsc --emitDeclarationOnly",
-    "generate-openapi": "orval"
-  },
-  "author": "sugar-cat7",
-  "license": "MIT",
-  "devDependencies": {
-    "@types/node": "catalog:",
-    "orval": "^8.23.0",
-    "tsup": "catalog:",
-    "typescript": "catalog:"
+    "build": "vp pack src/index.ts --format esm,cjs --no-fixed-extension --sourcemap --dts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@vspo-lab/error": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

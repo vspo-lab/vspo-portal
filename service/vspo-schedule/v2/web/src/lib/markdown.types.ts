@@ -7,7 +7,6 @@ export type SiteNewsMarkdownItem = {
   id: number;
   title: string;
   content: string;
-  html?: string | null;
   updated: string;
   tags: string[];
   tweetLink?: string | null;

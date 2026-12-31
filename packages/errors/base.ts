@@ -8,11 +8,7 @@ export abstract class BaseError<
   public readonly context: TContext | undefined;
   public abstract readonly name: string;
 
-  constructor(opts: {
-    message: string;
-    cause?: Error;
-    context?: TContext;
-  }) {
+  constructor(opts: { message: string; cause?: Error; context?: TContext }) {
     super(opts.message);
     this.cause = opts.cause;
     this.context = opts.context;

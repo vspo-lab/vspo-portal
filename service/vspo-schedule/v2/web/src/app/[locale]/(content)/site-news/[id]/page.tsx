@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title: `${tCommon("spodule")} | ${siteNewsItem.title}`,
     description: siteNewsItem.content?.slice(0, 160),
-    alternates: generateAlternates(`/site-news/${id}`),
+    alternates: generateAlternates(locale, `/site-news/${id}`),
   };
 }
 

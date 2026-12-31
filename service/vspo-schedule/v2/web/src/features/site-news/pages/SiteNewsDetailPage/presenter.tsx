@@ -4,6 +4,7 @@ import { Box, Chip, Toolbar, Typography } from "@mui/material";
 import dynamic from "next/dynamic";
 import type { useTranslations } from "next-intl";
 import type * as React from "react";
+import ReactMarkdown from "react-markdown";
 import { Breadcrumb } from "@/features/shared/components/Elements";
 import type { SiteNewsMarkdownItem } from "@/lib/markdown.types";
 import { formatDate, getSiteNewsTagColor } from "@/lib/utils";
@@ -61,18 +62,9 @@ export const SiteNewsDetailPagePresenter: React.FC<
             />
           ))}
         </Typography>
-        {siteNewsItem.html ? (
-          <Box
-            sx={{ marginBottom: "16px" }}
-            dangerouslySetInnerHTML={{
-              __html: siteNewsItem.html,
-            }}
-          />
-        ) : (
-          <Typography variant="body1" sx={{ marginBottom: "16px" }}>
-            {siteNewsItem.content}
-          </Typography>
-        )}
+        <Box sx={{ marginBottom: "16px" }}>
+          <ReactMarkdown>{siteNewsItem.content}</ReactMarkdown>
+        </Box>
         {siteNewsItem.tweetLink && (
           <TweetEmbed tweetLink={siteNewsItem.tweetLink} />
         )}

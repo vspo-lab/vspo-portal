@@ -55,21 +55,18 @@ export const UrlInput: React.FC<UrlInputProps> = ({
 
   const parseStreamFromUrl = useCallback(
     async (url: string): Promise<Livestream | null> => {
-      // This is a simplified implementation
-      // In a real app, you'd parse different platform URLs and fetch metadata
       try {
         const urlObj = new URL(url);
+        if (urlObj.protocol !== "https:" && urlObj.protocol !== "http:") return null;
+        const isHost = (name: string) =>
+          urlObj.hostname === name || urlObj.hostname.endsWith(`.${name}`);
 
-        // YouTube URL parsing
-        if (
-          urlObj.hostname.includes("youtube.com") ||
-          urlObj.hostname.includes("youtu.be")
-        ) {
+        if (isHost("youtube.com") || isHost("youtu.be")) {
           let videoId = "";
 
           if (urlObj.searchParams.has("v")) {
             videoId = urlObj.searchParams.get("v") || "";
-          } else if (urlObj.hostname.includes("youtu.be")) {
+          } else if (isHost("youtu.be")) {
             videoId = urlObj.pathname.slice(1);
           }
 
@@ -97,7 +94,7 @@ export const UrlInput: React.FC<UrlInputProps> = ({
         }
 
         // Twitch URL parsing
-        if (urlObj.hostname.includes("twitch.tv")) {
+        if (isHost("twitch.tv")) {
           const pathParts = urlObj.pathname.split("/");
           const channelName = pathParts[1];
 
@@ -125,7 +122,7 @@ export const UrlInput: React.FC<UrlInputProps> = ({
         }
 
         // Twitcasting URL parsing (e.g. https://twitcasting.tv/username)
-        if (urlObj.hostname.includes("twitcasting.tv")) {
+        if (isHost("twitcasting.tv")) {
           const userName = urlObj.pathname.split("/")[1];
 
           if (userName) {

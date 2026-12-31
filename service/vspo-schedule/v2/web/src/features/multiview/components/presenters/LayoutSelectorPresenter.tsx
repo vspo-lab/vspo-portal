@@ -386,7 +386,7 @@ export const LayoutSelectorPresenter: React.FC<
 
   return (
     <SelectorContainer elevation={1}>
-      <Box display="flex" alignItems="center" justifyContent="space-between">
+      <Box sx={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
         <Typography
           variant="h6"
           sx={{ fontSize: isMobile ? "1rem" : "1.25rem" }}
@@ -405,7 +405,7 @@ export const LayoutSelectorPresenter: React.FC<
           const shortcut = getLayoutShortcut(layoutType);
 
           return (
-            <Box key={layoutType} position="relative">
+            <Box key={layoutType} sx={{position:"relative"}}>
               <Tooltip
                 title={
                   <Box>

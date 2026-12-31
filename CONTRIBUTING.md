@@ -2,7 +2,7 @@
 
 ## Reporting Issues
 
-If you have found what you think is a bug, please [file an issue](https://github.com/sugar-cat7/vspo-portal/issues).
+If you have found what you think is a bug, please [file an issue](https://github.com/vspo-lab/vspo-portal/issues).
 
 ## Suggesting new features
 
@@ -10,12 +10,11 @@ If you are here to suggest a feature, first create an issue if it does not alrea
 
 ## Development
 
-If you have been assigned to fix an issue or develop a new feature, please follow these steps to get started:
+Follow the [local setup](README.md#local-development) and [review workflow](docs/infra/ci-cd.md). Describe the current behavior, the problem, your change and how you tested it. Keep credentials and personal data out of examples and logs.
 
 ## Commit message conventions
 
 This Project is using [Angular Commit Message Conventions](https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines).
-
 
 ### Type
 
@@ -32,11 +31,8 @@ Must be one of the following:
 - **chore**: Changes to the build process or auxiliary tools and libraries such as documentation
   generation
 
-
 ## Pull requests
 
 Maintainers merge pull requests by squashing all commits and editing the commit message if necessary using the GitHub user interface.
 
 Use an appropriate commit type. Be especially careful with breaking changes.
-
-

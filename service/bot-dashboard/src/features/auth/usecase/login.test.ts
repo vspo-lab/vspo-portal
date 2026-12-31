@@ -3,10 +3,6 @@ import { AppError, Err, Ok } from "@vspo-lab/error";
 import type { ApplicationService } from "~/types/api";
 import { LoginUsecase } from "./login";
 
-// isRpcUnavailable() returns DEV_MOCK_AUTH !== false whenever import.meta.env.DEV
-// is set, and Vitest always sets it. Without this stub the repository serves
-// devMock and the injected appWorker below is never called, so these tests would
-// assert against mock fixtures instead of the code under test.
 vi.mock("astro:env/server", () => ({
   DEV_MOCK_AUTH: false,
 }));
@@ -94,6 +90,20 @@ describe("LoginUsecase", () => {
       avatar: "abc123",
       locale: "ja",
     };
+
+    it("rejects login when the Worker binding is missing in production", async () => {
+      vi.stubEnv("DEV", false);
+      try {
+        const result = await LoginUsecase.handleCallback(
+          "code",
+          env,
+          {} as ApplicationService,
+        );
+        expect(result.err?.code).toBe("INTERNAL_SERVER_ERROR");
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    });
 
     it("returns LoginResult on success", async () => {
       const mockAppWorker = createMockAppWorker({

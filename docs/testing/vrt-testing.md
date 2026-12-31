@@ -32,8 +32,8 @@
 
 ## Execution Commands
 
-- `pnpm --filter web vrt`
-- Update: `pnpm --filter web vrt:update`
+Run `pnpm storybook` in the service directory to inspect the affected stories.
+Compare the same viewport, locale and theme before and after the change.
 
 ## References (Primary Sources)
 

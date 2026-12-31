@@ -1,6 +1,6 @@
 "use client";
 
-import { Autocomplete, Box, MenuItem, TextField } from "@mui/material";
+import { Autocomplete, Box, TextField } from "@mui/material";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import React, { useMemo } from "react";
@@ -66,10 +66,9 @@ export const TimeZoneSelector = () => {
         });
       }}
       renderOption={(props, tz) => {
-        /* eslint-disable @typescript-eslint/no-unsafe-assignment */
         const { key, ...optionProps } = props;
         return (
-          <MenuItem
+          <Box
             key={key}
             component="li"
             {...optionProps}
@@ -89,9 +88,8 @@ export const TimeZoneSelector = () => {
             >
               {formattedTimeZoneOffsets[tz]}
             </Box>
-          </MenuItem>
+          </Box>
         );
-        /* eslint-enable @typescript-eslint/no-unsafe-assignment */
       }}
     />
   );

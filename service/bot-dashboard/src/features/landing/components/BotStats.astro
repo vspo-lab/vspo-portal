@@ -11,7 +11,7 @@ const propsSchema = z.object({
 type Props = z.infer<typeof propsSchema>;
 
 const { locale } = Astro.props;
-// getBotStats is cached server-side (30min TTL in vspo-server's DiscordService),
+// getBotStats is cached server-side (30min TTL in the Worker's DiscordService),
 // so calling it inline is cheap after the first request per region.
 // On error, the entire stats section is hidden — no error UI on the landing page.
 let stats: { guildCount: number; totalMemberCount: number } | null = null;

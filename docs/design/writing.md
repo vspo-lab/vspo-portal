@@ -31,7 +31,7 @@ Principles and rules for consistent, readable text in UI and documentation.
 - Numbered lists for sequential steps, bullets for non-sequential
 - Code blocks in executable units with language specified
 - Relative paths for internal links, descriptive link text
-- See [textlint policy](../security/textlint.md) for automated checks
+- Run `pnpm textlint` to check the copy
 
 ## UI Text
 

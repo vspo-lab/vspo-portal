@@ -78,7 +78,8 @@ next-env.d.ts
 dist
 .env.*
 
-.turbo
+.cloudflare
+.vitest
 
 **/.open-next
 

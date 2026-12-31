@@ -13,11 +13,11 @@ import type * as React from "react";
 
 const MarkdownContent = dynamic(
   () =>
-    import(
-      "@/features/shared/components/Elements/MarkdownContent/MarkdownContent"
-    ).then((m) => ({
-      default: m.MarkdownContent,
-    })),
+    import("@/features/shared/components/Elements/MarkdownContent/MarkdownContent").then(
+      (m) => ({
+        default: m.MarkdownContent,
+      }),
+    ),
   { ssr: false },
 );
 

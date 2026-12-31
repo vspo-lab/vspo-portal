@@ -24,7 +24,7 @@ export async function generateMetadata({
   return {
     title: t("home.meta.title"),
     description: t("home.meta.description"),
-    alternates: generateAlternates("/clips"),
+    alternates: generateAlternates(locale, "/clips"),
   };
 }
 

@@ -1,4 +1,4 @@
-# vspo-portal (Next.js 15 + Cloudflare Workers)
+# vspo-portal (Next.js 16 and Astro 7 on Cloudflare Workers)
 
 ## Guiding Principles
 
@@ -10,7 +10,8 @@
 
 ## References
 
-- Detailed technical documentation: `docs/`
+- [Local setup and checks](README.md) and [technical guides](docs/README.md)
+- Keep contributions reproducible with the public contracts and sample data in this checkout.
 - AI agent skills: `.agent/skills/`
 
 ## Spec-Driven Development

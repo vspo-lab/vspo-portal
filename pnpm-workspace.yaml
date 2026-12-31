@@ -1,61 +1,30 @@
 packages:
-  - packages/**/*
-  - service/**/*
-  # Build output re-emits the workspace manifests: `next build` writes a copy to
-  # .next/standalone/service/..., which matches `service/**/*`. Without these
-  # exclusions any build after the first fails with a duplicate-workspace error.
-  - '!**/.next/**'
-  - '!**/.open-next/**'
-  - '!**/dist/**'
+  - packages/*
+  - service/bot-dashboard
+  - service/vspo-schedule/v2/web
 
 catalog:
-  '@cloudflare/workers-types': ^4.20260702.1
-  '@types/node': ^25.9.5
-  dayjs: ^1.11.21
-  next: 16.3.8
-  react: ^19.2.8
-  react-dom: ^19.2.8
-  tsup: ^8.5.1
-  typescript: ^6.0.3
-  wrangler: ^4.125.0
-  zod: ^4.4.3
+  '@cloudflare/workers-types': 5.20261217.1
+  '@types/node': ^26.6.12
+  dayjs: 1.11.23
+  next: 16.5.3
+  react: 19.3.1
+  react-dom: 19.3.1
+  typescript: 7.1.2
+  wrangler: 4.177.0
+  zod: 4.6.7
+  vitest: 5.1.2
+  vite-plus: 1.12.0
+  '@vitest/coverage-v8': 5.1.2
 
-# Supply-chain cooldown: refuse to resolve a version published less than 7 days
-# ago (value is in minutes). Matches the npm cooldown in the shared Renovate
-# preset (vspo-lab/config//renovate), so a manual install cannot pull in a
-# version that Renovate would still be holding back. Covers installs that do not
-# go through Renovate, including local development and CI. Requires
-# sharedWorkspaceLockfile: true, otherwise pnpm 10.x silently ignores it.
 minimumReleaseAge: 10080
-# Packages pinned to an exact version in pnpm.overrides are there because of a
-# CVE. The override already fixes the version, so the cooldown adds no safety and
-# would only delay the security fix; Renovate exempts vulnerabilityAlerts from
-# the cooldown for the same reason. Range-valued overrides are deliberately not
-# listed here, since the cooldown still constrains which version they resolve to.
-minimumReleaseAgeExclude:
-  - '@vspo-lab/*'
-  - 'brace-expansion'
-  - 'browserslist'
-  - 'devalue'
-  - 'fast-uri'
-  - 'fast-xml-builder'
-  - 'form-data'
-  - 'js-yaml'
-  - 'minimatch'
-  - 'nanoid'
-  - 'postcss'
-  - 'proxy-addr'
-  - 'source-map-js'
-  - 'sharp'
-  - 'svgo'
-  - 'undici'
-  - 'vite'
-  - 'ws'
-  # Renovate security update: pnpm@10.34.5
-  - pnpm@10.34.5
-  # Security updates: Next.js image optimization and Vitest mocker
-  - next@16.3.8
-  - vitest@4.1.11
-  - '@vitest/coverage-v8@4.1.11'
 
-sharedWorkspaceLockfile: true
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
+  esbuild: false
+  workerd: false
+
+overrides:
+  'ws@8.23.1': 8.23.4
+  'svgo>css-select@^6': 7.0.0

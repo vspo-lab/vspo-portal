@@ -22,7 +22,7 @@ description: Update docs/ in response to code changes. Keep docs/ always up to d
 - `docs/plan/` - Feature specifications (Spec-Driven Development, per-feature specs & checklists)
 - `docs/testing/` - Testing implementation guidelines (Unit/Integration/API/UI/VRT/E2E)
 - `docs/web-frontend/` - Frontend (architecture, hooks, CSS, a11y, testing, error handling, TypeScript)
-- `docs/backend/` - Backend (server architecture, domain modeling, API design, UseCase implementation rules, function documentation conventions, PR guidelines, datetime handling)
+- `docs/backend/` - Date handling, function documentation and PR conventions
 - `docs/design/` - Design system (tokens, colors, typography, UI patterns, principles, a11y)
-- `docs/infra/` - Infrastructure (Terraform, tfaction, CI/CD)
-- `docs/security/` - Security (lint, scanning)
+- `docs/infra/` - Build checks and release workflow
+- `docs/security/` - Dependency security

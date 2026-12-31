@@ -172,7 +172,7 @@ service/vspo-schedule/v2/web/
 │   ├── features/shared/domain/       # Domain schemas and types
 │   ├── lib/                          # Utility functions
 │   └── __tests__/                    # Test files (when added)
-├── vitest.config.ts
+├── vite.config.ts
 └── vitest.setup.ts
 
 packages/

@@ -1,40 +1,48 @@
-# Vspo Portal
+# VSPO Portal
 
-Join the [Spodule Discord for developers](https://discord.gg/Q7Hm8h3HAG)!
+[Spodule](https://www.vspo-schedule.com/schedule/all) lists VSPO streams and clips.
+The [Bot Dashboard](service/bot-dashboard) manages Discord notifications.
 
-## Getting Started
+## Local development
 
-### vspo-schedule
+Review [mise.toml](mise.toml), then install the pinned Node.js 26 and pnpm 12
+toolchain. Run these commands from the repository root.
 
-```bash
-pnpm install
+```sh
+mise trust
+mise install
+pnpm install --frozen-lockfile
 pnpm build
-pnpm dev:vspo-schedule-web
 ```
 
-## Current Services
+Start either app with sample data. No API token, Discord login or additional
+checkout is needed. In separate terminals, run the following commands.
 
-| Service Name                                          | Description                                                                                             | Repository                                                |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [Spodule](https://www.vspo-schedule.com/schedule/all) | A site where you can check the streams (YouTube/Twitch/Twitcasting/Niconico) and clips of Vspo members. | [vspo-schedule](./service/vspo-schedule/v2/web/README.md) |
-| Server                                                | Backend services for Vspo Portal                                                                        | [server](./service/server/README.md)                      |
+```sh
+ENV=local pnpm dev:vspo-schedule-web
+```
 
-## Packages
+Open [the schedule](http://localhost:4000/schedule/all).
 
-| Package Name                                      | Description                                                          | Version |
-| ------------------------------------------------- | -------------------------------------------------------------------- | ------- |
-| [@vspo-lab/api](./packages/api/README.md)         | API client package for interacting with Vspo Portal backend services | 0.1.0   |
-| [@vspo-lab/dayjs](./packages/dayjs/README.md)     | Date manipulation and formatting utilities                           | 0.1.0   |
-| [@vspo-lab/error](./packages/errors/README.md)    | Error handling utilities                                             | 0.1.0   |
-| [@vspo-lab/logging](./packages/logging/README.md) | Logging utilities                                                    | 0.1.0   |
+```sh
+DEV_MOCK_AUTH=true DISCORD_CLIENT_ID=demo DISCORD_BOT_CLIENT_ID=demo \
+DISCORD_REDIRECT_URI=http://localhost:4321/auth/callback \
+pnpm --filter bot-dashboard dev
+```
 
-## Development Environment
+Open [the dashboard](http://localhost:4321/dashboard). Restart the process to
+reset local changes. Use mock authentication only in development.
 
-- Node.js: >=22.15.0
-- Package Manager: pnpm >=10.17.1
+## Checks
 
-## Development Roadmap
+```sh
+./scripts/post-edit-check.sh
+pnpm test
+```
 
-### How to Contribute
+Vite+ runs the workspace tasks. The post-edit script checks formatting, lint,
+unused code and types. Run `pnpm exec vp check --fix` to apply local fixes and
+review the diff. See [browser tests](docs/testing/e2e-testing.md) for Playwright.
 
-Please refer to "[CONTRIBUTING.md](./CONTRIBUTING.md)."
+[Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) ·
+[Developer Discord](https://discord.gg/Q7Hm8h3HAG)

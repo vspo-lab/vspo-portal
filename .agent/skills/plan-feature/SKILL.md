@@ -28,16 +28,15 @@ Confirm the following in a single set of questions:
 ## Step 2: Specification Document Generation
 
 Based on the answers, create the following files in `docs/plan/<feature>/`.
-Refer to the specification file overview in `docs/plan/README.md` for the items to include in each file.
 
 - `00_OVERVIEW.md` - Feature overview, purpose, scope
 - `01_DOMAIN_MODEL.md` - Entity changes, business rules
-- `02_DATA_ACCESS.md` - Repository and DB changes
+- `02_DATA_ACCESS.md` - Client and fixture changes
 - `03_USECASE.md` - UseCase layer changes
-- `04_API_INTERFACE.md` - API endpoint specifications
+- `04_API_INTERFACE.md` - Public API contracts
 - `05_FRONTEND.md` - Frontend UI specifications
 
-For backend-only or frontend-only features, omit unnecessary files.
+For features that affect one app, omit unnecessary files.
 Mark undecided parts as `TBD`.
 
 ## Step 3: Spec Review Summary
@@ -57,7 +56,5 @@ After generation, present the following:
 
 # Reference Documents
 
-- `docs/plan/README.md`
 - `docs/domain/README.md`
-- `docs/backend/server-architecture.md`
 - `docs/web-frontend/architecture.md`
