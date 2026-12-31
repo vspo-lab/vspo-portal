@@ -1,16 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "local>vspo-lab/config//renovate/default",
-    ":dependencyDashboard"
-  ],
-  "timezone": "Asia/Tokyo",
-  "baseBranches": ["develop"],
+  "extends": ["local>vspo-lab/config//renovate/default"],
   "schedule": ["* 0-3 * * *"],
   "labels": ["dependencies"],
-  "prConcurrentLimit": 5,
   "prHourlyLimit": 2,
-  "internalChecksFilter": "strict",
   "automerge": false,
   "pin": {
     "automerge": false
@@ -22,9 +15,6 @@
     "automerge": false
   },
   "vulnerabilityAlerts": {
-    "enabled": true,
-    "minimumReleaseAge": null,
-    "schedule": ["at any time"],
     "labels": ["dependencies", "security"],
     "automerge": false
   },
@@ -60,7 +50,7 @@
       "groupName": "production-minor"
     },
     {
-      "description": "Core frameworks: never grouped, so each lands in its own PR and can be read on its own",
+      "description": "Review framework updates individually",
       "matchPackageNames": [
         "next",
         "react",
@@ -75,7 +65,7 @@
       "groupName": null
     },
     {
-      "description": "Core frameworks, major only: high-risk means a human decides. It used to cover every update type, which left patch releases of the fastest-moving packages here permanently blocked for dep-triage and stacking up unread. Individual review is what groupName: null buys; high-risk is a stronger claim and belongs where behavior actually changes.",
+      "description": "Flag major framework changes for review",
       "matchPackageNames": [
         "next",
         "react",
@@ -97,9 +87,10 @@
       "addLabels": ["major"]
     },
     {
-      "description": "Renovate never merges anything here. dep-auto-merge.yaml is the only merge path, and it requires an approval on the current head plus green checks. The shared preset enables automerge for @types below major (automergeTypesMinor) and for pin updates (automergePin); both would bypass that gate, so this rule -- last, and matching everything -- turns automerge back off. Remove it only together with those presets.",
+      "description": "Keep manual review for every update, including type definitions",
       "matchPackageNames": ["*"],
       "automerge": false
     }
-  ]
+  ],
+  "baseBranchPatterns": ["develop"]
 }
