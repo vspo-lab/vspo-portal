@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "sidebar-collapsed";
 
@@ -26,7 +26,7 @@ type DesktopSidebarIslandProps = {
 };
 
 const navBase =
-  "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vspo-purple/50";
+  "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vspo-purple/50 sidebar-collapsed:justify-center sidebar-collapsed:gap-0 sidebar-collapsed:px-0";
 const navActive = `${navBase} bg-vspo-purple/10 text-vspo-purple`;
 const navInactive = `${navBase} text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface`;
 
@@ -183,21 +183,20 @@ export function DesktopSidebarIsland({
     if (stored === "true") setExpanded(false);
   }, []);
 
-  const toggle = useCallback(() => {
-    setExpanded((prev) => {
-      localStorage.setItem(STORAGE_KEY, String(prev));
-      return !prev;
-    });
-  }, []);
+  const toggle = () => {
+    localStorage.setItem(STORAGE_KEY, String(expanded));
+    // The html attribute drives the styles; this state only feeds aria-expanded.
+    document.documentElement.toggleAttribute(
+      "data-sidebar-collapsed",
+      expanded,
+    );
+    setExpanded(!expanded);
+  };
 
   const FirstIcon = activeGuild ? HashIcon : GridIcon;
 
   return (
-    <aside
-      className={`hidden shrink-0 flex-col bg-surface-container-lowest transition-[width] duration-200 ease-in-out lg:flex ${
-        expanded ? "w-[260px]" : "w-16"
-      }`}
-    >
+    <aside className="hidden w-[260px] shrink-0 flex-col bg-surface-container-lowest transition-[width] duration-200 ease-in-out sidebar-collapsed:w-16 lg:flex">
       {/* Toggle header */}
       <div className="flex items-center gap-2 border-b border-outline-variant/30 px-3 py-3">
         <button
@@ -209,23 +208,17 @@ export function DesktopSidebarIsland({
         >
           <MenuIcon />
         </button>
-        {expanded && (
-          <a
-            href="/dashboard"
-            className="truncate text-sm text-on-surface-variant transition-colors hover:text-on-surface"
-          >
-            {translations.allServers}
-          </a>
-        )}
+        <a
+          href="/dashboard"
+          className="truncate text-sm text-on-surface-variant transition-colors hover:text-on-surface sidebar-collapsed:hidden"
+        >
+          {translations.allServers}
+        </a>
       </div>
 
       {/* Guild info */}
       {activeGuild && (
-        <div
-          className={`flex items-center gap-3 px-4 py-4 ${
-            expanded ? "" : "justify-center px-0 gap-0"
-          }`}
-        >
+        <div className="flex items-center gap-3 px-4 py-4 sidebar-collapsed:justify-center sidebar-collapsed:gap-0 sidebar-collapsed:px-0">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl">
             <Avatar
               src={activeGuild.iconUrl}
@@ -233,13 +226,11 @@ export function DesktopSidebarIsland({
               size="md"
             />
           </div>
-          {expanded && (
-            <div className="min-w-0">
-              <h2 className="truncate text-sm font-bold font-heading text-on-surface leading-none">
-                {activeGuild.name}
-              </h2>
-            </div>
-          )}
+          <div className="min-w-0 sidebar-collapsed:hidden">
+            <h2 className="truncate text-sm font-bold font-heading text-on-surface leading-none">
+              {activeGuild.name}
+            </h2>
+          </div>
         </div>
       )}
 
@@ -250,38 +241,38 @@ export function DesktopSidebarIsland({
       >
         <a
           href={channelsHref}
-          className={`${isChannelsActive ? navActive : navInactive} ${
-            expanded ? "" : "justify-center px-0 gap-0"
-          }`}
+          className={isChannelsActive ? navActive : navInactive}
           aria-current={isChannelsActive ? "page" : undefined}
           title={translations.firstLabel}
         >
           <FirstIcon className="h-5 w-5 shrink-0" />
-          {expanded && <span>{translations.firstLabel}</span>}
+          <span className="sidebar-collapsed:hidden">
+            {translations.firstLabel}
+          </span>
         </a>
         <a
           href={announcementsHref}
-          className={`${isAnnouncementsActive ? navActive : navInactive} ${
-            expanded ? "" : "justify-center px-0 gap-0"
-          }`}
+          className={isAnnouncementsActive ? navActive : navInactive}
           aria-current={isAnnouncementsActive ? "page" : undefined}
           title={translations.notifications}
         >
           <BellIcon className="h-5 w-5 shrink-0" />
-          {expanded && <span>{translations.notifications}</span>}
+          <span className="sidebar-collapsed:hidden">
+            {translations.notifications}
+          </span>
         </a>
         {contactFormUrl && (
           <a
             href={contactFormUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${navInactive} ${
-              expanded ? "" : "justify-center px-0 gap-0"
-            }`}
+            className={navInactive}
             title={translations.contact}
           >
             <ContactIcon className="h-5 w-5 shrink-0" />
-            {expanded && <span>{translations.contact}</span>}
+            <span className="sidebar-collapsed:hidden">
+              {translations.contact}
+            </span>
           </a>
         )}
       </nav>

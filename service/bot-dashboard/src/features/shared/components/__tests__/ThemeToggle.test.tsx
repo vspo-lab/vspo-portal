@@ -20,19 +20,22 @@ describe("ThemeToggle", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows moon icon in light mode", () => {
+  it("renders both icons and lets the dark class pick one", () => {
     render(<ThemeToggle label="Toggle theme" />);
     const button = screen.getByRole("button");
-    expect(button.querySelector("[data-icon='moon']")).toBeInTheDocument();
-    expect(button.querySelector("[data-icon='sun']")).not.toBeInTheDocument();
+    expect(button.querySelector("[data-icon='moon']")).toHaveClass(
+      "dark:hidden",
+    );
+    expect(button.querySelector("[data-icon='sun']")).toHaveClass(
+      "hidden",
+      "dark:block",
+    );
   });
 
-  it("shows sun icon in dark mode", () => {
-    $theme.set("dark");
+  it("keeps the dark class applied before hydration", () => {
+    document.documentElement.classList.add("dark");
     render(<ThemeToggle label="Toggle theme" />);
-    const button = screen.getByRole("button");
-    expect(button.querySelector("[data-icon='sun']")).toBeInTheDocument();
-    expect(button.querySelector("[data-icon='moon']")).not.toBeInTheDocument();
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
   });
 
   it("toggles theme on click", async () => {
