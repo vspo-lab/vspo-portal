@@ -8,6 +8,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const withSerwist = withSerwistInit({
   swSrc: "src/app/sw.ts",
   swDest: "public/sw.js",
+  globPublicPatterns: ["**/!(_headers)"],
   disable: process.env.NODE_ENV !== "production",
 });
 
