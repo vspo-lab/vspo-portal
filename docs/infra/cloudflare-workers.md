@@ -6,11 +6,12 @@ Check each target separately. These commands build or preview artifacts locally.
 ## Web
 
 From [the web directory](../../service/vspo-schedule/v2/web), build with OpenNext.
-The default configuration targets development. Inspect the output in
-`.open-next` before building the production variant.
+Build the development Worker before checking or regenerating types with
+`pnpm cf:typegen`. Wrangler reads `.open-next/worker.js` to infer binding types.
 
 ```sh
-pnpm cf:build
+pnpm cf:build --env ""
+pnpm cf:typegen --check
 pnpm cf:build --env prd
 ```
 
