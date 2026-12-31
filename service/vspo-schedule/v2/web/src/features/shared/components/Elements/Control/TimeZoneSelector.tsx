@@ -1,17 +1,14 @@
 "use client";
 
 import { Autocomplete, Box, TextField } from "@mui/material";
-import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import React, { useMemo } from "react";
 import { useTimeZoneContext } from "@/hooks";
-import { usePathname, useRouter } from "@/i18n/navigation";
 import { formatDate } from "@/lib/utils";
 
 export const TimeZoneSelector = () => {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
   const { timeZone, setTimeZone } = useTimeZoneContext();
   const t = useTranslations("common");
 
@@ -52,9 +49,7 @@ export const TimeZoneSelector = () => {
         if (
           formattedTimeZoneOffsets[value] !== formattedTimeZoneOffsets[timeZone]
         ) {
-          const search = searchParams.toString();
-          const href = search ? `${pathname}?${search}` : pathname;
-          router.replace(href, { scroll: false });
+          router.refresh();
         }
       }}
       options={timeZones}
