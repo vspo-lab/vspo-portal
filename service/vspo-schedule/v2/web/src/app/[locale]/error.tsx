@@ -1,17 +1,23 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import { StatusPage } from "@/features/shared/components/StatusPage";
+
 export default function ErrorPage({
   reset,
 }: {
   error: globalThis.Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations("common");
+
   return (
-    <div style={{ textAlign: "center", padding: "4rem" }}>
-      <h1>Something went wrong</h1>
-      <button type="button" onClick={reset}>
-        Try again
-      </button>
-    </div>
+    <StatusPage
+      title={t("error.title")}
+      description={t("error.description")}
+      resetLabel={t("error.retry")}
+      onReset={reset}
+      homeLabel={t("backToTop")}
+    />
   );
 }

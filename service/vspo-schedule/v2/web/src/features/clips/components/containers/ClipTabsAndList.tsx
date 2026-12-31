@@ -1,6 +1,5 @@
 "use client";
 
-import { useMediaQuery, useTheme } from "@mui/material";
 import { useSearchParams } from "next/navigation";
 import type React from "react";
 import { useEffect, useState } from "react";
@@ -27,8 +26,6 @@ export const ClipTabsAndList: React.FC<ClipTabsAndListProps> = ({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   // Track the actual UI page locally to ensure proper highlighting
   const [activeUIPage, setActiveUIPage] = useState(1);
@@ -91,7 +88,6 @@ export const ClipTabsAndList: React.FC<ClipTabsAndListProps> = ({
         currentPage: activeUIPage - 1,
       }}
       onPageChange={handlePageChange}
-      isMobile={isMobile}
     />
   );
 };

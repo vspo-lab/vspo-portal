@@ -31,15 +31,9 @@ export default async function PrivacyPolicyPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "privacy" });
 
   return (
-    <ContentLayout
-      title={t("title")}
-      path="/privacy-policy"
-      maxPageWidth="lg"
-      padTop
-    >
+    <ContentLayout path="/privacy-policy" maxPageWidth="lg" padTop>
       <LegalDocument locale={locale} slug="privacy-policy" />
     </ContentLayout>
   );

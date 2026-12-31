@@ -33,7 +33,6 @@ export default async function SiteNewsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "site-news" });
   const messages = await getMessages({ locale });
   const clientMessages = {
     common: messages.common,
@@ -42,12 +41,7 @@ export default async function SiteNewsPage({
   const siteNewsItems = await getAllSiteNewsItems(locale);
 
   return (
-    <ContentLayout
-      title={t("title")}
-      path="/site-news"
-      maxPageWidth="md"
-      padTop
-    >
+    <ContentLayout path="/site-news" maxPageWidth="md" padTop>
       <NextIntlClientProvider messages={clientMessages}>
         <SiteNewsPageContainer siteNewsItems={siteNewsItems} />
       </NextIntlClientProvider>

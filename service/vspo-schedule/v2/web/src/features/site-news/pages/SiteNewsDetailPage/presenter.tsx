@@ -66,7 +66,10 @@ export const SiteNewsDetailPagePresenter: React.FC<
           <ReactMarkdown>{siteNewsItem.content}</ReactMarkdown>
         </Box>
         {siteNewsItem.tweetLink && (
-          <TweetEmbed tweetLink={siteNewsItem.tweetLink} />
+          // Hold the space of a typical post until the embed has loaded.
+          <Box sx={{ minHeight: 360 }}>
+            <TweetEmbed tweetLink={siteNewsItem.tweetLink} />
+          </Box>
         )}
       </Box>
     </>

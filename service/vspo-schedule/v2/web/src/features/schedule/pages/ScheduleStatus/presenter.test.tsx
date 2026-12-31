@@ -20,10 +20,6 @@ vi.mock("next/dynamic", () => ({
   default: () => () => null,
 }));
 
-vi.mock("@/features/shared/components/Elements/Loading/Loading", () => ({
-  Loading: () => <div data-testid="loading-spinner" />,
-}));
-
 const defaultProps = {
   livestreamsByDate: {},
   events: [],
@@ -72,18 +68,24 @@ describe("ScheduleStatusPresenter", () => {
     expect(onStatusFilterChange).toHaveBeenCalledWith("live");
   });
 
-  it("shows loading overlay when isLoading is true", () => {
+  it("marks content as busy (aria-busy) while loading", () => {
     renderWithTheme(
       <ScheduleStatusPresenter {...defaultProps} isLoading={true} />,
     );
-    expect(screen.getByTestId("loading-spinner")).toBeInTheDocument();
+    expect(screen.getByTestId("events-content").parentElement).toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
   });
 
-  it("does not show loading overlay when isLoading is false", () => {
+  it("does not mark content as busy when not loading", () => {
     renderWithTheme(
       <ScheduleStatusPresenter {...defaultProps} isLoading={false} />,
     );
-    expect(screen.queryByTestId("loading-spinner")).not.toBeInTheDocument();
+    expect(screen.getByTestId("events-content").parentElement).toHaveAttribute(
+      "aria-busy",
+      "false",
+    );
   });
 
   it("FAB search button calls onSearchDialogOpen", async () => {

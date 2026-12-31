@@ -6,6 +6,16 @@
   "close": "Close",
   "save": "Save",
   "back": "Back",
+  "backToTop": "Back to top",
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for could not be found. Please check the URL or return to the top page."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Please try again.",
+    "retry": "Try again"
+  },
   "liveStatus": {
     "live": "Live",
     "upcoming": "Upcoming"

@@ -78,14 +78,11 @@ export default async function TwitchClipsPage({
 
   const lastUpdateTimestamp = getCurrentUTCDate().getTime();
 
-  const title = t("twitchClips.title");
-
   const messages = await getMessages({ locale });
   const clientMessages = { common: messages.common, clips: messages.clips };
 
   return (
     <ContentLayout
-      title={title}
       path="/twitch-clips"
       lastUpdateTimestamp={lastUpdateTimestamp}
     >

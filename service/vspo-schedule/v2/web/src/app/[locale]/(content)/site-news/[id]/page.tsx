@@ -49,12 +49,7 @@ export default async function SiteNewsDetailPage({
   };
 
   return (
-    <ContentLayout
-      title={siteNewsItem.title}
-      path={`/site-news/${id}`}
-      maxPageWidth="md"
-      padTop
-    >
+    <ContentLayout path={`/site-news/${id}`} maxPageWidth="md" padTop>
       <JsonLdScript data={buildArticleJsonLd(siteNewsItem)} />
       <NextIntlClientProvider messages={clientMessages}>
         <SiteNewsDetailPageContainer siteNewsItem={siteNewsItem} />

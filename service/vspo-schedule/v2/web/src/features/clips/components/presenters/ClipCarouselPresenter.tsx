@@ -2,13 +2,7 @@
 
 import NavigateBeforeIcon from "@mui/icons-material/NavigateBefore";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
-import {
-  Box,
-  IconButton,
-  Typography,
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
+import { Box, IconButton, Typography } from "@mui/material";
 import { alpha, styled } from "@mui/material/styles";
 import Image from "next/image";
 import type React from "react";
@@ -100,8 +94,6 @@ export const ClipCarouselPresenter: React.FC<ClipCarouselPresenterProps> = ({
 }) => {
   const [activeSlide, setActiveSlide] = useState(0);
   const { pushVideo } = useVideoModalContext();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -152,19 +144,21 @@ export const ClipCarouselPresenter: React.FC<ClipCarouselPresenterProps> = ({
             </CarouselImageWrapper>
             <CarouselContent>
               <Typography
-                variant={isMobile ? "subtitle1" : "h5"}
+                variant="h5"
                 gutterBottom
-                sx={{
+                sx={(theme) => ({
                   fontWeight: "bold",
-                  fontSize: isMobile ? "1rem" : undefined,
-                  lineHeight: isMobile ? 1.2 : undefined,
-                }}
+                  [theme.breakpoints.down("sm")]: {
+                    fontSize: "1rem",
+                    lineHeight: 1.2,
+                  },
+                })}
               >
                 {clip.title}
               </Typography>
               <Typography
                 variant="body2"
-                sx={{ fontSize: isMobile ? "0.75rem" : undefined }}
+                sx={{ fontSize: { xs: "0.75rem", sm: "0.875rem" } }}
               >
                 {clip.channelTitle}
               </Typography>

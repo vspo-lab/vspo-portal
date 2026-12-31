@@ -8,39 +8,17 @@ import { useTimeZoneContext } from "@/hooks";
 import { formatDate } from "@/lib/utils";
 import { Link } from "../Elements/Link/Link";
 
-type Props = {
-  lastUpdateTimestamp?: number;
-  description?: string;
-};
-export const Footer: React.FC<Props> = ({
-  lastUpdateTimestamp,
-  description,
-}) => {
+export const Footer: React.FC = () => {
   const t = useTranslations("common");
   const { timeZone } = useTimeZoneContext();
 
   return (
     <Box
       sx={{
-        mt: 4,
         mb: 2,
         textAlign: "center",
       }}
     >
-      {description && (
-        <Typography variant="body2" sx={{ color: "text.secondary" }}>
-          {description}
-        </Typography>
-      )}
-      {lastUpdateTimestamp && (
-        <Typography variant="body2" sx={{ color: "text.secondary" }}>
-          {t("footer.lastUpdated", {
-            date: formatDate(lastUpdateTimestamp, "yyyy/MM/dd HH:mm", {
-              timeZone,
-            }),
-          })}
-        </Typography>
-      )}
       <Typography
         variant="body2"
         sx={{

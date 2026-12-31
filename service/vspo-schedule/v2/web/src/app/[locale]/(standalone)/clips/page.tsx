@@ -73,17 +73,11 @@ export default async function ClipsHomePage({
 
   const lastUpdateTimestamp = getCurrentUTCDate().getTime();
 
-  const title = t("home.meta.title");
-
   const messages = await getMessages({ locale });
   const clientMessages = { common: messages.common, clips: messages.clips };
 
   return (
-    <ContentLayout
-      title={title}
-      path="/clips"
-      lastUpdateTimestamp={lastUpdateTimestamp}
-    >
+    <ContentLayout path="/clips" lastUpdateTimestamp={lastUpdateTimestamp}>
       <NextIntlClientProvider messages={clientMessages}>
         <Suspense fallback={<ClipsSkeleton />}>
           <ClipsContent period={period} />

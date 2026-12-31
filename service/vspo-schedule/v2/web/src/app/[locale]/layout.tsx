@@ -9,6 +9,7 @@ import { buildWebsiteJsonLd } from "@/features/agent/api/jsonLd";
 import { GoogleAnalytics } from "@/features/shared/components/Elements/Google/GoogleAnalytics";
 import { ExternalLinks } from "@/constants/navigation";
 import { LayoutShell } from "@/features/shared/components/Layout/LayoutShell";
+import { headerTitles } from "@/i18n/headerTitles";
 import { routing } from "@/i18n/routing";
 import { languageTag } from "@/lib/metadata";
 
@@ -58,7 +59,9 @@ export default async function LocaleLayout({
                 discord: process.env.NEXT_PUBLIC_DISCORD_LINK ?? "",
               }}
             >
-              <LayoutShell>{children}</LayoutShell>
+              <LayoutShell headerTitles={headerTitles(messages)}>
+                {children}
+              </LayoutShell>
             </ExternalLinks>
           </AppProviders>
         </NextIntlClientProvider>
