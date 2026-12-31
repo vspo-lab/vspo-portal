@@ -89,11 +89,11 @@ const securityHeaders = defineMiddleware(async (_context, next) => {
 /**
  * Middleware: rate limits every dynamic request by client IP via the
  * RATE_LIMITER binding. Skips requests without a `cf-connecting-ip` header
- * (e.g. local development), where there is nothing to rate limit against.
+ * and the local dev mock, where there is no real client to limit.
  */
 const rateLimit = defineMiddleware(async (context, next) => {
   const ip = context.request.headers.get("cf-connecting-ip");
-  if (!ip) {
+  if (!ip || isDevMockActive()) {
     return next();
   }
   const { success } = await env.RATE_LIMITER.limit({ key: ip });

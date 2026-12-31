@@ -49,7 +49,7 @@ const localeLabels = {
       label={t(locale, "settings.language")}
       localeLabels={localeLabels}
     />
-    <ThemeToggle client:idle label={t(locale, "settings.theme.toggle")} />
+    <ThemeToggle client:load label={t(locale, "settings.theme.toggle")} />
     {user && (
       <UserMenuIsland
         client:idle

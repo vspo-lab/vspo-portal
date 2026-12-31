@@ -62,20 +62,16 @@ test.describe("API ルート", () => {
     expect(await page.text()).toContain('<html lang="en"');
   });
 
-  test("外部 URL の _returnTo は無視され Referer に戻る", async ({
-    request,
-  }) => {
+  test("外部 URL の _returnTo は無視されトップに戻る", async ({ request }) => {
     const response = await request.post("/api/change-locale", {
       form: { locale: "ja", _returnTo: "https://evil.example/phish" },
       headers: { ...sameOrigin, referer: `${ORIGIN}/dashboard/announcements` },
       maxRedirects: 0,
     });
-    expect(response.headers().location).toBe(
-      `${ORIGIN}/dashboard/announcements`,
-    );
+    expect(response.headers().location).toBe("/");
   });
 
-  test("プロトコル相対 URL の _returnTo も無視され、Referer が無ければトップに戻る", async ({
+  test("プロトコル相対 URL の _returnTo も無視されトップに戻る", async ({
     request,
   }) => {
     const response = await request.post("/api/change-locale", {
