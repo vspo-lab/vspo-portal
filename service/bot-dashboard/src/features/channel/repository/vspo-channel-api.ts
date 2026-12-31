@@ -5,7 +5,6 @@ import {
   devMock,
   devMockChannelStore,
   isDevMockActive,
-  isRpcUnavailable,
 } from "~/features/shared/dev-mock";
 import type { CreatorType } from "~/features/shared/domain/creator";
 import type { ApplicationService } from "~/types/api";
@@ -134,7 +133,7 @@ const VspoChannelApiRepository = {
    * @returns GuildBotConfig with all registered channels marked as enabled
    * @precondition appWorker is a valid service binding with DiscordService RPC
    * @postcondition On Ok from the RPC path, all channels in the result have
-   *   enabled === true. When the RPC is unavailable, the dev-mock config is
+   *   enabled === true. In mock mode the config is
    *   returned as stored, including channels with enabled === false.
    * @idempotent true
    */
@@ -144,9 +143,6 @@ const VspoChannelApiRepository = {
   ): Promise<Result<GuildBotConfigType, AppError>> => {
     if (isDevMockActive()) {
       return Ok(devMockChannelStore.list(guildId));
-    }
-    if (isRpcUnavailable(appWorker)) {
-      return Ok(devMock.guildConfig(guildId));
     }
 
     const discord = appWorker.newDiscordUsecase();
@@ -202,7 +198,7 @@ const VspoChannelApiRepository = {
       });
       return Ok(undefined);
     }
-    if (isRpcUnavailable(appWorker)) {
+    if (!appWorker?.newDiscordUsecase) {
       return Err(
         new AppError({
           code: "INTERNAL_SERVER_ERROR",
@@ -234,7 +230,7 @@ const VspoChannelApiRepository = {
   listCreators: async (
     appWorker: ApplicationService,
   ): Promise<Result<{ jp: CreatorType[]; en: CreatorType[] }, AppError>> => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok(devMock.creators());
     }
 
@@ -297,7 +293,7 @@ const VspoChannelApiRepository = {
       devMockChannelStore.add(guildId, channelId);
       return Ok(undefined);
     }
-    if (isRpcUnavailable(appWorker)) {
+    if (!appWorker?.newDiscordUsecase) {
       return Err(
         new AppError({
           code: "INTERNAL_SERVER_ERROR",
@@ -327,7 +323,7 @@ const VspoChannelApiRepository = {
     appWorker: ApplicationService,
     guildId: string,
   ): Promise<Result<{ id: string; name: string }[], AppError>> => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok(devMock.guildChannels(guildId));
     }
 
@@ -361,7 +357,7 @@ const VspoChannelApiRepository = {
       devMockChannelStore.remove(guildId, channelId);
       return Ok(undefined);
     }
-    if (isRpcUnavailable(appWorker)) {
+    if (!appWorker?.newDiscordUsecase) {
       return Err(
         new AppError({
           code: "INTERNAL_SERVER_ERROR",

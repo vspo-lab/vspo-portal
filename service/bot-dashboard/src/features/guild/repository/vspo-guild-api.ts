@@ -1,6 +1,6 @@
 import type { Result } from "@vspo-lab/error";
 import { type AppError, Ok } from "@vspo-lab/error";
-import { devMock, isRpcUnavailable } from "~/features/shared/dev-mock";
+import { devMock, isDevMockActive } from "~/features/shared/dev-mock";
 import type { ApplicationService } from "~/types/api";
 
 /**
@@ -11,7 +11,6 @@ const VspoGuildApiRepository = {
   /**
    * Retrieve list of server IDs where the Bot is currently installed.
    * Calls the Worker's DiscordService.listBotGuildIds() via RPC.
-   * Falls back to empty set in dev-mock mode where APP_WORKER is unavailable.
    *
    * @param appWorker - APP_WORKER service binding to the Worker
    * @returns Set of Discord guild ID strings where the bot is a member
@@ -22,7 +21,7 @@ const VspoGuildApiRepository = {
   getBotGuildIds: async (
     appWorker: ApplicationService,
   ): Promise<Result<ReadonlySet<string>, AppError>> => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok(devMock.botGuildIds);
     }
 
@@ -45,7 +44,7 @@ const VspoGuildApiRepository = {
   ): Promise<
     Result<{ guildCount: number; totalMemberCount: number }, AppError>
   > => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok(devMock.botStats);
     }
 
@@ -68,7 +67,7 @@ const VspoGuildApiRepository = {
     userId: string,
     guildIds: string[],
   ): Promise<Result<Record<string, boolean>, AppError>> => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok(devMock.userGuildAdmin);
     }
 

@@ -1,4 +1,4 @@
-import { DEV_MOCK_AUTH } from "astro:env/server";
+import { isDevMockActive } from "~/features/shared/dev-mock";
 import { defineMiddleware, sequence } from "astro:middleware";
 import { env } from "cloudflare:workers";
 import { getCurrentUTCDate } from "@vspo-lab/dayjs";
@@ -94,7 +94,7 @@ const auth = defineMiddleware(async (context, next) => {
     return new Response(null, { status: 403 });
   }
 
-  if (import.meta.env.DEV && DEV_MOCK_AUTH !== false) {
+  if (isDevMockActive()) {
     const devLocale = (await context.session?.get("locale")) ?? "ja";
     context.locals.locale = devLocale;
     context.locals.user = MOCK_USER;

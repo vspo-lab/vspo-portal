@@ -35,7 +35,6 @@ export default getViteConfig(viteConfig, {
   // Skip loading astro.config.ts to avoid the Cloudflare adapter's
   // Vite plugin conflicting with Vitest's environment resolution.
   configFile: false,
-  // Reproduce essential settings from astro.config.ts without the adapter.
   output: "server",
   i18n: {
     defaultLocale: "ja",

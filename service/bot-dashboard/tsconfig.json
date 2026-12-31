@@ -6,5 +6,5 @@
       "~/*": ["./src/*"]
     }
   },
-  "exclude": [".cloudflare", "dist", "coverage", "**/*.test.ts", "**/*.test.tsx", "**/*.stories.ts", "vitest.setup.ts", ".storybook"]
+  "exclude": [".cloudflare", "dist", "coverage", "storybook-static", "playwright-report", "test-results", "**/*.test.ts", "**/*.test.tsx", "**/*.stories.ts", "vitest.setup.ts", ".storybook"]
 }

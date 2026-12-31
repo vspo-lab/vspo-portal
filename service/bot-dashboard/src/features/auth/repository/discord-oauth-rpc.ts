@@ -1,6 +1,6 @@
 import type { Result } from "@vspo-lab/error";
-import { type AppError, Ok } from "@vspo-lab/error";
-import { devMock, isRpcUnavailable } from "~/features/shared/dev-mock";
+import { AppError, Err, Ok } from "@vspo-lab/error";
+import { devMock, isDevMockActive } from "~/features/shared/dev-mock";
 import type { ApplicationService } from "~/types/api";
 
 type OAuthTokenResponse = {
@@ -37,11 +37,19 @@ const DiscordOAuthRpcRepository = {
     appWorker: ApplicationService,
     params: { code: string; redirectUri: string; codeVerifier?: string },
   ): Promise<Result<OAuthTokenResponse, AppError>> => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok(devMock.oauthToken);
     }
-    const discord = appWorker.newDiscordUsecase();
-    return discord.exchangeOAuthCode(params);
+    if (!appWorker?.newDiscordUsecase) {
+      return Err(
+        new AppError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "APP_WORKER is not available",
+          context: {},
+        }),
+      );
+    }
+    return appWorker.newDiscordUsecase().exchangeOAuthCode(params);
   },
 
   /** Refresh an access token via RPC. */
@@ -49,7 +57,7 @@ const DiscordOAuthRpcRepository = {
     appWorker: ApplicationService,
     refreshToken: string,
   ): Promise<Result<OAuthTokenResponse, AppError>> => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok(devMock.oauthToken);
     }
     const discord = appWorker.newDiscordUsecase();
@@ -61,7 +69,7 @@ const DiscordOAuthRpcRepository = {
     appWorker: ApplicationService,
     accessToken: string,
   ): Promise<Result<OAuthUser, AppError>> => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok(devMock.oauthUser);
     }
     const discord = appWorker.newDiscordUsecase();
@@ -73,7 +81,7 @@ const DiscordOAuthRpcRepository = {
     appWorker: ApplicationService,
     accessToken: string,
   ): Promise<Result<OAuthGuild[], AppError>> => {
-    if (isRpcUnavailable(appWorker)) {
+    if (isDevMockActive()) {
       return Ok([...devMock.oauthUserGuilds]);
     }
     const discord = appWorker.newDiscordUsecase();

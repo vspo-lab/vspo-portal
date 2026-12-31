@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { DEV_GUILD_ID, ORIGIN, OTHER_GUILD_ID } from "./helpers";
 
-// The dashboard rejects form posts without a same-origin Origin header.
 const sameOrigin = { origin: ORIGIN };
 
 test.describe("API ルート", () => {

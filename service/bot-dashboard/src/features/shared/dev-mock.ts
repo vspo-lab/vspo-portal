@@ -2,31 +2,13 @@ import { DEV_MOCK_AUTH } from "astro:env/server";
 import type { ChannelConfigType } from "~/features/channel/domain/channel-config";
 import type { GuildBotConfigType } from "~/features/guild/domain/guild";
 import type { CreatorType } from "~/features/shared/domain/creator";
-import type { ApplicationService } from "~/types/api";
 
-/**
- * APP_WORKER の RPC を使わず開発用モックにフォールバックすべきかを判定する。
- *
- * @precondition appWorker は ApplicationService を想定するが、未設定の場合も許容する。
- * @postcondition dev モードでは DEV_MOCK_AUTH=false のときのみ false を返す。
- *   非 dev モードでは appWorker が未設定または newDiscordUsecase が関数でない場合に true を返す。
- * @idempotent true
- */
-export const isRpcUnavailable = (appWorker: ApplicationService): boolean => {
-  if (import.meta.env.DEV) {
-    return DEV_MOCK_AUTH !== false;
-  }
-  if (!appWorker) return true;
-  return typeof appWorker.newDiscordUsecase !== "function";
-};
-
-/** Only the dev server with the mock enabled may write to the in-memory store. */
 export const isDevMockActive = (): boolean =>
-  import.meta.env.DEV && DEV_MOCK_AUTH !== false;
+  import.meta.env.DEV && DEV_MOCK_AUTH === true;
 
 const DEV_GUILD_ID = "111111111111111111";
 
-/** ローカル開発用のモックデータ。APP_WORKER が利用不可な場合に使用する。 */
+/** ローカル開発用のモックデータ。 */
 export const devMock = {
   guildConfig: (guildId: string): GuildBotConfigType => ({
     guildId,
