@@ -1,7 +1,7 @@
 import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { AppProviders } from "@/components/AppProviders";
 import { JsonLdScript } from "@/features/agent/components/JsonLdScript";
 import { WebMcpRegistrar } from "@/features/agent/components/WebMcpRegistrar";
@@ -27,7 +27,15 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  // Enable static rendering: publish the [locale] segment to next-intl so
+  // `getMessages` below and child pages resolve it without reading headers.
+  setRequestLocale(locale);
+
+  // Only the shared "common" namespace is used by client components rendered
+  // in this layout (Header, Footer, Navigation, VideoModal, Breadcrumb, ...).
+  // Page-specific namespaces are provided by the page itself.
   const messages = await getMessages();
+  const clientMessages = { common: messages.common };
 
   return (
     <html lang={languageTag(locale)} suppressHydrationWarning>
@@ -42,7 +50,7 @@ export default async function LocaleLayout({
       </head>
       <body>
         <InitColorSchemeScript attribute="class" />
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           <AppProviders>
             <ExternalLinks
               value={{

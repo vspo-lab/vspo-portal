@@ -2,17 +2,12 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { AboutPageContainer } from "@/features/about/pages/AboutPage/container";
 import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout";
+import { routing } from "@/i18n/routing";
 import { getAllMarkdownSlugs, getMarkdownContent } from "@/lib/markdown";
 import { generateAlternates } from "@/lib/metadata";
 
-export async function generateStaticParams() {
-  return [
-    { locale: "en" },
-    { locale: "ja" },
-    { locale: "cn" },
-    { locale: "tw" },
-    { locale: "ko" },
-  ];
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({

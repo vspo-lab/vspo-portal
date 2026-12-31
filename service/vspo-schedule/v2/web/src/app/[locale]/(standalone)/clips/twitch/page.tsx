@@ -1,6 +1,7 @@
 import { getCurrentUTCDate } from "@vspo-lab/dayjs";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { fetchSingleClipService } from "@/features/clips/api/clipService";
 import { TwitchClips } from "@/features/clips/pages/TwitchClips/container";
 import { paginateClips } from "@/features/clips/utils/clipUtils";
@@ -54,15 +55,18 @@ export default async function TwitchClipsPage({
 
   const afterDate = getPeriodStartDate(period);
 
-  const clipService = await fetchSingleClipService({
-    page: currentPage,
-    limit: ITEMS_PER_PAGE,
-    platform: "twitch",
-    clipType: "clip",
-    order,
-    orderKey,
-    afterPublishedAtDate: afterDate,
-  });
+  const [clipService, t] = await Promise.all([
+    fetchSingleClipService({
+      page: currentPage,
+      limit: ITEMS_PER_PAGE,
+      platform: "twitch",
+      clipType: "clip",
+      order,
+      orderKey,
+      afterPublishedAtDate: afterDate,
+    }),
+    getTranslations({ locale, namespace: "clips" }),
+  ]);
 
   // Apply pagination with the total count from the API
   const { clips: paginatedClips, pagination: finalPagination } = paginateClips(
@@ -74,8 +78,10 @@ export default async function TwitchClipsPage({
 
   const lastUpdateTimestamp = getCurrentUTCDate().getTime();
 
-  const t = await getTranslations({ locale, namespace: "clips" });
   const title = t("twitchClips.title");
+
+  const messages = await getMessages({ locale });
+  const clientMessages = { common: messages.common, clips: messages.clips };
 
   return (
     <ContentLayout
@@ -83,14 +89,16 @@ export default async function TwitchClipsPage({
       path="/twitch-clips"
       lastUpdateTimestamp={lastUpdateTimestamp}
     >
-      <TwitchClips
-        clips={paginatedClips}
-        pagination={finalPagination}
-        lastUpdateTimestamp={lastUpdateTimestamp}
-        order={order}
-        orderKey={orderKey}
-        currentPeriod={period}
-      />
+      <NextIntlClientProvider messages={clientMessages}>
+        <TwitchClips
+          clips={paginatedClips}
+          pagination={finalPagination}
+          lastUpdateTimestamp={lastUpdateTimestamp}
+          order={order}
+          orderKey={orderKey}
+          currentPeriod={period}
+        />
+      </NextIntlClientProvider>
     </ContentLayout>
   );
 }

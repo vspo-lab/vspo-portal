@@ -2,7 +2,8 @@ import { getCurrentUTCDate } from "@vspo-lab/dayjs";
 import { AppError, wrap } from "@vspo-lab/error";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { fetchSchedule } from "@/features/schedule/api/scheduleService";
 import { JsonLdScript } from "@/features/agent/components/JsonLdScript";
@@ -167,10 +168,18 @@ export default async function SchedulePage({
   }>;
 }) {
   const { locale, status } = await params;
-  const query = await searchParams;
-
-  const t = await getTranslations({ locale, namespace: "streams" });
+  const [query, t] = await Promise.all([
+    searchParams,
+    getTranslations({ locale, namespace: "streams" }),
+  ]);
   const footerMessage = t("membersOnlyStreamsHidden");
+
+  const messages = await getMessages({ locale });
+  const clientMessages = {
+    common: messages.common,
+    streams: messages.streams,
+    schedule: messages.schedule,
+  };
 
   let title = "";
   switch (status) {
@@ -198,9 +207,11 @@ export default async function SchedulePage({
       lastUpdateTimestamp={Date.now()}
       footerMessage={footerMessage}
     >
-      <Suspense fallback={<ScheduleSkeleton />}>
-        <ScheduleContent locale={locale} status={status} query={query} />
-      </Suspense>
+      <NextIntlClientProvider messages={clientMessages}>
+        <Suspense fallback={<ScheduleSkeleton />}>
+          <ScheduleContent locale={locale} status={status} query={query} />
+        </Suspense>
+      </NextIntlClientProvider>
     </ContentLayout>
   );
 }

@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout";
 import { SiteNewsPageContainer } from "@/features/site-news/pages/SiteNewsPage/container";
+import { routing } from "@/i18n/routing";
 import { getAllSiteNewsItems } from "@/lib/markdown";
 import { generateAlternates } from "@/lib/metadata";
 
-export async function generateStaticParams() {
-  return [
-    { locale: "en" },
-    { locale: "ja" },
-    { locale: "cn" },
-    { locale: "tw" },
-    { locale: "ko" },
-  ];
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({
@@ -37,6 +33,11 @@ export default async function SiteNewsPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "site-news" });
+  const messages = await getMessages({ locale });
+  const clientMessages = {
+    common: messages.common,
+    "site-news": messages["site-news"],
+  };
   const siteNewsItems = await getAllSiteNewsItems(locale);
 
   return (
@@ -46,7 +47,9 @@ export default async function SiteNewsPage({
       maxPageWidth="md"
       padTop
     >
-      <SiteNewsPageContainer siteNewsItems={siteNewsItems} />
+      <NextIntlClientProvider messages={clientMessages}>
+        <SiteNewsPageContainer siteNewsItems={siteNewsItems} />
+      </NextIntlClientProvider>
     </ContentLayout>
   );
 }
