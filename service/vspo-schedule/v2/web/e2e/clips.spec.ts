@@ -80,16 +80,34 @@ test.describe("切り抜き", () => {
 
     await main.getByRole("tab", { name: "人気" }).click();
     await expect(page).toHaveURL(/orderKey=viewCount/);
-    await expect(page).toHaveURL(/page=0/);
     await expect(main.getByRole("tab", { name: "人気" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
 
+    const currentPage = page.locator(".MuiPagination-root .Mui-selected");
+    await expect(currentPage).toHaveText("1");
     await page.getByRole("button", { name: "2ページ目に移動" }).click();
     await expect(page).toHaveURL(/page=1/);
+    await expect(currentPage).toHaveText("2");
     await page.getByRole("button", { name: "次のページに移動" }).click();
     await expect(page).toHaveURL(/page=2/);
+
+    await main.getByRole("button", { name: "1ヶ月", exact: true }).click();
+    await expect(page).toHaveURL(/period=month/);
+    await expect(page).not.toHaveURL(/page=/);
+  });
+
+  test("ブラウザの戻るで並び順の選択も戻る", async ({ page }) => {
+    await page.goto("/clips/youtube");
+    const main = page.getByRole("main");
+    await main.getByRole("tab", { name: "人気" }).click();
+    await expect(page).toHaveURL(/orderKey=viewCount/);
+    await page.goBack();
+    await expect(main.getByRole("tab", { name: "新着" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   });
 
   test("Twitch クリップ一覧は Twitch の視聴リンクを表示する", async ({
@@ -105,6 +123,9 @@ test.describe("切り抜き", () => {
         .getByRole("link", { name: "Twitchで視聴" })
         .first(),
     ).toHaveAttribute("href", /twitch\.tv\/.+\/clip\//);
+    await expect(
+      page.getByRole("main").getByRole("tab", { name: "人気" }),
+    ).toHaveAttribute("aria-selected", "true");
   });
 
   test("ショート動画一覧が表示される", async ({ page }) => {

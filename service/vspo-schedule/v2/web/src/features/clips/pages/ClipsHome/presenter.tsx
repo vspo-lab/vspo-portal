@@ -11,12 +11,12 @@ import {
   styled,
   Typography,
 } from "@mui/material";
-import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import type { Clip } from "@/features/shared/domain";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useClipQueryParam } from "@/features/clips/hooks/useClipQueryParam";
+import { useRouter } from "@/i18n/navigation";
 import { ClipCarousel, ClipSection } from "../../components/containers";
 
 // Add responsive styled title component
@@ -128,11 +128,9 @@ export const Presenter: React.FC<ClipsHomePresenterProps> = ({
 }) => {
   const t = useTranslations("clips");
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
 
-  // Date filter state
-  const [activePeriod, setActivePeriod] = useState<string>(
+  const [activePeriod, selectPeriod] = useClipQueryParam(
+    "period",
     currentPeriod || "week",
   );
 
@@ -181,22 +179,6 @@ export const Presenter: React.FC<ClipsHomePresenterProps> = ({
   };
 
   const dateFilterOptions = getDateFilterOptions();
-
-  // Set initial filter based on current period from SSR
-  useEffect(() => {
-    if (currentPeriod) {
-      setActivePeriod(currentPeriod);
-    }
-  }, [currentPeriod]);
-
-  const handleDateFilterChange = (periodValue: string) => {
-    setActivePeriod(periodValue);
-
-    // Navigate to the same page with a different period query parameter
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("period", periodValue);
-    router.push(`${pathname}?${params.toString()}`);
-  };
 
   // Server and browser must agree on the first slide, so the order is fixed.
   const carouselClips = useMemo(
@@ -252,7 +234,7 @@ export const Presenter: React.FC<ClipsHomePresenterProps> = ({
             <Grid size={{ xs: 4, sm: "auto" }} key={option.value}>
               <PeriodButton
                 active={activePeriod === option.value}
-                onClick={() => handleDateFilterChange(option.value)}
+                onClick={() => selectPeriod(option.value)}
               >
                 {option.showIcon && <StyledClockIcon />}
                 {option.label}

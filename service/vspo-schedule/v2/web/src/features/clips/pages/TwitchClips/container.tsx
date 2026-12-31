@@ -19,7 +19,7 @@ export const TwitchClips: React.FC<TwitchClipsProps> = (props) => {
     <Presenter
       clips={props.clips}
       pagination={props.pagination}
-      order={props.order}
+      orderKey={props.orderKey}
       currentPeriod={props.currentPeriod}
     />
   );

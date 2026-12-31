@@ -11,11 +11,9 @@ import {
   styled,
   Typography,
 } from "@mui/material";
-import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type React from "react";
-import { useState } from "react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useClipQueryParam } from "@/features/clips/hooks/useClipQueryParam";
 import type { Clip, Pagination } from "../../../shared/domain/clip";
 import { ClipTabsAndList } from "../../components";
 
@@ -112,10 +110,10 @@ export const Presenter: React.FC<YouTubeClipsPresenterProps> = ({
   currentPeriod = "week",
 }) => {
   const t = useTranslations("clips");
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const [activePeriod, setActivePeriod] = useState<string>(currentPeriod);
+  const [activePeriod, selectPeriod] = useClipQueryParam(
+    "period",
+    currentPeriod,
+  );
 
   const responsiveLabel = (mobile: string, desktop: string) => (
     <>
@@ -161,15 +159,6 @@ export const Presenter: React.FC<YouTubeClipsPresenterProps> = ({
 
   const dateFilterOptions = getDateFilterOptions();
 
-  const handleDateFilterChange = (periodValue: string) => {
-    setActivePeriod(periodValue);
-
-    // Navigate to the same page with a different period query parameter
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("period", periodValue);
-    router.push(`${pathname}?${params.toString()}`);
-  };
-
   if (!clips.length) {
     return (
       <Box
@@ -202,7 +191,7 @@ export const Presenter: React.FC<YouTubeClipsPresenterProps> = ({
             <Grid size={{ xs: 4, sm: "auto" }} key={option.value}>
               <PeriodButton
                 active={activePeriod === option.value}
-                onClick={() => handleDateFilterChange(option.value)}
+                onClick={() => selectPeriod(option.value)}
               >
                 {option.showIcon && <StyledClockIcon />}
                 {option.label}
@@ -215,7 +204,7 @@ export const Presenter: React.FC<YouTubeClipsPresenterProps> = ({
       <ClipTabsAndList
         clips={clips}
         pagination={pagination}
-        initialOrderKey={orderKey}
+        orderKey={orderKey}
       />
     </Container>
   );
