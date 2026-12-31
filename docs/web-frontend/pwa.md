@@ -4,54 +4,16 @@
 
 The app is a Progressive Web App via [`@serwist/next`](https://serwist.pages.dev/). Users can install it to their home screen for a native-like experience.
 
-## Configuration
-
-`@serwist/next` wraps the Next.js config in `next.config.js`:
-
-```javascript
-import withSerwistInit from "@serwist/next";
-
-const withSerwist = withSerwistInit({
-  swSrc: "src/app/sw.ts",
-  swDest: "public/sw.js",
-  disable: process.env.NODE_ENV === "development",
-});
-
-export default withSerwist(withNextIntl(nextConfig));
-```
-
-| Setting | Value | Description |
-|---------|-------|-------------|
-| `swSrc` | `src/app/sw.ts` | Service worker source file |
-| `swDest` | `public/sw.js` | Compiled service worker output |
-| `disable` | dev only | Disabled in development mode |
-
 ## Service Worker
 
-`src/app/sw.ts` configures the Serwist service worker:
+[Next.js configuration](../../service/vspo-schedule/v2/web/next.config.js)
+enables Serwist for production builds. Keep Cloudflare's `_headers` out of
+the precache because fetching it returns 404 and prevents installation.
 
-```typescript
-import { defaultCache } from "@serwist/next/worker";
-import { Serwist } from "serwist";
-
-const serwist = new Serwist({
-  precacheEntries: self.__SW_MANIFEST,
-  skipWaiting: true,
-  clientsClaim: true,
-  navigationPreload: true,
-  runtimeCaching: defaultCache,
-});
-
-serwist.addEventListeners();
-```
-
-| Setting | Value | Description |
-|---------|-------|-------------|
-| `precacheEntries` | `self.__SW_MANIFEST` | Auto-generated precache manifest |
-| `skipWaiting` | `true` | Activate new SW immediately |
-| `clientsClaim` | `true` | Take control of all clients on activation |
-| `navigationPreload` | `true` | Preload navigation requests |
-| `runtimeCaching` | `defaultCache` | Default caching strategies from `@serwist/next/worker` |
+[The service worker](../../service/vspo-schedule/v2/web/src/app/sw.ts)
+uses Serwist's default cache for same-origin requests. The browser handles
+external requests directly because the worker's [security policy](./security-headers.md)
+only allows connections to its own origin.
 
 ## Manifest
 
