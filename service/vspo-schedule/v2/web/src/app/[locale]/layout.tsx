@@ -6,6 +6,7 @@ import { AppProviders } from "@/components/AppProviders";
 import { GoogleAnalytics } from "@/features/shared/components/Elements/Google/GoogleAnalytics";
 import { LayoutShell } from "@/features/shared/components/Layout/LayoutShell";
 import { routing } from "@/i18n/routing";
+import { languageTag } from "@/lib/metadata";
 
 export default async function LocaleLayout({
   children,
@@ -23,7 +24,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={languageTag(locale)} suppressHydrationWarning>
       <head>
         <link
           rel="preconnect"
