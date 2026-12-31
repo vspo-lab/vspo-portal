@@ -1,6 +1,7 @@
 import { getCurrentUTCDate } from "@vspo-lab/dayjs";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { fetchSingleClipService } from "@/features/clips/api/clipService";
 import { YouTubeClips } from "@/features/clips/pages/YouTubeClips/container";
 import {
@@ -51,20 +52,25 @@ export default async function YouTubeShortsPage({
 
   const afterDate = getPeriodStartDate(period);
 
-  const clipService = await fetchSingleClipService({
-    platform: "youtube",
-    page,
-    limit: ITEMS_PER_PAGE,
-    clipType: "short",
-    order: order as "asc" | "desc",
-    orderKey: orderKey as "publishedAt" | "viewCount",
-    afterPublishedAtDate: afterDate,
-  });
+  const [clipService, t] = await Promise.all([
+    fetchSingleClipService({
+      platform: "youtube",
+      page,
+      limit: ITEMS_PER_PAGE,
+      clipType: "short",
+      order: order as "asc" | "desc",
+      orderKey: orderKey as "publishedAt" | "viewCount",
+      afterPublishedAtDate: afterDate,
+    }),
+    getTranslations({ locale, namespace: "clips" }),
+  ]);
 
   const lastUpdateTimestamp = getCurrentUTCDate().getTime();
 
-  const t = await getTranslations({ locale, namespace: "clips" });
   const title = t("youtubeShorts.title");
+
+  const messages = await getMessages({ locale });
+  const clientMessages = { common: messages.common, clips: messages.clips };
 
   return (
     <ContentLayout
@@ -72,14 +78,16 @@ export default async function YouTubeShortsPage({
       path="/clips"
       lastUpdateTimestamp={lastUpdateTimestamp}
     >
-      <YouTubeClips
-        clips={clipService.clips}
-        lastUpdateTimestamp={lastUpdateTimestamp}
-        pagination={clipService.pagination}
-        order={order || "desc"}
-        orderKey={orderKey || "publishedAt"}
-        currentPeriod={period}
-      />
+      <NextIntlClientProvider messages={clientMessages}>
+        <YouTubeClips
+          clips={clipService.clips}
+          lastUpdateTimestamp={lastUpdateTimestamp}
+          pagination={clipService.pagination}
+          order={order || "desc"}
+          orderKey={orderKey || "publishedAt"}
+          currentPeriod={period}
+        />
+      </NextIntlClientProvider>
     </ContentLayout>
   );
 }

@@ -10,6 +10,13 @@ import { generateAlternates } from "@/lib/metadata";
 
 export const revalidate = 1800;
 
+// Never render at build time: APP_WORKER is unavailable then, so a failure
+// would bake empty results into the cache for the whole revalidate window.
+// Rendering on the first request (ISR) fetches live data instead.
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: {
