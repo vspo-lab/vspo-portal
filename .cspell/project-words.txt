@@ -6,6 +6,7 @@ aquasecurity
 Arya
 astro
 bento
+bilibili
 biome
 biomejs
 blurple
