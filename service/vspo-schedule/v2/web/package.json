@@ -28,6 +28,7 @@
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "@mui/icons-material": "9.6.0",
     "@mui/material": "9.6.0",
     "@mui/material-nextjs": "9.6.0",
@@ -56,6 +57,7 @@
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
     "@playwright/test": "1.66.1",
+    "@storybook/nextjs-vite": "11.1.0",
     "@storybook/react": "11.1.0",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -72,7 +74,6 @@
     "typescript": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "catalog:",
-    "@storybook/nextjs-vite": "11.1.0"
+    "wrangler": "catalog:"
   }
 }

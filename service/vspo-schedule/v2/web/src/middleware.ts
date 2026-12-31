@@ -1,4 +1,5 @@
-import type { NextRequest, NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { hasLocale } from "next-intl";
 import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import {
@@ -10,11 +11,51 @@ import {
 const intlMiddleware = createIntlMiddleware(routing);
 
 export default function middleware(request: NextRequest) {
+  if (
+    request.method === "GET" &&
+    acceptsMarkdown(request.headers.get("accept"))
+  ) {
+    const response = rewriteToMarkdown(request);
+    setTimeZone(request, response);
+    setSessionId(request, response);
+    return response;
+  }
+
   const response = intlMiddleware(request);
   setTimeZone(request, response);
   setSessionId(request, response);
   return response;
 }
+
+/** Whether the Accept header explicitly requests text/markdown (q>0). */
+const acceptsMarkdown = (accept: string | null): boolean => {
+  if (!accept) return false;
+  for (const part of accept.split(",")) {
+    const [type, ...params] = part.trim().split(";");
+    if (type.trim().toLowerCase() !== "text/markdown") continue;
+    let q = 1;
+    for (const param of params) {
+      const [key, value] = param.trim().split("=");
+      if (key.trim().toLowerCase() === "q") {
+        q = Number.parseFloat(value);
+        break;
+      }
+    }
+    if (q > 0) return true;
+  }
+  return false;
+};
+
+/** Rewrite a Markdown request; the URL alone decides the language. */
+const rewriteToMarkdown = (request: NextRequest): NextResponse => {
+  const url = request.nextUrl.clone();
+  const [, first, ...rest] = url.pathname.split("/");
+  const path = hasLocale(routing.locales, first)
+    ? [first, ...rest]
+    : [routing.defaultLocale, first, ...rest];
+  url.pathname = `/api/markdown/${path.filter(Boolean).join("/")}`;
+  return NextResponse.rewrite(url);
+};
 
 const setTimeZone = (req: NextRequest, res: NextResponse) => {
   const timeZone =
@@ -39,5 +80,5 @@ const setSessionId = (req: NextRequest, res: NextResponse) => {
 };
 
 export const config = {
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  matcher: ["/((?!_next|api|mcp|.*\\..*).*)"],
 };

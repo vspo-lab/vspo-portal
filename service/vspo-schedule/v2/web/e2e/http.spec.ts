@@ -24,7 +24,7 @@ test.describe("HTTP レベルの振る舞い", () => {
   test("robots.txt と sitemap.xml が配信される", async ({ request }) => {
     const robots = await request.get("/robots.txt");
     expect(robots.ok()).toBeTruthy();
-    expect(await robots.text()).toContain("User-Agent");
+    expect(await robots.text()).toContain("Content-Signal");
 
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.ok()).toBeTruthy();

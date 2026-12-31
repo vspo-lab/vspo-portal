@@ -1,0 +1,6 @@
+User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
+Allow: /
+Disallow: /api/
+Sitemap: https://www.vspo-schedule.com/sitemap.xml
+Agentmap: https://www.vspo-schedule.com/.well-known/ai-catalog.json
