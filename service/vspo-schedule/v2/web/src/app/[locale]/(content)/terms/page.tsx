@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations } from "next-intl/server";
-import { TermsPagePresenter } from "@/features/legal-documents/pages/TermsPage/presenter";
+import { getTranslations } from "next-intl/server";
+import { LegalDocument } from "@/features/legal-documents/components/LegalDocument";
 import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout";
-import { routing } from "@/i18n/routing";
 import { generateAlternates } from "@/lib/metadata";
 
+// Rendered on the first request, then served from the cache: contact links and
+// analytics come from Worker variables that do not exist at build time.
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return [];
 }
 
 export async function generateMetadata({
@@ -32,14 +32,10 @@ export default async function TermsPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "terms" });
-  const messages = await getMessages({ locale });
-  const clientMessages = { common: messages.common, terms: messages.terms };
 
   return (
     <ContentLayout title={t("title")} path="/terms" maxPageWidth="lg" padTop>
-      <NextIntlClientProvider messages={clientMessages}>
-        <TermsPagePresenter />
-      </NextIntlClientProvider>
+      <LegalDocument locale={locale} slug="terms" />
     </ContentLayout>
   );
 }

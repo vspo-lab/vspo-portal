@@ -6,19 +6,15 @@ import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout
 import { JsonLdScript } from "@/features/agent/components/JsonLdScript";
 import { buildArticleJsonLd } from "@/features/agent/api/jsonLd";
 import { SiteNewsDetailPageContainer } from "@/features/site-news/pages/SiteNewsDetailPage/container";
-import { routing } from "@/i18n/routing";
-import { getAllMarkdownSlugs, getSiteNewsItem } from "@/lib/markdown";
+import { getSiteNewsItem } from "@/lib/markdown";
 import { generateAlternates } from "@/lib/metadata";
 
 export const revalidate = 3600;
 
-export async function generateStaticParams() {
-  const params: { locale: string; id: string }[] = [];
-  for (const locale of routing.locales) {
-    const ids = await getAllMarkdownSlugs("site-news", locale);
-    params.push(...ids.map((id) => ({ locale, id })));
-  }
-  return params;
+// Rendered on the first request, then served from the cache: contact links and
+// analytics come from Worker variables that do not exist at build time.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({

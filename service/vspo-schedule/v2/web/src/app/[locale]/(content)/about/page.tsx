@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { AboutPageContainer } from "@/features/about/pages/AboutPage/container";
 import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout";
-import { routing } from "@/i18n/routing";
 import { getAllMarkdownSlugs, getMarkdownContent } from "@/lib/markdown";
 import { generateAlternates } from "@/lib/metadata";
 
+// Rendered on the first request, then served from the cache: contact links and
+// analytics come from Worker variables that do not exist at build time.
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return [];
 }
 
 export async function generateMetadata({

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations } from "next-intl/server";
-import { PrivacyPolicyPagePresenter } from "@/features/legal-documents/pages/PrivacyPolicyPage/presenter";
+import { getTranslations } from "next-intl/server";
+import { LegalDocument } from "@/features/legal-documents/components/LegalDocument";
 import { ContentLayout } from "@/features/shared/components/Layout/ContentLayout";
-import { routing } from "@/i18n/routing";
 import { generateAlternates } from "@/lib/metadata";
 
+// Rendered on the first request, then served from the cache: contact links and
+// analytics come from Worker variables that do not exist at build time.
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return [];
 }
 
 export async function generateMetadata({
@@ -32,8 +32,6 @@ export default async function PrivacyPolicyPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "privacy" });
-  const messages = await getMessages({ locale });
-  const clientMessages = { common: messages.common, privacy: messages.privacy };
 
   return (
     <ContentLayout
@@ -42,9 +40,7 @@ export default async function PrivacyPolicyPage({
       maxPageWidth="lg"
       padTop
     >
-      <NextIntlClientProvider messages={clientMessages}>
-        <PrivacyPolicyPagePresenter />
-      </NextIntlClientProvider>
+      <LegalDocument locale={locale} slug="privacy-policy" />
     </ContentLayout>
   );
 }
