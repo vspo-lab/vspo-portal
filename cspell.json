@@ -31,7 +31,6 @@
     ".pnpm-store",
     "meta/**",
     ".astro",
-    "**/*.drawio",
     "**/cloudflare-env.d.ts",
     "**/public/locales/**",
     "**/public/content/**",
