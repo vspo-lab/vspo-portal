@@ -24,7 +24,7 @@ pnpm test
 pnpm --dir "$web" cf:build --env ""
 STORYBOOK_BOT_DASHBOARD_URL=https://storybook-bot.vspo-schedule.com pnpm -r run storybook:build
 check_checkout
-pnpm --dir "$dashboard" cf:deploy --mode dev --no-provision --message "$sha"
+pnpm --dir "$dashboard" cf:deploy --mode dev --message "$sha"
 check_checkout
 pnpm --dir "$web" cf:deploy --env "" --strict --keep-vars --message "$sha"
 for app in "$dashboard" "$web"; do
