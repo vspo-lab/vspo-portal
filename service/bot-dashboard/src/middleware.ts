@@ -87,6 +87,26 @@ const securityHeaders = defineMiddleware(async (_context, next) => {
 });
 
 /**
+ * Middleware: rate limits every dynamic request by client IP via the
+ * RATE_LIMITER binding. Skips requests without a `cf-connecting-ip` header
+ * (e.g. local development), where there is nothing to rate limit against.
+ */
+const rateLimit = defineMiddleware(async (context, next) => {
+  const ip = context.request.headers.get("cf-connecting-ip");
+  if (!ip) {
+    return next();
+  }
+  const { success } = await env.RATE_LIMITER.limit({ key: ip });
+  if (!success) {
+    return new Response(null, {
+      status: 429,
+      headers: { "Retry-After": "60" },
+    });
+  }
+  return next();
+});
+
+/**
  * Middleware: authentication, session locale, and token refresh.
  */
 const auth = defineMiddleware(async (context, next) => {
@@ -222,4 +242,4 @@ const auth = defineMiddleware(async (context, next) => {
   return next();
 });
 
-export const onRequest = sequence(securityHeaders, auth);
+export const onRequest = sequence(securityHeaders, rateLimit, auth);

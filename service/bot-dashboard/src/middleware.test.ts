@@ -2,8 +2,18 @@ import { getCurrentUTCDate } from "@vspo-lab/dayjs";
 import { onRequest } from "./middleware";
 import { SESSION_COOKIE_NAME } from "./session-cookie";
 
+const { rateLimitMock } = vi.hoisted(() => ({
+  rateLimitMock: {
+    limit: vi.fn<() => Promise<{ success: boolean }>>().mockResolvedValue({
+      success: true,
+    }),
+  },
+}));
+
 vi.mock("astro:env/server", () => ({ DEV_MOCK_AUTH: false }));
-vi.mock("cloudflare:workers", () => ({ env: {} }));
+vi.mock("cloudflare:workers", () => ({
+  env: { RATE_LIMITER: rateLimitMock },
+}));
 
 type SessionMock = {
   get: ReturnType<typeof vi.fn>;
@@ -32,16 +42,18 @@ const makeContext = ({
   cookie,
   session,
   preferredLocale,
+  headers,
 }: {
   pathname?: string;
   cookie?: string;
   session?: SessionMock;
   preferredLocale?: string;
+  headers?: Record<string, string>;
 }) => {
   const locals: Record<string, unknown> = {};
   const url = new URL(pathname, "http://localhost");
   const request = new Request(url, {
-    headers: cookie ? { cookie } : {},
+    headers: { ...(cookie ? { cookie } : {}), ...headers },
   });
   const context = {
     request,
@@ -160,5 +172,36 @@ describe("middleware auth", () => {
       "lastActivity",
       expect.any(Number),
     );
+  });
+});
+
+describe("middleware rate limiting", () => {
+  it("returns 429 with Retry-After and security headers when the limit is exceeded", async () => {
+    rateLimitMock.limit.mockResolvedValueOnce({ success: false });
+    const { context } = makeContext({
+      pathname: "/",
+      headers: { "cf-connecting-ip": "1.2.3.4" },
+    });
+
+    const response = await onRequest(
+      context as Parameters<typeof onRequest>[0],
+      async () => new Response("ok"),
+    );
+
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBe("60");
+    expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
+  });
+
+  it("does not rate limit a request without a client IP", async () => {
+    const { context } = makeContext({ pathname: "/" });
+
+    const response = await onRequest(
+      context as Parameters<typeof onRequest>[0],
+      async () => new Response("ok"),
+    );
+
+    expect(response.status).toBe(200);
+    expect(rateLimitMock.limit).not.toHaveBeenCalled();
   });
 });

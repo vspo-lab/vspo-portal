@@ -4,6 +4,7 @@
 declare namespace Cloudflare {
   interface Env {
     APP_WORKER: import("~/types/api").ApplicationService;
+    RATE_LIMITER: RateLimit;
     DISCORD_CLIENT_ID: string;
     DISCORD_BOT_CLIENT_ID: string;
     DISCORD_REDIRECT_URI: string;
