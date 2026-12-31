@@ -11,8 +11,6 @@ const propsSchema = z.object({
 type Props = z.infer<typeof propsSchema>;
 
 const { locale } = Astro.props;
-// getBotStats is cached server-side (30min TTL in the Worker's DiscordService),
-// so calling it inline is cheap after the first request per region.
 // On error, the entire stats section is hidden — no error UI on the landing page.
 let stats: { guildCount: number; totalMemberCount: number } | null = null;
 try {
@@ -21,6 +19,8 @@ try {
 } catch {
   stats = null;
 }
+// Only cache real numbers, so a failed call does not hide the section for an hour.
+if (stats) Astro.response.headers.set("Cache-Control", "public, max-age=3600");
 ---
 
 {stats && (

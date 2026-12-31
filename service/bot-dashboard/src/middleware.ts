@@ -3,12 +3,16 @@ import { defineMiddleware, sequence } from "astro:middleware";
 import { env } from "cloudflare:workers";
 import { getCurrentUTCDate } from "@vspo-lab/dayjs";
 import { DiscordOAuthRpcRepository } from "~/features/auth/repository/discord-oauth-rpc";
+import { SESSION_COOKIE_NAME } from "./session-cookie";
 
 /** Buffer in ms — refresh 5 minutes before actual expiry. */
 const REFRESH_BUFFER_MS = 5 * 60 * 1000;
 
 /** Idle timeout — destroy session after 2 hours of inactivity. */
 const IDLE_TIMEOUT_MS = 2 * 60 * 60 * 1000;
+
+/** Minimum interval between lastActivity writes — avoid a KV write on every request. */
+const LAST_ACTIVITY_WRITE_INTERVAL_MS = 5 * 60 * 1000;
 
 const MOCK_USER = {
   id: "000000000000000000",
@@ -102,6 +106,19 @@ const auth = defineMiddleware(async (context, next) => {
     return next();
   }
 
+  // Anonymous visit: without a session cookie there is nothing to read or
+  // write, so skip session storage entirely (and never emit a Set-Cookie).
+  if (!context.cookies.has(SESSION_COOKIE_NAME)) {
+    const preferred = context.preferredLocale;
+    context.locals.locale = preferred === "en" ? "en" : "ja";
+    context.locals.user = null;
+    context.locals.accessToken = null;
+    if (context.url.pathname.startsWith("/dashboard")) {
+      return context.redirect("/");
+    }
+    return next();
+  }
+
   // Read session values in parallel to reduce KV round-trips
   const [
     sessionLocale,
@@ -129,14 +146,20 @@ const auth = defineMiddleware(async (context, next) => {
     context.session?.destroy();
     return context.redirect("/?error=auth_failed");
   }
-  context.session?.set("lastActivity", now);
+
+  // Throttle lastActivity writes: write only for signed-in users, and only
+  // when more than 5 minutes have elapsed since the previous write.
+  if (
+    user &&
+    (lastActivity === undefined ||
+      now - (lastActivity as number) >= LAST_ACTIVITY_WRITE_INTERVAL_MS)
+  ) {
+    context.session?.set("lastActivity", now);
+  }
 
   const preferred = context.preferredLocale;
   const locale = sessionLocale ?? (preferred === "en" ? "en" : "ja");
   context.locals.locale = locale;
-  if (!sessionLocale) {
-    context.session?.set("locale", locale);
-  }
 
   context.locals.user = user ?? null;
 
