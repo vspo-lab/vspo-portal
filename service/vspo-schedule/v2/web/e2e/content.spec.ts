@@ -74,6 +74,9 @@ test.describe("静的コンテンツ", () => {
 
     await page.goto("/privacy-policy");
     await expect(
+      page.getByRole("main").locator('a[href="https://example.org/contact"]'),
+    ).toBeVisible();
+    await expect(
       page.getByRole("heading", { level: 1, name: "プライバシーポリシー" }),
     ).toBeVisible();
     await expect(

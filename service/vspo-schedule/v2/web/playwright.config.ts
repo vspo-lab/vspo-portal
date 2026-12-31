@@ -51,6 +51,8 @@ export default defineConfig({
       ...process.env,
       // Makes @vspo-lab/api serve its bundled mock data instead of calling the API.
       ENV: "local",
+      NEXT_PUBLIC_DISCORD_LINK: "https://example.org/discord",
+      NEXT_PUBLIC_FORM: "https://example.org/contact",
       NEXT_TELEMETRY_DISABLED: "1",
     },
   },

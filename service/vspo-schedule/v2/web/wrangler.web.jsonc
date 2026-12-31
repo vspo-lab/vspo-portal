@@ -15,6 +15,15 @@
   "placement": {
     "mode": "smart",
   },
+  "secrets": {
+    "required": [
+      "ENV",
+      "API_URL_V2",
+      "NEXT_PUBLIC_FORM",
+      "NEXT_PUBLIC_DISCORD_LINK",
+      "NEXT_PUBLIC_GOOGLE_ANALYTICS",
+    ],
+  },
   "services": [
     {
       "binding": "APP_WORKER",
@@ -53,6 +62,15 @@
   "env": {
     "prd": {
       "name": "prd-vspo-schedule-web",
+      "secrets": {
+        "required": [
+          "ENV",
+          "API_URL_V2",
+          "NEXT_PUBLIC_FORM",
+          "NEXT_PUBLIC_DISCORD_LINK",
+          "NEXT_PUBLIC_GOOGLE_ANALYTICS",
+        ],
+      },
       "services": [
         {
           "binding": "APP_WORKER",
