@@ -25,6 +25,10 @@ export default defineConfig(({ mode }) => {
           worker: `${stage}-vspo-portal-app`,
           exportName: "ApplicationService",
         }),
+        RATE_LIMITER: bindings.rateLimit({
+          namespace: production ? "1002" : "1102",
+          simple: { limit: 120, period: 60 },
+        }),
       },
     },
   };

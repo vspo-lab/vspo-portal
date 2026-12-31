@@ -2,6 +2,7 @@
 import { env } from "cloudflare:workers";
 import { GuildDashboardIsland } from "./GuildDashboardIsland";
 import ErrorAlert from "~/features/shared/components/ErrorAlert.astro";
+import { VspoGuildApiRepository } from "~/features/guild/repository/vspo-guild-api";
 import { VspoChannelApiRepository } from "../repository/vspo-channel-api";
 import { MemberType } from "../domain/member-type";
 import { t, memberTypeKey, memberTypeDescKey, languageDisplayKey } from "~/i18n/dict";
@@ -14,16 +15,29 @@ const propsSchema = z.object({
 type Props = z.infer<typeof propsSchema>;
 
 const { guildId, locale } = Astro.props;
+const user = Astro.locals.user;
+if (!user) {
+  return new Response(null, { status: 401 });
+}
 
-const [channelsResult, creatorsResult] = await Promise.all([
+// The session's guild list can be up to 24 hours stale, so confirm admin rights
+// here, where it does not delay the page shell.
+const [channelsResult, creatorsResult, adminResult] = await Promise.all([
   VspoChannelApiRepository.getGuildConfig(env.APP_WORKER, guildId),
   VspoChannelApiRepository.listCreators(env.APP_WORKER),
+  VspoGuildApiRepository.checkUserGuildAdmin(env.APP_WORKER, user.id, [guildId]),
 ]);
+const isAdmin = !adminResult.err && adminResult.val[guildId] === true;
 
 const channels = channelsResult.err ? [] : channelsResult.val.channels;
 const creators = creatorsResult.err ? { jp: [], en: [] } : creatorsResult.val;
-const fetchError = channelsResult.err ?? creatorsResult.err ?? null;
+const fetchError = channelsResult.err ?? creatorsResult.err ?? adminResult.err ?? null;
 const allCreators = [...creators.jp, ...creators.en];
+
+// Server error details go to the logs only; the UI shows a generic message.
+if (fetchError) {
+  console.error(fetchError);
+}
 
 const memberTypeOptions = MemberType.schema.options.map((value) => ({
   value,
@@ -109,16 +123,18 @@ const memberTypeLabelsMap = Object.fromEntries(
 );
 ---
 
-{/* Stats */}
+{isAdmin && (
 <div class="inline-block rounded-2xl bg-surface-container-low p-4 sm:p-6">
   <p class="mb-2 text-sm font-medium text-on-surface-variant">{t(locale, "dashboard.stat.channels")}</p>
   <span class="font-heading text-3xl font-bold text-on-surface">{channels.length}</span>
 </div>
-
-{fetchError && (
-  <ErrorAlert message={t(locale, "dashboard.error", { message: fetchError.message })} retryHref={`/dashboard/${guildId}`} retryLabel={t(locale, "toast.retry")} />
 )}
 
+{(fetchError || !isAdmin) && (
+  <ErrorAlert message={t(locale, "dashboard.error")} retryHref={`/dashboard/${guildId}`} retryLabel={t(locale, "toast.retry")} />
+)}
+
+{isAdmin && (
 <GuildDashboardIsland
   client:load
   guildId={guildId}
@@ -136,3 +152,4 @@ const memberTypeLabelsMap = Object.fromEntries(
   langChipLabels={langChipLabels}
   memberTypeLabels={memberTypeLabelsMap}
 />
+)}

@@ -28,7 +28,7 @@ export const POST: APIRoute = async (context) => {
   const destination =
     typeof returnTo === "string" && isSafeRedirect(returnTo, context.url)
       ? returnTo
-      : (context.request.headers.get("Referer") ?? "/");
+      : "/";
 
   return context.redirect(destination);
 };

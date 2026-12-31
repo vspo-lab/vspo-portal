@@ -137,7 +137,10 @@ export const devMock = {
 
   botStats: { guildCount: 42, totalMemberCount: 1234 },
 
-  userGuildAdmin: { [DEV_GUILD_ID]: true } as Record<string, boolean>,
+  userGuildAdmin: {
+    [DEV_GUILD_ID]: true,
+    "222222222222222222": true,
+  } as Record<string, boolean>,
 
   oauthToken: {
     access_token: "mock-access-token",
