@@ -7,8 +7,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { fetchSchedule } from "@/features/schedule/api/scheduleService";
-import { JsonLdScript } from "@/features/agent/components/JsonLdScript";
-import { buildScheduleJsonLd } from "@/features/agent/api/jsonLd";
 import { ScheduleStatusContainer } from "@/features/schedule/pages/ScheduleStatus/container";
 import type { FavoriteSearchCondition } from "@/features/schedule/types/favorite";
 import { groupLivestreamsByDate } from "@/features/schedule/utils/groupLivestreamsByDate";
@@ -141,18 +139,15 @@ async function ScheduleContent({
   const groupedByDate = groupLivestreamsByDate(livestreams, timeZone);
 
   return (
-    <>
-      <JsonLdScript data={buildScheduleJsonLd(livestreams)} />
-      <ScheduleStatusContainer
-        livestreams={livestreams}
-        groupedByDate={groupedByDate}
-        events={schedule.events}
-        timeZone={timeZone}
-        locale={locale}
-        liveStatus={status}
-        isArchivePage={status === "archive"}
-      />
-    </>
+    <ScheduleStatusContainer
+      livestreams={livestreams}
+      groupedByDate={groupedByDate}
+      events={schedule.events}
+      timeZone={timeZone}
+      locale={locale}
+      liveStatus={status}
+      isArchivePage={status === "archive"}
+    />
   );
 }
 
