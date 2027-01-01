@@ -11,12 +11,10 @@ import {
   styled,
   Typography,
 } from "@mui/material";
-import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type React from "react";
-import { useState } from "react";
 import type { Clip, Pagination } from "@/features/shared/domain/clip";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useClipQueryParam } from "@/features/clips/hooks/useClipQueryParam";
 import { ClipTabsAndList } from "../../components";
 
 // Styled container for filter section
@@ -101,21 +99,21 @@ type DateFilterOption = {
 type TwitchClipsPresenterProps = {
   clips: Clip[];
   pagination: Pagination;
-  order: string;
+  orderKey: string;
   currentPeriod?: string;
 };
 
 export const Presenter: React.FC<TwitchClipsPresenterProps> = ({
   clips,
   pagination,
-  order,
+  orderKey,
   currentPeriod = "week",
 }) => {
   const t = useTranslations("clips");
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const [activePeriod, setActivePeriod] = useState<string>(currentPeriod);
+  const [activePeriod, selectPeriod] = useClipQueryParam(
+    "period",
+    currentPeriod,
+  );
 
   const responsiveLabel = (mobile: string, desktop: string) => (
     <>
@@ -161,15 +159,6 @@ export const Presenter: React.FC<TwitchClipsPresenterProps> = ({
 
   const dateFilterOptions = getDateFilterOptions();
 
-  const handleDateFilterChange = (periodValue: string) => {
-    setActivePeriod(periodValue);
-
-    // Navigate to the same page with a different period query parameter
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("period", periodValue);
-    router.push(`${pathname}?${params.toString()}`);
-  };
-
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
       {/* Date Filter */}
@@ -189,7 +178,7 @@ export const Presenter: React.FC<TwitchClipsPresenterProps> = ({
             <Grid size={{ xs: 4, sm: "auto" }} key={option.value}>
               <PeriodButton
                 active={activePeriod === option.value}
-                onClick={() => handleDateFilterChange(option.value)}
+                onClick={() => selectPeriod(option.value)}
               >
                 {option.showIcon && <StyledClockIcon />}
                 {option.label}
@@ -212,7 +201,7 @@ export const Presenter: React.FC<TwitchClipsPresenterProps> = ({
         <ClipTabsAndList
           clips={clips}
           pagination={pagination}
-          initialOrderKey={order}
+          orderKey={orderKey}
         />
       )}
     </Container>

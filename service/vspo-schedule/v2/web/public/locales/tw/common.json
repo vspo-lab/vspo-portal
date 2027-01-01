@@ -66,7 +66,8 @@
       "chat": "直播聊天"
     },
     "watch": "觀看",
-    "share": "分享"
+    "share": "分享",
+    "copied": "已複製"
   },
   "videoCard": {
     "watch": "觀看",

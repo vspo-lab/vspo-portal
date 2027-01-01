@@ -2,7 +2,6 @@
 
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import CloseIcon from "@mui/icons-material/Close";
-import ShareIcon from "@mui/icons-material/Share";
 import {
   Avatar,
   BottomNavigation,
@@ -34,6 +33,7 @@ import { formatDate } from "@/lib/utils";
 import { Link, PlatformIcon } from "..";
 import { ChatEmbed } from "../ChatEmbed";
 import { HighlightedVideoChip } from "../Chip";
+import { ShareButton } from "./ShareButton";
 
 // Styled components
 const StyledDialogTitle = styled(DialogTitle)(({ theme }) => ({
@@ -266,30 +266,7 @@ const LivestreamInfoTabsPresenter: React.FC<
                   {t("videoModal.watch")}
                 </Button>
               )}
-              <Button
-                variant="outlined"
-                color="primary"
-                startIcon={<ShareIcon />}
-                onClick={async () => {
-                  if (navigator.share) {
-                    await navigator
-                      .share({
-                        title: video.title,
-                        text: video.title,
-                        url: video.link,
-                      })
-                      .catch((error) => {
-                        console.error("Share failed:", error);
-                      });
-                  } else {
-                    console.log(
-                      "Your system does not support the Web Share API",
-                    );
-                  }
-                }}
-              >
-                {t("videoModal.share")}
-              </Button>
+              <ShareButton title={video.title} url={video.link} />
             </Box>
           </Box>
         </Box>
@@ -437,30 +414,7 @@ const FreechatInfoTabsPresenter: React.FC<
                   {t("videoModal.watch")}
                 </Button>
               )}
-              <Button
-                variant="outlined"
-                color="primary"
-                startIcon={<ShareIcon />}
-                onClick={async () => {
-                  if (navigator.share) {
-                    await navigator
-                      .share({
-                        title: video.title,
-                        text: video.title,
-                        url: video.link,
-                      })
-                      .catch((error) => {
-                        console.error("Share failed:", error);
-                      });
-                  } else {
-                    console.log(
-                      "Your system does not support the Web Share API",
-                    );
-                  }
-                }}
-              >
-                {t("videoModal.share")}
-              </Button>
+              <ShareButton title={video.title} url={video.link} />
             </Box>
           </Box>
         </Box>
@@ -574,30 +528,7 @@ const ClipInfoTabsPresenter: React.FC<
                   {t("videoModal.watch")}
                 </Button>
               )}
-              <Button
-                variant="outlined"
-                color="primary"
-                startIcon={<ShareIcon />}
-                onClick={async () => {
-                  if (navigator.share) {
-                    await navigator
-                      .share({
-                        title: video.title,
-                        text: video.title,
-                        url: video.link,
-                      })
-                      .catch((error) => {
-                        console.error("Share failed:", error);
-                      });
-                  } else {
-                    console.log(
-                      "Your system does not support the Web Share API",
-                    );
-                  }
-                }}
-              >
-                {t("videoModal.share")}
-              </Button>
+              <ShareButton title={video.title} url={video.link} />
             </Box>
           </Box>
         </Box>
@@ -687,7 +618,7 @@ const VideoModalPresenter: React.FC<VideoModalPresenterProps> = ({
   const t = useTranslations("common");
 
   return (
-    <Dialog open={isOpen} fullScreen>
+    <Dialog open={isOpen} onClose={onClose} fullScreen>
       <StyledDialogTitle>
         <Box
           sx={{
@@ -730,7 +661,7 @@ const VideoModalPresenter: React.FC<VideoModalPresenterProps> = ({
           right: 0,
         }}
       >
-        <IconButton onClick={onClose}>
+        <IconButton onClick={onClose} aria-label={t("close")}>
           <CloseIcon style={{ color: "white" }} />
         </IconButton>
       </Box>

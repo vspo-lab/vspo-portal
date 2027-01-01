@@ -65,7 +65,8 @@
       "chat": "Live chat"
     },
     "watch": "Watch",
-    "share": "Share"
+    "share": "Share",
+    "copied": "Copied"
   },
   "videoCard": {
     "watch": "Watch",
